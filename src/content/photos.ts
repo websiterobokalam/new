@@ -27,7 +27,7 @@ export type Photo = {
   people: "none" | "adults" | "children";
   consentConfirmed?: boolean;
   consentRecord?: string;
-  tags: ("lab" | "robotics" | "coding" | "space" | "iot" | "events" | "schools" | "warangal" | "hyderabad" | "recognition" | "classes")[];
+  tags: ("lab" | "robotics" | "coding" | "space" | "iot" | "events" | "schools" | "warangal" | "hyderabad" | "recognition" | "classes" | "colleges" | "csr" | "community")[];
 };
 
 const p = (id: string, w: number, h: number, rest: Omit<Photo, "id" | "src" | "width" | "height">): Photo => ({ id, src: `/images/real/${id}`, width: w, height: h, ...rest });
@@ -67,6 +67,28 @@ export const photos: Photo[] = [
   p("t-hub-event", 1024, 1280, {
     alt: "A collage from a Robokalam event at T-Hub, Hyderabad: registration desks, a robotics and 3D-printing showcase, the 21CSchool software stand and a speaker at the podium.",
     caption: "Robokalam at T-Hub, Hyderabad.", people: "adults", tags: ["events", "hyderabad"],
+  }),
+
+  /* ---------- From the team's Drive, 2025-26 (GPS-camera overlays cropped off) ---------- */
+  p("eee-industrial-training", 1600, 1201, {
+    alt: "Engineering students sit in a circle on the floor with a Robokalam trainer during EEE industrial training, with a soldering station, a laptop and wired sensor boards between them.",
+    caption: "EEE industrial training: soldering and sensors, sitting on the lab floor.", people: "adults", tags: ["colleges", "iot", "classes", "warangal"],
+  }),
+  p("skillsbuild-signup-lab", 1600, 900, {
+    alt: "A college student, seen from behind, signs up for an IBM SkillsBuild account on a computer in a college lab during a digital-skills drive.",
+    caption: "Signing up for the digital-skills programme in a college computer lab.", people: "none", tags: ["colleges", "csr"],
+  }),
+  p("skillsbuild-badge-lab", 1600, 900, {
+    alt: "A Credly digital-badge dashboard open on a lab computer while a student nearby photographs a verification QR code with a phone.",
+    caption: "Claiming a verified digital badge at the end of a session.", people: "none", tags: ["colleges", "csr"],
+  }),
+  p("digital-skills-session-hanamkonda", 1599, 828, {
+    alt: "A trainer speaks to young adults seated in rows, seen from behind, under a banner reading Empowering India's youth for a digital future through the IBM SkillsBuild program, in Hanamkonda.",
+    caption: "A digital-skills session for young people in Hanamkonda.", people: "adults", tags: ["csr", "community", "warangal"],
+  }),
+  p("warangal-open-mic", 1600, 576, {
+    alt: "About forty young founders, students and Robokalam team members pose together at night on a rooftop after the Warangal Open Mic meetup, in front of the event screen.",
+    caption: "Warangal Open Mic: founders, students and builders after the meetup.", people: "adults", tags: ["community", "events", "warangal"],
   }),
 
   /* ---------- Children: shown only with parents' written consent ---------- */

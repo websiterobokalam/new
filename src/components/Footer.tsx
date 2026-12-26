@@ -6,10 +6,12 @@ import { SmartLink } from "./SmartLink";
 import { ThemeToggle } from "./ThemeToggle";
 import { CookieSettingsLink } from "./Analytics";
 import { FooterFriends } from "./FooterFriends";
+import { audiences } from "@/content/audiences";
 
 const cols = [
   { title: "Learn", links: [["/learn", "Find a course"], ["/programs", "Ashaer tracks"], ["/bootcamps", "Bootcamps"], ["/internships", "Internships"], ["/kits", "ASHAER Box"], [EXTERNAL.learn.href, "Learning portal"], [EXTERNAL.shop.href, "Shop"]] },
   { title: "Schools", links: [["/21c-lab", "21C STEM & AI Lab"], ["/21c-lab/planner", "Lab Planner"], ["/impact", "Impact"], ["/partners", "Partners"], [EXTERNAL.school.href, "School portal"], [EXTERNAL.ashaerLabs.href, "ASHAER Labs"]] },
+  { title: "Who we work with", links: [["/work-with-us", "All partners"], ...audiences.map((a) => [`/work-with-us/${a.slug}`, a.label] as [string, string])] },
   { title: "Kalamites", links: [["/kalamites", "Kalamites"], ["/kalamites/apply", "Apply"], ["/kalamites/earnings", "How pay works"], ["/kalamites/safety", "Rules for teaching children"], ["/campus-ambassadors", "Campus Ambassadors"]] },
   { title: "Robokalam", links: [["/about", "About"], ["/blog", "Blog"], ["/newsletter", "Newsletter"], ["/events", "Events"], ["/gallery", "Gallery"], ["/careers", "We're hiring"], ["/studio", "Studio"], ["/validate", "Validate a certificate"], ["/contact", "Contact"], ["/faq", "FAQ"]] },
   { title: "Trust", links: [["/child-safety", "Child safety"], ["/one-to-one", "One-to-one classes"], ["/privacy", "Privacy"], ["/terms", "Terms"], ["/refunds", "Refunds"], ["/kalamite-terms", "Kalamite terms"]] },
@@ -33,8 +35,8 @@ export function Footer() {
         {/* Kiko on the left, the Robokalam mascot on the right: eyes follow the pointer, tap to say hi. */}
         <FooterFriends />
         <div className="wrap relative pb-40 pt-14 md:pb-56">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
-          <div className="col-span-2 flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-white/15 pb-8 sm:col-span-3 lg:col-span-5">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="col-span-2 flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-white/15 pb-8 sm:col-span-3 lg:col-span-6">
             <span className="rounded-xl bg-white px-3 py-2"><Wordmark /></span>
             <p className="max-w-md text-sm leading-relaxed text-[#E3F4F8]">{SITE.positioning}</p>
           </div>

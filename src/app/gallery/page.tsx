@@ -6,8 +6,8 @@ import { SITE, OG_IMAGES } from "@/lib/site";
 import { publicPhotos } from "@/content/photos";
 
 export const metadata: Metadata = {
-  title: "Gallery: labs, robots and events",
-  description: "Photos from Robokalam's 21C STEM & AI labs, student robotics and IoT builds, and events across Hyderabad and Warangal. Tap any photo to see it full size.",
+  title: "Gallery: labs, classes, colleges and community",
+  description: "Photos from Robokalam's 21C STEM & AI labs, student robotics and IoT builds, college training, skills drives and meetups in Hyderabad and Warangal.",
   alternates: { canonical: "/gallery" },
   openGraph: { type: "website", url: "/gallery", title: "Robokalam gallery", images: OG_IMAGES },
 };
@@ -29,8 +29,8 @@ export default function GalleryPage() {
       <section className="pb-2 pt-12 sm:pt-16">
         <div className="wrap max-w-5xl">
           <p className="eyebrow">Gallery</p>
-          <h1 className="display-xl mt-3">Labs, robots and events.</h1>
-          <p className="lede mt-4 max-w-3xl">Real 21C Labs, real student builds and real events, from Hyderabad to Warangal. Tap any photo to see it full size.</p>
+          <h1 className="display-xl mt-3">Labs, colleges and community.</h1>
+          <p className="lede mt-4 max-w-3xl">Real 21C Labs, student builds, college training, digital-skills drives and community meetups, from Hyderabad to Warangal. Tap any photo to see it full size.</p>
         </div>
       </section>
       <div className="[&_.photo-gallery]:pt-6">
@@ -39,6 +39,7 @@ export default function GalleryPage() {
       <section className="pb-20">
         <div className="wrap flex flex-wrap gap-3">
           <Link href="/21c-lab" className="btn btn-primary">See the 21C Lab</Link>
+          <Link href="/work-with-us" className="btn btn-ghost">Who we work with</Link>
           <Link href="/events" className="btn btn-ghost">Upcoming events</Link>
         </div>
       </section>

@@ -163,14 +163,14 @@ export const partners: ContentPage = {
   title: "Partner with Robokalam.",
   lede: "We work with schools, colleges, CSR teams, governments and EdTech companies to put real technology education where it is missing.",
   description: "Partner with Robokalam: schools, colleges, CSR, government programmes and EdTech companies.",
-  actions: [{ href: "/contact", label: "Talk to us", primary: true }],
+  actions: [{ href: "/contact", label: "Talk to us", primary: true }, { href: "/work-with-us", label: "Who we work with" }],
   blocks: [
     {
       kind: "cards", cols: 2,
       items: [
         { tag: "Schools", title: "21C STEM & AI labs", body: "A lab built and run with you: design, kits, curriculum, a trained instructor, and AADHYA and 21cschool to run it.", href: "/21c-lab", cta: "See the lab" },
         { tag: "Labs", title: "Lab models that fit your campus", body: "Edu-Eve, a lab on wheels for two-day workshops; Ason Labs, which merges science labs with robotics in a small space; and KALWINGS, a full robotics lab of your own." },
-        { tag: "CSR and government", title: "Programmes that reach more students", body: "Outreach in government institutions, early-coding programmes and teacher training, planned around your goals." },
+        { tag: "CSR and government", title: "Programmes that reach more students", body: "Outreach in government institutions, early-coding programmes and teacher training, planned around your goals.", href: "/work-with-us/csr", cta: "CSR partnerships" },
         { tag: "Colleges", title: "Kalamites and Campus Ambassadors", body: "Your students teach, earn and lead with Robokalam, fully vetted and trained.", href: "/campus-ambassadors", cta: "Campus Ambassadors" },
       ],
     },
