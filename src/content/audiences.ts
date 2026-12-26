@@ -100,7 +100,7 @@ export const audiences: Audience[] = [
       { title: "You see it", body: "Milestone reports, consented photos and a closing report for your CSR filing." },
     ],
     gets: ["Programmes in education and skilling, planned around your CSR policy", "A named programme manager", "Milestone and closing reports with attendance and outcomes", "Consented photos and stories for your annual report", "Volunteer days for your employees"],
-    gallery: ["digital-skills-session-hanamkonda", "skillsbuild-signup-lab", "skillsbuild-badge-lab", "eee-industrial-training", "robotics-zone", "coding-zone"],
+    gallery: ["digital-skills-session-hanamkonda", "cse-aiml-session", "skillsbuild-signup-lab", "ece-session-auditorium", "robotics-zone", "skillsbuild-badge-lab"],
     faqs: [
       { q: "Is Robokalam eligible to run CSR projects?", a: "We work as the implementation partner for education and skilling programmes. Share your CSR policy and we will send the registrations and documents your committee needs." },
       { q: "What does a programme cost?", a: "It depends on the number of schools or students and the format. We send a costed plan once we know the scope." },
@@ -205,7 +205,7 @@ export const audiences: Audience[] = [
       { title: "Keep going", body: "Next steps for everyone who wants more: courses, internships or teaching as a Kalamite." },
     ],
     gets: ["Kits and trainers for every session", "Sessions in Telugu or English", "Certificates for participants where a course is completed", "Safe sessions for children, with our child-safety rules", "A path to courses, internships and Kalamite roles"],
-    gallery: ["warangal-open-mic", "digital-skills-session-hanamkonda", "science-day-warangal", "t-hub-event", "robot-soccer", "eee-industrial-training"],
+    gallery: ["warangal-open-mic", "digital-skills-session-hanamkonda", "science-day-warangal", "t-hub-event", "robot-soccer", "cse-aiml-session"],
     faqs: [
       { q: "Who can come to a meetup?", a: "Students, young professionals, founders and anyone curious about technology. Children's sessions are separate and follow our child-safety rules." },
       { q: "Can you run a session at our NGO?", a: "Yes. We design sessions with you for the children or young people you serve, and bring the kits." },
@@ -224,7 +224,7 @@ export const audiences: Audience[] = [
     seoTitle: "Industrial training and internships for colleges",
     description: "Industrial training, internships, digital-skills certification, faculty development and paid Kalamite roles for colleges in Warangal, Hyderabad and India.",
     tile: "Industrial training, internships, certification and paid teaching roles.",
-    hero: "eee-industrial-training",
+    hero: "cse-aiml-lab-mentoring",
     programmes: [
       { title: "Industrial training", body: "Hands-on training in electronics, IoT, robotics and embedded systems for EEE, ECE, CSE and mechanical students." },
       { title: "Internships", body: "Project-based internships where students build real products with our engineering team.", href: "/internships" },
@@ -240,7 +240,7 @@ export const audiences: Audience[] = [
       { title: "Certify", body: "Certificates students can verify online, and a report for your NAAC and NBA files." },
     ],
     gets: ["Training timed to your academic calendar", "Certificates students can verify online", "Reports for your NAAC and NBA documentation", "Internship and teaching opportunities for your students", "Faculty workshops with lab exercises to keep"],
-    gallery: ["eee-industrial-training", "skillsbuild-signup-lab", "skillsbuild-badge-lab", "digital-skills-session-hanamkonda", "warangal-open-mic", "science-day-warangal"],
+    gallery: ["ece-mou-signing", "cse-aiml-lab-mentoring", "ece-session-auditorium", "cse-aiml-session", "eee-industrial-training", "ai-course-laptop"],
     faqs: [
       { q: "Which branches is industrial training for?", a: "EEE, ECE, CSE, IT and mechanical students, with projects chosen for each branch." },
       { q: "Do students get certificates?", a: "Yes. Every certificate has a code that anyone can verify online." },

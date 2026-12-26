@@ -27,7 +27,7 @@ export type Photo = {
   people: "none" | "adults" | "children";
   consentConfirmed?: boolean;
   consentRecord?: string;
-  tags: ("lab" | "robotics" | "coding" | "space" | "iot" | "events" | "schools" | "warangal" | "hyderabad" | "recognition" | "classes" | "colleges" | "csr" | "community")[];
+  tags: ("lab" | "robotics" | "coding" | "space" | "iot" | "events" | "schools" | "warangal" | "hyderabad" | "recognition" | "classes" | "colleges" | "csr" | "community" | "ece" | "cse" | "eee")[];
 };
 
 const p = (id: string, w: number, h: number, rest: Omit<Photo, "id" | "src" | "width" | "height">): Photo => ({ id, src: `/images/real/${id}`, width: w, height: h, ...rest });
@@ -70,9 +70,29 @@ export const photos: Photo[] = [
   }),
 
   /* ---------- From the team's Drive, 2025-26 (GPS-camera overlays cropped off) ---------- */
+  p("ece-mou-signing", 1280, 960, {
+    alt: "Robokalam's team and the Electronics and Communication Engineering faculty of an engineering college in Warangal hold up a signed memorandum of understanding in the dean's office.",
+    caption: "Signing an MoU with an ECE department in Warangal.", people: "adults", tags: ["colleges", "ece", "recognition", "warangal"],
+  }),
+  p("cse-aiml-lab-mentoring", 1440, 740, {
+    alt: "A Robokalam mentor leans over a CSE (AI and ML) student's laptop in a college computer lab while classmates follow along on their phones.",
+    caption: "CSE (AI & ML): hands-on mentoring in the college lab.", people: "adults", tags: ["colleges", "cse", "coding", "warangal"],
+  }),
+  p("ece-session-auditorium", 1600, 1200, {
+    alt: "A Robokalam trainer with a microphone talks to rows of engineering students in red auditorium seats during an ECE career and skills session.",
+    caption: "An ECE session: careers in electronics, IoT and AI.", people: "adults", tags: ["colleges", "ece", "classes", "warangal"],
+  }),
+  p("cse-aiml-session", 1600, 672, {
+    alt: "CSE (AI and ML) engineering students fill a college auditorium for a digital-skills and artificial-intelligence session run by Robokalam.",
+    caption: "A full house of CSE (AI & ML) students for the AI session.", people: "adults", tags: ["colleges", "cse", "classes", "warangal"],
+  }),
+  p("ai-course-laptop", 1600, 828, {
+    alt: "A college student, seen from behind, works through an Introduction to Artificial Intelligence course on a laptop at a classroom desk.",
+    caption: "Introduction to AI, one module at a time.", people: "none", tags: ["colleges", "cse", "coding"],
+  }),
   p("eee-industrial-training", 1600, 1201, {
     alt: "Engineering students sit in a circle on the floor with a Robokalam trainer during EEE industrial training, with a soldering station, a laptop and wired sensor boards between them.",
-    caption: "EEE industrial training: soldering and sensors, sitting on the lab floor.", people: "adults", tags: ["colleges", "iot", "classes", "warangal"],
+    caption: "EEE industrial training: soldering and sensors, sitting on the lab floor.", people: "adults", tags: ["colleges", "eee", "iot", "classes", "warangal"],
   }),
   p("skillsbuild-signup-lab", 1600, 900, {
     alt: "A college student, seen from behind, signs up for an IBM SkillsBuild account on a computer in a college lab during a digital-skills drive.",
