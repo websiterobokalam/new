@@ -3,6 +3,8 @@ import Link from "next/link";
 import { findCertificate, normaliseCode } from "@/lib/certificates";
 import { CONTACT, EXTERNAL } from "@/content/company";
 import { JsonLd, breadcrumbLd } from "@/lib/jsonld";
+import { redirect } from "next/navigation";
+import { osEnabled, osLinks } from "@/lib/os";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -15,6 +17,7 @@ const longDate = (d: Date) => new Date(d).toLocaleDateString("en-IN", { day: "nu
 
 export default async function Validate({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
   const raw = (await searchParams).code?.slice(0, 40) ?? "";
+  if (osEnabled()) redirect(osLinks.verify(raw.trim() || undefined));
   const asked = raw.trim().length > 0;
   const valid = asked ? normaliseCode(raw) : null;
   const cert = valid ? await findCertificate(valid) : null;

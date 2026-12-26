@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { osEnabled, osLinks } from "@/lib/os";
 import { findCertificate, certificateUrl } from "@/lib/certificates";
 import { SITE } from "@/lib/site";
 import { PrintButton } from "@/components/PrintButton";
@@ -11,7 +12,9 @@ export const metadata: Metadata = { title: "Certificate", robots: { index: false
 const longDate = (d: Date) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 
 export default async function CertificatePage({ params }: { params: Promise<{ code: string }> }) {
-  const c = await findCertificate((await params).code);
+  const code = (await params).code;
+  if (osEnabled()) redirect(osLinks.verify(code));
+  const c = await findCertificate(code);
   if (!c) notFound();
   return (
     <section className="py-10 print:py-0">

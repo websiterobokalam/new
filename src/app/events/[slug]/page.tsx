@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { osEnabled, osLinks } from "@/lib/os";
 import { eventBySlug, EVENT_KINDS, ageLabel, seatsLeft, isOpen, ist } from "@/lib/events";
 import { JsonLd, breadcrumbLd } from "@/lib/jsonld";
 import { SITE, metaClip, OG_IMAGES } from "@/lib/site";
@@ -16,7 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {
-  const e = await eventBySlug((await params).slug).catch(() => null);
+  const slug = (await params).slug;
+  if (osEnabled()) redirect(osLinks.event(slug));
+  const e = await eventBySlug(slug).catch(() => null);
   if (!e) notFound();
   const left = seatsLeft(e);
   const open = isOpen(e);

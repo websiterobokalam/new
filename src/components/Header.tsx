@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "./Logo";
 import { RegionPicker } from "./RegionPicker";
 import { AccountLink } from "./AccountLink";
+import { osEnabled, osLinks } from "@/lib/os";
 import { SmartLink } from "./SmartLink";
 import { EXTERNAL } from "@/content/company";
 
@@ -41,7 +42,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-1.5">
           <RegionPicker />
-          <AccountLink />
+          <AccountLink osLogin={osEnabled() ? osLinks.login() : undefined} />
           <details className="relative lg:hidden">
             <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-surface" aria-label="Menu">
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
