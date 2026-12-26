@@ -5,6 +5,8 @@ import { dict, getLocale } from "@/i18n";
 import { ReportButton } from "@/components/app/ReportButton";
 import { LangSwitch, LogoutButton } from "@/components/app/LangSwitch";
 import { FlashHost } from "@/components/app/Flash";
+import { redirect } from "next/navigation";
+import { osEnabled, osLinks } from "@/lib/os";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,8 @@ const TRAINER_NAV = [["/app/trainer", "My week"], ["/app/school/tickets", "Kit i
 export const metadata: Metadata = { title: { default: "Family home", template: "%s | Robokalam" }, robots: { index: false, follow: false } };
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  // Learners, families, schools and staff all sign in on Robokalam OS.
+  if (osEnabled()) redirect(osLinks.login());
   const a = await currentAccount().catch(() => null);
   const locale = await getLocale(a?.language);
   const t = dict(locale);

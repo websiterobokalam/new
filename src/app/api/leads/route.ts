@@ -4,6 +4,7 @@ import { Lead, routeFor, maskPhone } from "@/lib/leads";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { system, uuid } from "@/lib/db";
 import { leadReceived } from "@/lib/email/notify";
+import { osEnabled, osParentEnquiry, osWebsiteEnquiry, OsUnavailable, osSourceFrom, osUnavailableReply } from "@/lib/os";
 
 export const runtime = "nodejs";
 
@@ -36,6 +37,27 @@ export async function POST(req: Request) {
   const lead = parsed.data;
   const { queue, envKey } = routeFor(lead);
   const ref = `RK-${randomUUID().slice(0, 8).toUpperCase()}`;
+
+  // OS mode: Robokalam OS is the system of record. Forward, keep nothing here.
+  if (osEnabled()) {
+    const { source, campaign } = osSourceFrom(req, lead.door);
+    try {
+      if (lead.door === "learner") {
+        const r = await osParentEnquiry({ parentName: lead.parentName, phone: lead.phone, email: lead.email, childAgeBand: lead.childAgeBand, interest: lead.interest, message: `Website enquiry (${ref}): child ${lead.childAgeBand}, ${lead.interest}, ${lead.mode}, ${lead.language}${lead.followUpOptIn ? ", happy to get updates" : ""}.`, source, campaign }, clientIp(req));
+        if (!r.ok) return NextResponse.json({ ok: false, error: typeof r.error === "object" && r.error?.message ? r.error.message : "Please check your details and try again." }, { status: r.status === 429 ? 429 : 422 });
+      } else if (lead.door === "school") {
+        await osWebsiteEnquiry({ kind: "school", name: lead.name, phone: lead.phone, email: lead.email, city: lead.city, data: { ref, queue, source, campaign, role: lead.role, institution: lead.institution, board: lead.board, students: lead.students, preferred_time: lead.preferredTime, lab_plan: lead.plan ? JSON.stringify(lead.plan).slice(0, 500) : undefined } });
+      } else {
+        await osWebsiteEnquiry({ kind: "kalamite", name: lead.name, phone: lead.phone, email: lead.email, city: lead.city, data: { ref, queue, source, campaign, college: lead.college, course: lead.course, year: lead.year, worlds: lead.worlds.join(", "), hours_per_week: lead.hoursPerWeek, languages: lead.languages.join(", ") } });
+      }
+    } catch (e) {
+      if (!(e instanceof OsUnavailable)) throw e;
+      console.error("os forward failed", { ref, queue, phone: maskPhone(lead.phone), err: e.message });
+      return NextResponse.json({ ok: false, error: osUnavailableReply() }, { status: 503 });
+    }
+    console.info("lead -> os", { ref, queue, phone: maskPhone(lead.phone) });
+    return NextResponse.json({ ok: true, ref, queue });
+  }
   const name = lead.door === "learner" ? lead.parentName : lead.name;
   const email = "email" in lead ? lead.email ?? null : null;
   const summary = lead.door === "learner" ? `Child ${lead.childAgeBand}, ${lead.interest}, ${lead.mode}, ${lead.language}`

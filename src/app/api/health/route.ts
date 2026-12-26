@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
 import { system } from "@/lib/db";
 import { launchReport } from "@/lib/launch";
+import { osEnabled, osUrl } from "@/lib/os";
 
 export const dynamic = "force-dynamic";
 
 /**
  * Uptime check. Public: { ok, db } only; 200 when the database answers, 503 when not.
+ * In OS mode the website keeps no data: it is healthy when Robokalam OS answers ({ ok, os }).
  * With ?key=CRON_SECRET it also returns the email queue and launch blockers, for monitoring.
  */
 export async function GET(req: Request) {
   const started = Date.now();
+  if (osEnabled()) {
+    const os = await fetch(`${osUrl()}/api/public/branding`, { signal: AbortSignal.timeout(5000), cache: "no-store" }).then((r) => r.ok).catch(() => false);
+    return NextResponse.json({ ok: os, os, ms: Date.now() - started }, { status: os ? 200 : 503, headers: { "cache-control": "no-store" } });
+  }
   let db = false;
   let queue: { queued: number; failed: number } | null = null;
   try {

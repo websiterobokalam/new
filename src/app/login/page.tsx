@@ -4,7 +4,13 @@ import { DoorLink } from "@/components/motion/DoorTransition";
 
 export const metadata: Metadata = { title: "Login", robots: { index: false } };
 
+import { redirect } from "next/navigation";
+import { osEnabled, osLinks } from "@/lib/os";
+
+export const dynamic = "force-dynamic";
+
 export default function LoginPage() {
+  if (osEnabled()) redirect(osLinks.login());
   return (
     <section className="py-12 sm:py-20">
       <div className="wrap">

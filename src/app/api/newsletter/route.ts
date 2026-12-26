@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { Subscribe, subscribe } from "@/lib/engage";
+import { osEnabled, osWebsiteEnquiry, OsUnavailable, osSourceFrom, osUnavailableReply } from "@/lib/os";
 
 /** Newsletter sign-up: we email a confirmation link; nobody is subscribed until they click it. */
 export async function POST(req: Request) {
@@ -14,6 +15,16 @@ export async function POST(req: Request) {
     const fields: Record<string, string> = {};
     for (const i of p.error.issues) fields[i.path.join(".")] ??= i.message;
     return NextResponse.json({ ok: false, error: "Please check the highlighted fields", fields }, { status: 422 });
+  }
+  if (osEnabled()) {
+    try {
+      const { source } = osSourceFrom(req, "newsletter");
+      await osWebsiteEnquiry({ kind: "newsletter", email: p.data.email, data: { source, adult_confirmed: true, consent: "Newsletter sign-up on robokalam.com" } });
+    } catch (err) {
+      if (!(err instanceof OsUnavailable)) throw err;
+      return NextResponse.json({ ok: false, error: osUnavailableReply() }, { status: 503 });
+    }
+    return NextResponse.json({ ok: true });
   }
   await subscribe(p.data);
   return NextResponse.json({ ok: true });

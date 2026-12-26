@@ -16,6 +16,14 @@ async function answerQuiz(page: Page, quiz: { options: string[]; answer: number 
 }
 
 /** A gig owned by this test, so parallel tests never share one. */
+/** Hours from now to 09:00 IST on Tuesday of next week (always 2-9 days ahead, never across a week boundary). */
+function hoursToNextWeekTuesday9IST() {
+  const ist = new Date(Date.now() + 5.5 * 3600_000); // IST wall clock, read with getUTC*
+  const monday = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() - ((ist.getUTCDay() + 6) % 7)));
+  const tuesdayNextWeek9 = monday.getTime() + (7 + 1) * 86_400_000 + 9 * 3600_000 - 5.5 * 3600_000; // back to UTC
+  return (tuesdayNextWeek9 - Date.now()) / 3600_000;
+}
+
 async function makeGig(kind: string, opts: { batchId?: string; startsInHours?: number; minutes?: number; title?: string } = {}) {
   const rate = (await ownerQuery<{ per_session_paise: number }>("SELECT per_session_paise FROM rate_card WHERE gig_kind = $1", [kind]))[0];
   const title = opts.title ?? `${kind} ${Math.random().toString(36).slice(2, 8)}`;
@@ -85,9 +93,12 @@ test("gig board: pay shown first, decline has no penalty, weekly cap and Exam Mo
   const phone = await applyAsFellow(page);
   const id = await passSteps(phone, ALL_STEPS, true);
   await ownerQuery("UPDATE fellows SET weekly_cap_hours = 1 WHERE account_id = $1", [id]);
-  const a = await makeGig("doubt_desk", { startsInHours: 26, minutes: 30 });
-  const b = await makeGig("live_batch", { startsInHours: 28 });
-  const c = await makeGig("live_batch", { startsInHours: 32 });
+  // The cap is per pay week (Monday 00:00 India time). Put all three gigs on next week's Tuesday so they
+  // always share a week, whatever day the suite runs (on Saturday evenings +26h and +28h straddle Monday).
+  const base = hoursToNextWeekTuesday9IST();
+  const a = await makeGig("doubt_desk", { startsInHours: base, minutes: 30 });
+  const b = await makeGig("live_batch", { startsInHours: base + 2 });
+  const c = await makeGig("live_batch", { startsInHours: base + 6 });
   await page.goto("/app/fellow/gigs");
   await expect(page.locator("li", { hasText: a.title }).getByText(/no deductions/)).toBeVisible();
   await page.locator("li", { hasText: c.title }).getByRole("button", { name: "Decline" }).click();

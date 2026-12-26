@@ -4,6 +4,9 @@ import { listCourses, type Filters } from "@/lib/learn/catalogue";
 import { FeeLine } from "@/components/FeeLine";
 import { worlds } from "@/content/site";
 import { DbDown } from "@/components/app/DbDown";
+import { osEnabled } from "@/lib/os";
+import { OsWorkshops } from "@/components/OsWorkshops";
+import { programmes } from "@/content/site";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Courses", description: "Find a Robokalam robotics, coding, IoT or AI course for your child by age, language, online or offline, and time. Hyderabad, Warangal and online.", alternates: { canonical: "/courses" } };
@@ -13,6 +16,30 @@ const WORLD_KEYS: Record<string, string> = { "financial-literacy": "finlit" };
 
 export default async function CoursesPage({ searchParams }: { searchParams: Promise<Filters> }) {
   const sp = await searchParams;
+  if (osEnabled()) {
+    return (
+      <section className="py-10 sm:py-16">
+        <div className="wrap grid gap-14">
+          <div className="max-w-3xl">
+            <p className="eyebrow">Courses</p>
+            <h1 className="display-lg mt-3">Find the right track.</h1>
+            <p className="lede mt-3">Every track starts with one workshop. Book a seat, see your child build, and our counsellor suggests the next step and batch.</p>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Tracks">
+            {programmes.map((p) => (
+              <li key={p.slug} className="flex"><Link href={`/programs/${p.slug}`} className="solution-card flex w-full flex-col p-6">
+                <p className="eyebrow !text-xs">{p.age ? `Age ${p.age}+` : "Teens and college"}</p>
+                <h2 className="mt-2 text-lg font-semibold text-heading">{p.name}</h2>
+                <p className="mt-2 text-muted">{p.outcome}</p>
+                <span className="mt-auto pt-4 font-semibold text-link">See the track →</span>
+              </Link></li>
+            ))}
+          </ul>
+          <OsWorkshops medium="courses" />
+        </div>
+      </section>
+    );
+  }
   const f: Filters = { ...sp, world: sp.world ? (WORLD_KEYS[sp.world] ?? sp.world) : undefined };
   let courses;
   try { courses = await listCourses(f); } catch { return <DbDown />; }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { osEnabled, osLinks } from "@/lib/os";
 import { doors, type DoorId } from "@/content/site";
 import { Suspense } from "react";
 import { LearnerLogin } from "@/components/app/LearnerLogin";
@@ -27,6 +28,7 @@ const copy: Record<DoorId, { title: string; who: string; notes: string[] }> = {
 
 export default async function DoorLogin({ params }: { params: Promise<{ door: string }> }) {
   const { door } = await params;
+  if (osEnabled()) redirect(osLinks.login());
   const d = doors.find((x) => x.id === door);
   if (!d) notFound();
   const c = copy[d.id];
