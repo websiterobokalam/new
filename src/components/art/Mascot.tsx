@@ -26,3 +26,35 @@ export function Mascot({ className = "", sizes = "(min-width: 1024px) 420px, 60v
 export function MascotHead({ className = "", big = false }: { className?: string; big?: boolean }) {
   return <img src={big ? "/brand/mascot-head.webp" : "/brand/mascot-head-96.webp"} width={big ? 256 : 96} height={big ? 216 : 81} alt="" aria-hidden decoding="async" draggable={false} className={`select-none ${className}`} />;
 }
+
+/**
+ * Official mascot poses from the Robokalam character sheet (upscaled 4x, transparent).
+ * Files: /brand/poses/<pose>.webp and <pose>-sm.webp (half size).
+ */
+export const POSES = {
+  wave: [366, 537], tablet: [319, 569], reading: [447, 530], idea: [467, 568], laptop: [544, 574],
+  rover: [460, 554], run: [400, 563], board: [645, 584],
+  happy: [426, 323], excited: [419, 324], thinking: [416, 340],
+  "icon-navy": [393, 393], "icon-green": [393, 393], "icon-orange": [393, 393],
+} as const;
+export type Pose = keyof typeof POSES;
+
+export function MascotPose({ pose, className = "", sizes = "(min-width: 1024px) 280px, 40vw", alt = "", priority = false, float = false }: { pose: Pose; className?: string; sizes?: string; alt?: string; priority?: boolean; float?: boolean }) {
+  const [w, h] = POSES[pose];
+  return (
+    <img
+      src={`/brand/poses/${pose}.webp`}
+      srcSet={`/brand/poses/${pose}-sm.webp ${Math.round(w / 2)}w, /brand/poses/${pose}.webp ${w}w`}
+      sizes={sizes}
+      width={w}
+      height={h}
+      alt={alt}
+      aria-hidden={alt ? undefined : true}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      draggable={false}
+      data-pose={pose}
+      className={`mascot select-none ${float ? "mascot-float" : ""} ${className}`}
+    />
+  );
+}

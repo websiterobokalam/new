@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MascotPose } from "@/components/art/Mascot";
 import Link from "next/link";
 import { sortedPosts, readingMinutes, fmtDate } from "@/content/blog";
 import { cities } from "@/content/cities";
@@ -22,7 +23,8 @@ export default function BlogIndex() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Blog", name: "The Robokalam blog", url: `${SITE.url}/blog`, inLanguage: "en-IN", publisher: { "@type": "Organization", name: SITE.name } }} />
       <section className="relative overflow-hidden pb-10 pt-12 sm:pb-14 sm:pt-20">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(47,127,158,.16), transparent 70%)" }} />
-        <div className="wrap relative">
+        <div className="wrap relative grid items-center gap-8 md:grid-cols-[1fr_auto]">
+          <div>
           <p className="eyebrow">Blog</p>
           <h1 className="display-xl mt-3 max-w-4xl">Build notes from Robokalam.</h1>
           <p className="lede mt-4 max-w-3xl">Robotics projects, AI for kids, STEM labs for schools, and plain guides for parents and college students, in Hyderabad, Warangal and across India.</p>
@@ -30,6 +32,8 @@ export default function BlogIndex() {
             {tags.map((t) => <li key={t}><a className="chip" href={`#${t.toLowerCase().replace(/[^a-z]+/g, "-")}`}>{t}</a></li>)}
             <li><a className="chip" href="/blog/rss.xml">RSS feed</a></li>
           </ul>
+          </div>
+          <MascotPose pose="reading" priority float className="mx-auto hidden h-56 w-auto md:block lg:h-64" sizes="(min-width: 768px) 280px, 0px" />
         </div>
       </section>
 

@@ -11,6 +11,7 @@ import { faqs } from "../site";
  */
 
 export const about: ContentPage = {
+  mascot: "board",
   eyebrow: "About Robokalam",
   title: "Literature of Technologies.",
   lede: "Robokalam is a 21st-century EdTech company. We build the AI platform, school software, labs and curriculum that let schools teach technology by building it, and we do research and development in AI, IoT, coding and robotics.",
@@ -62,6 +63,7 @@ export const about: ContentPage = {
 };
 
 export const contact: ContentPage = {
+  mascot: "wave",
   eyebrow: "Contact",
   title: "Talk to Robokalam.",
   lede: "Call, email, or write to us below. We answer Monday to Saturday, usually within one working day.",
@@ -85,6 +87,7 @@ export const contact: ContentPage = {
 };
 
 export const faq: ContentPage = {
+  mascot: "idea",
   eyebrow: "FAQ",
   title: "Questions, answered.",
   lede: "About Robokalam, our courses and kits, schools, and Kalamites. Can't find yours? Write to us.",
@@ -114,6 +117,7 @@ export const faq: ContentPage = {
 };
 
 export const careers: ContentPage = {
+  mascot: "run",
   eyebrow: "Careers",
   title: "Build the technology behind future-ready schools.",
   lede: "We hire engineers, curriculum designers, trainers and operations people who want their work to show up in a classroom. Every open role is listed on our hiring page.",
@@ -137,6 +141,7 @@ export const careers: ContentPage = {
 };
 
 export const events: ContentPage = {
+  mascot: "tablet",
   eyebrow: "Events",
   title: "Where learners show what they built.",
   lede: "Code weeks, science fairs, workshops, summer camps and graduations, in schools and online.",
@@ -159,6 +164,7 @@ export const events: ContentPage = {
 };
 
 export const partners: ContentPage = {
+  mascot: "board",
   eyebrow: "Partners",
   title: "Partner with Robokalam.",
   lede: "We work with schools, colleges, CSR teams, governments and EdTech companies to put real technology education where it is missing.",
@@ -179,6 +185,7 @@ export const partners: ContentPage = {
 };
 
 export const studio: ContentPage = {
+  mascot: "tablet",
   eyebrow: "Studio",
   title: "Software for education, built by people who teach.",
   lede: "Robokalam Studio builds custom software for schools, colleges and EdTech companies, on the same foundations as AADHYA and 21cschool.",
@@ -200,6 +207,7 @@ export const studio: ContentPage = {
 };
 
 export const impact: ContentPage = {
+  mascot: "excited",
   eyebrow: "Impact",
   title: "Impact, measured honestly.",
   lede: "Every number we publish has a definition, an as-of date, evidence and an owner. Until a number has all four, we don't show it.",

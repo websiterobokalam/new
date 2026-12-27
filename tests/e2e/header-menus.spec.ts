@@ -58,3 +58,13 @@ test("only one header pop-up is open at a time", async ({ page }) => {
   expect(await isOpen(mainMenu(page))).toBe(true);
   await expect.poll(() => isOpen(regionMenu(page))).toBe(false);
 });
+
+test("official mascot poses appear on pages across the site", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const [path, pose] of [["/about", "board"], ["/contact", "wave"], ["/faq", "idea"], ["/careers", "run"], ["/kits", "rover"], ["/bootcamps", "laptop"], ["/blog", "reading"], ["/newsletter", "reading"]] as const) {
+    await page.goto(path);
+    const img = page.locator(`main img[data-pose="${pose}"], img[data-pose="${pose}"]`).first();
+    await expect(img, path).toBeVisible();
+    expect(await img.evaluate((i) => (i as HTMLImageElement).naturalWidth), path).toBeGreaterThan(0);
+  }
+});

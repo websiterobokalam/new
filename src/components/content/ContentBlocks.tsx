@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MascotPose } from "@/components/art/Mascot";
 import type { Action, Block, ContentPage } from "@/content/pages";
 import { CONTACT, isExternal } from "@/content/company";
 import { Claim } from "@/components/Claim";
@@ -160,7 +161,8 @@ export function ContentPageView({ page }: { page: ContentPage }) {
     <>
       <section className="relative overflow-hidden pb-10 pt-12 sm:pb-14 sm:pt-20">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(47,127,158,.16), transparent 70%)" }} />
-        <div className="wrap relative max-w-5xl">
+        <div className={`wrap relative max-w-5xl ${page.mascot ? "grid items-center gap-8 md:grid-cols-[1fr_auto]" : ""}`}>
+          <div>
           <p className="eyebrow">{page.eyebrow}</p>
           <h1 className={`${page.legal ? "display-lg" : "display-xl"} mt-3 max-w-4xl`}>{page.title}</h1>
           <p className="lede mt-4 max-w-3xl">{page.lede}</p>
@@ -170,6 +172,8 @@ export function ContentPageView({ page }: { page: ContentPage }) {
             </p>
           )}
           {page.actions && <div className="mt-8"><Actions actions={page.actions} /></div>}
+          </div>
+          {page.mascot && <MascotPose pose={page.mascot} priority float className="mx-auto hidden h-56 w-auto md:block lg:h-64" sizes="(min-width: 768px) 280px, 0px" />}
         </div>
       </section>
       <div className={`wrap max-w-5xl pb-20 ${toc.length ? "grid gap-10 lg:grid-cols-[14rem_1fr]" : ""}`}>
