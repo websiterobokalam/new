@@ -91,7 +91,7 @@ function BlockView({ b }: { b: Block }) {
           <ul className="mt-5 grid gap-4 sm:grid-cols-2">
             {b.items.map((p) => (
               <li key={p.name} className="solution-card flex gap-4 p-6">
-                <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full text-lg font-bold text-[var(--color-ink)]" style={{ background: "var(--kalam-gradient)" }}>
+                <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full text-lg font-bold text-[var(--color-ink)]" style={{ background: "var(--mist-gradient)" }}>
                   {p.name.replace(/^Md\.\s*/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}
                 </span>
                 <div>
@@ -118,7 +118,7 @@ function BlockView({ b }: { b: Block }) {
               ))}
             </ul>
           </div>
-          <div className="consult-card p-6 text-[#c9dbe5]">
+          <div className="consult-card p-6 text-[#C5D6D3]">
             <h2 className="text-xl font-bold !text-white">Call or write</h2>
             <ul className="mt-4 grid gap-3">
               {CONTACT.phones.map((p) => <li key={p.tel}><a className="text-lg font-semibold text-white hover:underline" href={`tel:${p.tel}`}>{p.label}</a></li>)}
@@ -132,7 +132,7 @@ function BlockView({ b }: { b: Block }) {
       return <Claim id={b.id} as="p" className="lede" />;
     case "cta":
       return (
-        <section className="consult-card flex flex-col gap-5 p-8 text-[#c9dbe5] sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <section className="consult-card flex flex-col gap-5 p-8 text-[#C5D6D3] sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-2xl font-bold !text-white">{b.title}</h2>
             {b.body && <p className="mt-2 max-w-xl">{b.body}</p>}
@@ -159,7 +159,7 @@ export function ContentPageView({ page }: { page: ContentPage }) {
   return (
     <>
       <section className="relative overflow-hidden pb-10 pt-12 sm:pb-14 sm:pt-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(0,152,214,.16), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(47,127,158,.16), transparent 70%)" }} />
         <div className="wrap relative max-w-5xl">
           <p className="eyebrow">{page.eyebrow}</p>
           <h1 className={`${page.legal ? "display-lg" : "display-xl"} mt-3 max-w-4xl`}>{page.title}</h1>

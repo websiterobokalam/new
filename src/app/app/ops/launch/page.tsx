@@ -21,7 +21,7 @@ export default async function LaunchPage() {
           <p className="mt-2 max-w-3xl text-muted">
             Checked just now, from this server&apos;s settings and database. On the live address (https://robokalam.com) the server will not start while anything below blocks launch.
           </p>
-          <div className={`mt-4 rounded-xl border p-4 ${r.ready ? "border-[#9AD9B5] bg-leafmist" : "border-[#F3B4AF] bg-[#FDF1F0]"}`} role="status">
+          <div className={`mt-4 rounded-xl border p-4 ${r.ready ? "border-[#A9CDB8] bg-leafmist" : "border-[#F3B4AF] bg-[#FDF1F0]"}`} role="status">
             <p className="text-lg font-bold text-navy">
               {r.ready ? "Ready to launch." : `${r.blockers.length} item${r.blockers.length === 1 ? "" : "s"} block launch.`}
             </p>

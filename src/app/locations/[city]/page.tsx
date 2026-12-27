@@ -41,7 +41,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <JsonLd data={faqLd(c.faqs)} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }, { name: c.name, path: `/locations/${c.id}` }])} />
       <section className="relative overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(0,152,214,.18), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(47,127,158,.18), transparent 70%)" }} />
         <div className="wrap relative">
           <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link className="hover:text-link" href="/locations">Locations</Link> / <span className="text-heading">{c.name}</span></nav>
           <p className="eyebrow mt-4">{c.name}, {c.region} · <span lang="te">{c.te}</span></p>

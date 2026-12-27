@@ -19,9 +19,9 @@ export function ThemeToggle() {
       aria-checked={dark}
       onClick={toggle}
       disabled={!ready}
-      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-xs text-[#c9dbe5] hover:border-[#7FD0F2] hover:text-white"
+      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-xs text-[#C5D6D3] hover:border-[#9CC9D8] hover:text-white"
     >
-      <span aria-hidden className={`relative h-4 w-7 rounded-full transition-colors ${dark ? "bg-[#00CBD6]" : "bg-white/20"}`}>
+      <span aria-hidden className={`relative h-4 w-7 rounded-full transition-colors ${dark ? "bg-[#6BBFBA]" : "bg-white/20"}`}>
         <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-white transition-[left] ${dark ? "left-3.5" : "left-0.5"}`} />
       </span>
       Dark theme

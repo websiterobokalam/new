@@ -23,7 +23,7 @@ export function FlashHost() {
   }, [msg]);
   return (
     <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-4 z-[70] flex justify-center px-4">
-      {msg && <p key={msg.n} className="rounded-full bg-[#04202F] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-lift)]">✓ {msg.text}</p>}
+      {msg && <p key={msg.n} className="rounded-full bg-[#0C2733] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-lift)]">✓ {msg.text}</p>}
     </div>
   );
 }

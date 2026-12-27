@@ -9,7 +9,7 @@ import { KalamBot } from "../art/Small";
 type Block = "F" | "F2" | "L" | "R";
 const BLOCKS: Record<Block, { label: string; py: string; color: string }> = {
   F: { label: "Forward", py: "robot.forward()", color: "bg-sky text-white" },
-  F2: { label: "Forward ×2", py: "robot.forward(2)", color: "bg-[#075a80] text-white" },
+  F2: { label: "Forward ×2", py: "robot.forward(2)", color: "bg-[#245F78] text-white" },
   L: { label: "Turn left", py: "robot.turn_left()", color: "bg-leaf text-night" },
   R: { label: "Turn right", py: "robot.turn_right()", color: "bg-aqua text-night" },
 };
@@ -100,7 +100,7 @@ export function TryTheBot() {
             <div className="relative h-full w-full p-1">
               <KalamBot className="h-full w-full" mood={status === "win" ? "wave" : "idle"} />
               <svg viewBox="0 0 20 20" className="absolute -right-1 -top-1 h-1/3 w-1/3 transition-transform duration-300" style={{ transform: `rotate(${-bot.dir * 90}deg)` }}>
-                <circle cx="10" cy="10" r="10" fill="#FFD31D" /><path d="M6 10h8m-3-3 3 3-3 3" stroke="#00445F" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="10" cy="10" r="10" fill="#E4BE63" /><path d="M6 10h8m-3-3 3 3-3 3" stroke="#123F52" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
           </div>
@@ -137,8 +137,8 @@ export function TryTheBot() {
           </div>
         </div>
         <div className="overflow-hidden rounded-[var(--radius-card)] bg-night p-4 sm:p-5">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#7FD0F2]">Python, live</p>
-          <pre className="mt-2 overflow-x-auto font-mono text-sm leading-relaxed text-[#e3eff5]"><code>{py.join("\n")}</code></pre>
+          <p className="font-mono text-xs uppercase tracking-wider text-[#9CC9D8]">Python, live</p>
+          <pre className="mt-2 overflow-x-auto font-mono text-sm leading-relaxed text-[#E8EEEC]"><code>{py.join("\n")}</code></pre>
         </div>
       </div>
     </div>
