@@ -7,10 +7,19 @@ import { ThemeToggle } from "./ThemeToggle";
 import { CookieSettingsLink } from "./Analytics";
 import { FooterFriends } from "./FooterFriends";
 import { audiences } from "@/content/audiences";
+import { IconArrow, IconClock, IconGlobe, IconHQ, IconMail, IconPhone, IconPin, SOCIAL_ICONS } from "./FooterIcons";
+
+/** Franchise partners named by Robokalam (27 December 2026). */
+const FRANCHISES: { name: string; href?: string }[] = [
+  { name: "Robokalam CO" },
+  { name: "Robokalam Technologies – Warangal", href: "/locations/warangal" },
+];
+
+const OFFICE_ICON: Record<string, (p: { className?: string }) => React.ReactElement> = { Hyderabad: IconHQ, Coimbatore: IconPin, Essen: IconGlobe };
 
 const cols = [
   { title: "Learn", links: [["/learn", "Find a course"], ["/programs", "Ashaer tracks"], ["/bootcamps", "Bootcamps"], ["/internships", "Internships"], ["/kits", "ASHAER Box"], [EXTERNAL.learn.href, "Learning portal"], [EXTERNAL.shop.href, "Shop"]] },
-  { title: "Schools", links: [["/21c-lab", "21C STEM & AI Lab"], ["/21c-lab/planner", "Lab Planner"], ["/impact", "Impact"], ["/partners", "Partners"], [EXTERNAL.school.href, "School portal"], [EXTERNAL.ashaerLabs.href, "ASHAER Labs"]] },
+  { title: "Schools", links: [["/21c-lab", "21C STEM & AI Lab"], ["/21c-lab/planner", "Lab Planner"], ["/impact", "Impact"], ["/partners", "Partners"], [EXTERNAL.school.href, "School portal"]] },
   { title: "Who we work with", links: [["/work-with-us", "All partners"], ...audiences.map((a) => [`/work-with-us/${a.slug}`, a.label] as [string, string])] },
   { title: "Kalamites", links: [["/kalamites", "Kalamites"], ["/kalamites/apply", "Apply"], ["/kalamites/earnings", "How pay works"], ["/kalamites/safety", "Rules for teaching children"], ["/campus-ambassadors", "Campus Ambassadors"]] },
   { title: "Robokalam", links: [["/about", "About"], ["/blog", "Blog"], ["/newsletter", "Newsletter"], ["/events", "Events"], ["/gallery", "Gallery"], ["/careers", "We're hiring"], ["/studio", "Studio"], ["/validate", "Validate a certificate"], ["/contact", "Contact"], ["/faq", "FAQ"]] },
@@ -51,31 +60,66 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="mt-12 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <h2>Visit</h2>
-            <ul className="mt-3 grid gap-1.5 text-sm">
-              {CONTACT.offices.map((o) => <li key={o.city}><address className="not-italic">{o.line}</address></li>)}
-            </ul>
-            <p className="mt-4 text-sm">
-              <Link href="/locations/hyderabad" className="">Robokalam Hyderabad</Link> · <Link href="/locations/warangal" className="">Robokalam Warangal</Link>
-            </p>
+        <section aria-labelledby="footer-visit" className="mt-12 border-t border-white/15 pt-10">
+          <h2 id="footer-visit">Visit us</h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            {CONTACT.offices.map((o) => {
+              const Icon = OFFICE_ICON[o.city] ?? IconPin;
+              return (
+                <li key={o.city} className="footer-card">
+                  <span className="footer-card-icon"><Icon className="h-6 w-6" /></span>
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-2 font-semibold text-white">
+                      {o.city}
+                      {"main" in o && o.main ? <span className="footer-badge">Head office</span> : null}
+                      {o.city === "Essen" ? <span className="footer-badge">International</span> : null}
+                    </p>
+                    <address className="mt-1 text-sm not-italic leading-relaxed text-[#C9E3EC]">{o.line}</address>
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.line)}`} target="_blank" rel="noopener noreferrer" className="footer-maplink">
+                      Open in Maps <IconArrow className="h-3.5 w-3.5" /><span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
+            <span className="font-semibold text-white">Franchises</span>
+            {FRANCHISES.map((f) => (
+              <span key={f.name} className="footer-franchise">
+                <IconPin className="h-4 w-4 text-[#FFD31D]" />
+                {f.href ? <Link href={f.href}>{f.name}</Link> : f.name}
+              </span>
+            ))}
+            <Link href="/locations" className="ml-auto text-[#FFE58A]">All locations</Link>
           </div>
+        </section>
+        <div className="mt-10 grid gap-8 border-t border-white/15 pt-8 md:grid-cols-2">
           <div>
             <h2>Get in touch</h2>
-            <ul className="mt-3 grid gap-1.5 text-sm">
-              {CONTACT.phones.map((p) => <li key={p.tel}><a href={`tel:${p.tel}`} className="">{p.label}</a></li>)}
-              <li><a href={`mailto:${CONTACT.email}`} className="">{CONTACT.email}</a></li>
-              <li className="text-[#C9E3EC]">{CONTACT.hours}</li>
+            <ul className="mt-4 grid gap-3 text-sm">
+              {CONTACT.phones.map((p) => (
+                <li key={p.tel}><a href={`tel:${p.tel}`} className="footer-contact"><span className="footer-contact-icon"><IconPhone className="h-4 w-4" /></span>{p.label}</a></li>
+              ))}
+              <li><a href={`mailto:${CONTACT.email}`} className="footer-contact"><span className="footer-contact-icon"><IconMail className="h-4 w-4" /></span>{CONTACT.email}</a></li>
+              <li className="footer-contact text-[#C9E3EC]"><span className="footer-contact-icon"><IconClock className="h-4 w-4" /></span>{CONTACT.hours}</li>
             </ul>
           </div>
           <nav aria-label="Follow Robokalam">
             <h2>Follow us</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {SOCIAL.map((x) => (
-                <li key={x.name}><SmartLink href={x.href} arrow={false} className="inline-flex min-h-10 items-center rounded-full border border-white/30 bg-white/5 px-3.5 text-sm hover:border-[#FFD31D]">{x.name}</SmartLink></li>
-              ))}
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {SOCIAL.map((x) => {
+                const Icon = SOCIAL_ICONS[x.name];
+                return (
+                  <li key={x.name}>
+                    <a href={x.href} target="_blank" rel="noopener noreferrer" className="footer-social" aria-label={`Robokalam on ${x.name} (opens in a new tab)`} title={x.name}>
+                      {Icon ? <Icon className="h-5 w-5" /> : x.name}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
+            <p className="mt-4 text-sm text-[#C9E3EC]">Stories from our labs, classes and events.</p>
           </nav>
         </div>
         </div>
