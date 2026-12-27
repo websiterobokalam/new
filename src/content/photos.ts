@@ -194,6 +194,18 @@ export const photos: Photo[] = [
     alt: "Children sitting on mats in a hall decorated with tricolour flags watch a Robokalam instructor walk them through a robotics session, with a robot on the table behind.",
     caption: "A robotics session in a school hall dressed for Independence Day.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["schools", "robotics", "events"],
   }),
+  p("workshop-certificates-2019", 1600, 900, {
+    alt: "A crowd of children hold up their Robokalam certificates of completion after a summer workshop, with parents and mentors standing behind them in the lab.",
+    caption: "Summer workshop 2019: every maker goes home with a certificate.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "recognition", "community"],
+  }),
+  p("workshop-prize-2019", 1600, 864, {
+    alt: "A girl receives a wrapped prize from a guest in an orange shirt as Robokalam mentors look on, in front of a whiteboard in the lab.",
+    caption: "A prize for one of the summer workshop's top makers.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "recognition"],
+  }),
+  p("school-assembly-session", 1600, 900, {
+    alt: "A Robokalam instructor speaks to rows of uniformed school students sitting on the floor of a school veranda, with two teachers seated at a table beside him.",
+    caption: "Talking robotics and careers with a full school assembly.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["schools", "classes"],
+  }),
   p("camp-lab-table", 1600, 1201, {
     alt: "Children at a summer camp work around a big table in a Robokalam lab, wiring Arduino circuits next to Robokalam kit boxes, with a laser engraver and robots on the shelves behind them.",
     caption: "Summer camp: a table full of makers in the lab.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "lab", "robotics", "iot"],
