@@ -4,7 +4,7 @@ import { GalleryGrid } from "./GalleryGrid";
 const TAG_LABEL: Record<Photo["tags"][number], string> = {
   lab: "Labs", robotics: "Robotics", coding: "Coding", space: "Space", iot: "IoT", events: "Events",
   schools: "Schools", warangal: "Warangal", hyderabad: "Hyderabad", recognition: "Recognition", classes: "Classes",
-  colleges: "Colleges", csr: "CSR", community: "Community", ece: "ECE", cse: "CSE", eee: "EEE", internships: "Internships",
+  colleges: "Colleges", csr: "CSR", community: "Community", ece: "ECE", cse: "CSE", eee: "EEE", internships: "Internships", camps: "Summer camp",
 };
 
 /**

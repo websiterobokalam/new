@@ -14,10 +14,11 @@ export const metadata: Metadata = {
 };
 
 /** Lead with engineering colleges (ECE and CSE), then labs, community and recognition. */
-const LEAD = ["ece-mou-signing", "cse-aiml-lab-mentoring", "robotics-zone", "ece-session-auditorium", "cse-aiml-session", "warangal-open-mic", "tgic-innovation-panchayat", "digital-skills-session-hanamkonda", "skills-orientation-auditorium", "ai-course-laptop", "intern-breadboard", "thub-visit-group", "space-zone", "skills-qr-signup", "eee-seminar-hall", "intern-mentoring", "eee-industrial-training"];
+const LEAD = ["ece-mou-signing", "cse-aiml-lab-mentoring", "camp-lab-table", "robotics-zone", "ece-session-auditorium", "cse-aiml-session", "warangal-open-mic", "tgic-innovation-panchayat", "digital-skills-session-hanamkonda", "skills-orientation-auditorium", "camp-block-coding", "ai-course-laptop", "intern-breadboard", "conference-student-award", "thub-visit-group", "space-zone", "skills-qr-signup", "eee-seminar-hall", "intern-mentoring", "eee-industrial-training"];
 const SPOTS: { tag: string; kicker: string; title: string; body: string; photo: string }[] = [
   { tag: "ece", kicker: "ECE", title: "Electronics & Communication", body: "An MoU with an ECE department, career talks, and training in electronics, IoT and embedded systems.", photo: "ece-session-auditorium" },
   { tag: "cse", kicker: "CSE · AI & ML", title: "Computer Science & AI", body: "Hands-on AI and digital-skills sessions, with mentors at the students' laptops in the lab.", photo: "cse-aiml-lab-mentoring" },
+  { tag: "camps", kicker: "Summer camp", title: "Young makers", body: "Children wiring sensors, coding Arduinos and building projects of their own in our labs.", photo: "camp-lab-table" },
   { tag: "lab", kicker: "21C Labs", title: "Labs built for making", body: "Robotics, Space and Coding Zones, with humanoids, drones and kits that students actually use.", photo: "robotics-zone" },
   { tag: "community", kicker: "Community", title: "Meetups & skills drives", body: "Open mics, build days and digital-skills sessions for young people across Warangal.", photo: "warangal-open-mic" },
   { tag: "recognition", kicker: "Recognition", title: "Partnerships & milestones", body: "Moments with innovation councils, colleges and partners who back the work.", photo: "tgic-innovation-panchayat" },
@@ -58,7 +59,7 @@ export default function GalleryPage() {
         </div>
       </section>
       <div className="[&_.photo-gallery]:pt-8">
-        <PhotoGallery id="photos" urlFilter pin={["ece", "cse", "colleges", "internships", "lab", "community", "events"]} ids={ids} eyebrow="All photos" title="Everything we can share." lede="Photos of children appear only with their parents' written consent." />
+        <PhotoGallery id="photos" urlFilter pin={["ece", "cse", "camps", "colleges", "internships", "lab", "community", "events"]} ids={ids} eyebrow="All photos" title="Everything we can share." lede="Photos of children appear only with their parents' written consent." />
       </div>
       <section className="pb-20">
         <div className="wrap flex flex-wrap gap-3">

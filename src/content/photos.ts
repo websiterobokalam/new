@@ -27,8 +27,10 @@ export type Photo = {
   people: "none" | "adults" | "children";
   consentConfirmed?: boolean;
   consentRecord?: string;
-  tags: ("lab" | "robotics" | "coding" | "space" | "iot" | "events" | "schools" | "warangal" | "hyderabad" | "recognition" | "classes" | "colleges" | "csr" | "community" | "ece" | "cse" | "eee" | "internships")[];
+  tags: ("lab" | "robotics" | "coding" | "space" | "iot" | "events" | "schools" | "warangal" | "hyderabad" | "recognition" | "classes" | "colleges" | "csr" | "community" | "ece" | "cse" | "eee" | "internships" | "camps")[];
 };
+
+const CONSENT_2026_12 = "Parents' written consent held by Robokalam; publication confirmed by the site owner on 27 Dec 2026.";
 
 const p = (id: string, w: number, h: number, rest: Omit<Photo, "id" | "src" | "width" | "height">): Photo => ({ id, src: `/images/real/${id}`, width: w, height: h, ...rest });
 
@@ -144,6 +146,30 @@ export const photos: Photo[] = [
   }),
 
   /* ---------- Children: shown only with parents' written consent ---------- */
+  p("camp-lab-table", 1600, 1201, {
+    alt: "Children at a summer camp work around a big table in a Robokalam lab, wiring Arduino circuits next to Robokalam kit boxes, with a laser engraver and robots on the shelves behind them.",
+    caption: "Summer camp: a table full of makers in the lab.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "lab", "robotics", "iot"],
+  }),
+  p("camp-block-coding", 1600, 1747, {
+    alt: "A girl at a summer camp programs an Arduino with a distance sensor and an LCD screen, using block code on the computer in front of her.",
+    caption: "Block code on screen, a real sensor in her hands.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "coding", "iot"],
+  }),
+  p("camp-pir-alarm", 1600, 1769, {
+    alt: "A young girl wires a motion-sensor alarm with an Arduino and a buzzer on top of her handwritten project notes, with kit shelves behind her.",
+    caption: "Building a motion alarm, step by step from her own notes.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "iot", "classes"],
+  }),
+  p("camp-ultrasonic-build", 1600, 1449, {
+    alt: "A boy wires an ultrasonic sensor on a breadboard connected to an Arduino and a laptop at a desk in the Robokalam lab.",
+    caption: "Wiring an ultrasonic sensor to an Arduino.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "iot", "coding"],
+  }),
+  p("conference-student-award", 1600, 992, {
+    alt: "School students in uniform stand on stage with Robokalam's team and education leaders, receiving a certificate and award at an education conference in Hyderabad.",
+    caption: "School students recognised on stage at an education conference in Hyderabad.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["schools", "recognition", "events", "hyderabad"],
+  }),
+  p("atl-lab-class", 1600, 984, {
+    alt: "Students in uniform sit with notebooks in a brightly painted school innovation lab during a Robokalam session at a residential school near Warangal.",
+    caption: "A Robokalam session in a school innovation lab near Warangal.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["schools", "classes", "lab", "warangal"],
+  }),
   p("kids-building-1", 1280, 854, {
     alt: "Young students in school uniform sitting on the floor, building a robot car chassis together.",
     caption: "Building a robot car together.", people: "children", consentConfirmed: false, tags: ["classes", "robotics", "schools"],

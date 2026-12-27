@@ -135,7 +135,7 @@ export const audiences: Audience[] = [
       { title: "Run and show", body: "Every class builds; parents see portfolios, certificates and showcases." },
     ],
     gets: ["A lab that is set up, staffed and maintained for you", "Curriculum for every class you choose", "Teacher training and lesson plans", "Progress reports and certificates on AADHYA", "Showcase events for parents"],
-    gallery: ["robotics-zone", "space-zone", "coding-zone", "robot-soccer", "iot-sensor-project", "t-hub-event"],
+    gallery: ["camp-lab-table", "conference-student-award", "robotics-zone", "camp-block-coding", "coding-zone", "iot-sensor-project"],
     faqs: [
       { q: "Which boards do you support?", a: "CBSE, ICSE, state boards and international curricula. The curriculum map follows your board's syllabus." },
       { q: "How much space do we need?", a: "A single classroom is enough for most schools. The Lab Planner suggests the zones for the room you have." },
@@ -170,7 +170,7 @@ export const audiences: Audience[] = [
       { title: "Share", body: "Attendance, projects and consented photos for the school and the funder." },
     ],
     gets: ["Every kit brought to the school", "Lessons in Telugu or English", "Teacher training that stays with the school", "Reports for the headmaster, the district and the funder", "Children's photos only with parents' written consent"],
-    gallery: ["space-zone", "robotics-zone", "coding-zone", "science-day-warangal", "iot-sensor-project", "robot-soccer"],
+    gallery: ["atl-lab-class", "space-zone", "robotics-zone", "science-day-warangal", "camp-ultrasonic-build", "iot-sensor-project"],
     faqs: [
       { q: "Is there a cost to the school?", a: "Programmes are funded through government schemes or by CSR partners, so most government schools pay nothing. We help find the funding." },
       { q: "Do you teach in Telugu?", a: "Yes. Sessions run in Telugu, English or both, whichever the class understands best." },
