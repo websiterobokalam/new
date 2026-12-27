@@ -182,6 +182,18 @@ export const photos: Photo[] = [
   }),
 
   /* ---------- Children: shown only with parents' written consent ---------- */
+  p("school-led-circuit", 1080, 1516, {
+    alt: "Schoolgirls in headscarves hold up the LED and coin-cell circuits they have just built, looking up at their instructor during a hands-on electronics session.",
+    caption: "First light: each student's own LED circuit.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["schools", "iot", "classes"],
+  }),
+  p("camp-mentor-laptop", 1600, 716, {
+    alt: "A Robokalam mentor points at a laptop screen as a student in glasses follows along, with a box of electronics parts on the desk in a creative lab.",
+    caption: "One-on-one with a mentor at the Dasara camp.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "coding", "lab"],
+  }),
+  p("school-hall-talk", 1600, 1877, {
+    alt: "Children sitting on mats in a hall decorated with tricolour flags watch a Robokalam instructor walk them through a robotics session, with a robot on the table behind.",
+    caption: "A robotics session in a school hall dressed for Independence Day.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["schools", "robotics", "events"],
+  }),
   p("camp-lab-table", 1600, 1201, {
     alt: "Children at a summer camp work around a big table in a Robokalam lab, wiring Arduino circuits next to Robokalam kit boxes, with a laser engraver and robots on the shelves behind them.",
     caption: "Summer camp: a table full of makers in the lab.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["camps", "lab", "robotics", "iot"],
