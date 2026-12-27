@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "./Logo";
 import { RegionPicker } from "./RegionPicker";
+import { PopMenu } from "./PopMenu";
 import { AccountLink } from "./AccountLink";
 import { osEnabled, osLinks } from "@/lib/os";
 import { SmartLink } from "./SmartLink";
@@ -43,10 +44,12 @@ export function Header() {
         <div className="flex items-center gap-1.5">
           <RegionPicker />
           <AccountLink osLogin={osEnabled() ? osLinks.login() : undefined} />
-          <details className="relative lg:hidden">
-            <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-surface" aria-label="Menu">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-            </summary>
+          <PopMenu
+            className="relative lg:hidden"
+            summaryClassName="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-surface"
+            label="Menu"
+            summary={<svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>}
+          >
             <nav aria-label="Mobile menu" className="card absolute right-0 top-12 grid w-56 gap-1 p-2">
               {nav.map((n) => (
                 <Link key={n.href} href={n.href} className="rounded-xl px-4 py-3 font-semibold text-heading hover:bg-panel md:hidden">
@@ -59,7 +62,7 @@ export function Header() {
                 </SmartLink>
               ))}
             </nav>
-          </details>
+          </PopMenu>
         </div>
       </div>
     </header>
