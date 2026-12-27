@@ -65,7 +65,7 @@ export const kits: ContentPage = {
   title: "The ASHAER Box. STEAM you can hold.",
   lede: "Our kits blend on-demand AI, IoT and coding classes with STEAM kits, because children learn best through play and remember it for longer. Each ASHAER pack is matched to an Ashaer level.",
   description: "ASHAER Box and Robokalam kits: activity cards, interactive labels, engaging projects and innovation challenges.",
-  actions: [{ href: EXTERNAL.shop.href, label: "Shop kits", primary: true }, { href: EXTERNAL.ashaerLabs.href, label: "Visit ASHAER Labs" }],
+  actions: [{ href: EXTERNAL.shop.href, label: "Shop kits", primary: true }, { href: "/21c-lab", label: "See the 21C STEM & AI Lab" }],
   index: true,
   blocks: [
     {

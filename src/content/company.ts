@@ -24,7 +24,6 @@ export const EXTERNAL = {
   shop: { href: "https://shop.robokalam.com", label: "Shop", line: "ASHAER Box, kits and parts." },
   school: { href: "https://school.robokalam.com", label: "School portal", line: "Robokalam's school solutions site." },
   validate: { href: "https://validate.robokalam.com", label: "Certificate validation", line: "Check that a Robokalam certificate is genuine." },
-  ashaerLabs: { href: "https://robokalam.com/ashaerlabs/", label: "ASHAER Labs", line: "Classes blended with STEAM kits, and lab bookings." },
   careers: { href: "https://app.pyjamahr.com/careers?company=Robokalam&company_uuid=71BA5814DB", label: "Open roles on PyjamaHR", line: "Every open role at Robokalam." },
   film: { href: "https://www.youtube.com/watch?v=OnH2-on5O6o", label: "Watch the Robokalam film", line: "On YouTube." },
 } as const;
@@ -33,7 +32,7 @@ export const SOCIAL = [
   { name: "LinkedIn", href: "https://www.linkedin.com/company/robokalam" },
   { name: "Instagram", href: "https://www.instagram.com/robokalam" },
   { name: "Facebook", href: "https://www.facebook.com/robokalam" },
-  { name: "YouTube", href: "https://www.youtube.com/watch?v=OnH2-on5O6o" },
+  { name: "YouTube", href: "https://www.youtube.com/@ROBOKALAM" },
   { name: "Pinterest", href: "https://www.pinterest.com/robokalam" },
 ] as const;
 

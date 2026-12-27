@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { regions, type RegionId } from "@/content/site";
 
 /**
@@ -9,6 +9,22 @@ import { regions, type RegionId } from "@/content/site";
  */
 export function RegionPicker() {
   const [region, setRegion] = useState<RegionId>("ts-ap");
+  const menu = useRef<HTMLDetailsElement>(null);
+  // The menu closes itself: after a choice, on a tap or click outside it, and on Escape.
+  useEffect(() => {
+    const close = (e: Event) => {
+      const el = menu.current;
+      if (!el?.open) return;
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== "Escape") return;
+        el.open = false;
+        el.querySelector("summary")?.focus();
+      } else if (!el.contains(e.target as Node)) el.open = false;
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
+  }, []);
   useEffect(() => {
     const m = document.cookie.match(/(?:^|; )rk_region=([^;]+)/);
     if (m && regions.some((r) => r.id === m[1])) setRegion(m[1] as RegionId);
@@ -16,10 +32,12 @@ export function RegionPicker() {
   function choose(id: RegionId) {
     setRegion(id);
     document.cookie = `rk_region=${id}; path=/; max-age=31536000; samesite=lax`;
+    const el = menu.current;
+    if (el) { el.open = false; el.querySelector("summary")?.focus(); }
   }
   const current = regions.find((r) => r.id === region)!;
   return (
-    <details className="relative hidden sm:block">
+    <details ref={menu} className="relative hidden sm:block">
       <summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm font-semibold text-heading" aria-label={`Region: ${current.name}. Change region`}>
         <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
         {current.id === "ts-ap" ? "TS · AP" : current.id === "india" ? "India" : "Intl"}

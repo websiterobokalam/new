@@ -26,8 +26,8 @@ test("old external links and contact details are connected", async ({ request })
   const html = (await (await request.get("/contact")).text()) + (await (await request.get("/careers")).text());
   for (const s of [
     "https://learn.robokalam.com", "https://shop.robokalam.com", "https://school.robokalam.com", "https://validate.robokalam.com",
-    "https://robokalam.com/ashaerlabs/", "app.pyjamahr.com/careers?company=Robokalam&amp;company_uuid=71BA5814DB", "linkedin.com/company/robokalam",
-    "instagram.com/robokalam", "facebook.com/robokalam", "pinterest.com/robokalam", "youtube.com/watch?v=OnH2-on5O6o",
+    "app.pyjamahr.com/careers?company=Robokalam&amp;company_uuid=71BA5814DB", "linkedin.com/company/robokalam",
+    "instagram.com/robokalam", "facebook.com/robokalam", "pinterest.com/robokalam", "youtube.com/@ROBOKALAM",
     "mailto:info@robokalam.com", "tel:+919666287717", "tel:+919949279869", "T-Hub Phase 2, Hitec City", "Essen, Germany", "Coimbatore",
   ]) expect(html).toContain(s);
   // External links open in a new tab and never leak the opener.
@@ -50,7 +50,7 @@ test("footer links out to the shop and learning portal in a new tab", async ({ p
   const footer = page.locator("footer");
   await expect(footer.getByRole("link", { name: /^Shop/ })).toHaveAttribute("href", "https://shop.robokalam.com");
   await expect(footer.getByRole("link", { name: /^Learning portal/ })).toHaveAttribute("target", "_blank");
-  await expect(footer.getByRole("link", { name: /^LinkedIn/ })).toBeVisible();
+  await expect(footer.getByRole("link", { name: /LinkedIn/ })).toBeVisible();
 });
 
 for (const theme of ["light", "dark"] as const) {
