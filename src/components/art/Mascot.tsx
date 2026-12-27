@@ -32,8 +32,8 @@ export function MascotHead({ className = "", big = false }: { className?: string
  * Files: /brand/poses/<pose>.webp and <pose>-sm.webp (half size).
  */
 export const POSES = {
-  wave: [370, 538], tablet: [342, 571], reading: [456, 532], idea: [467, 569], laptop: [549, 575],
-  rover: [460, 558], run: [400, 566], board: [645, 584],
+  wave: [366, 537], tablet: [319, 569], reading: [447, 530], idea: [467, 568], laptop: [544, 574],
+  rover: [460, 554], run: [400, 563], board: [645, 584],
   happy: [426, 323], excited: [419, 324], thinking: [416, 340],
   "icon-navy": [393, 393], "icon-green": [393, 393], "icon-orange": [393, 393],
 } as const;

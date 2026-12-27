@@ -112,7 +112,7 @@
   p { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; border-radius: 6px; }
   [data-theme="dark"] :focus-visible, [data-theme="dark"] .chip:has(input:focus-visible) { outline-color: var(--color-teal); }
-  ::selection { background: #00CBD655; }
+  ::selection { background: #6BBFBA55; }
 }
 
 /* ---------- Components ---------- */
@@ -168,7 +168,7 @@
     width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; border-radius: 0.9rem;
     background: var(--surface); border: 1.5px solid var(--line); color: var(--fg); font-size: 1rem;
   }
-  .input:focus { border-color: var(--color-brand); outline: none; box-shadow: 0 0 0 4px #0098D633; }
+  .input:focus { border-color: var(--color-brand); outline: none; box-shadow: 0 0 0 4px #2F7F9E33; }
   .chip {
     display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0.5rem 1rem;
     border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 550; cursor: pointer;
@@ -294,8 +294,8 @@
 
 /* Lab at Night: screens light one by one as the section powers on */
 .lab-screen { transition: background-color .5s ease, box-shadow .5s ease; transition-delay: calc(var(--i, 0) * 140ms + 300ms); }
-[data-on="true"] .lab-screen { background: #6BBFBA; box-shadow: 0 0 18px #00CBD699; }
-[data-on="true"] .lab-bench:nth-child(4n+2) .lab-screen { background: #4C9A7A; box-shadow: 0 0 18px #00B16A99; }
+[data-on="true"] .lab-screen { background: #6BBFBA; box-shadow: 0 0 18px #6BBFBA99; }
+[data-on="true"] .lab-bench:nth-child(4n+2) .lab-screen { background: #4C9A7A; box-shadow: 0 0 18px #4C9A7A99; }
 .lab-progress { width: 0; background: var(--kalam-gradient); transition: width 2.4s var(--ease-out-soft) .3s; }
 [data-on="true"] .lab-progress, .no-js .lab-progress { width: 100%; }
 
