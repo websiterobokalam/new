@@ -28,7 +28,7 @@ export default function WorkWithUs() {
         }}
       />
       <section className="relative overflow-hidden pb-10 pt-12 sm:pt-20" style={{ viewTransitionName: "door-hero" }}>
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 80% 0%, rgba(26,176,226,.18), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 80% 0%, rgba(58,140,170,.18), transparent 70%)" }} />
         <div className="wrap relative max-w-5xl">
           <p className="eyebrow">Who we work with</p>
           <h1 className="display-xl mt-4 max-w-4xl">Technology education <span className="grad-text">with every partner</span> it takes.</h1>

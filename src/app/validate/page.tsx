@@ -25,7 +25,7 @@ export default async function Validate({ searchParams }: { searchParams: Promise
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Validate a certificate", path: "/validate" }])} />
       <section className="relative overflow-hidden pb-16 pt-12 sm:pt-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(0,152,214,.16), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(47,127,158,.16), transparent 70%)" }} />
         <div className="wrap relative max-w-3xl">
           <p className="eyebrow">Certificates</p>
           <h1 className="display-xl mt-3">Validate a Robokalam certificate.</h1>
@@ -42,7 +42,7 @@ export default async function Validate({ searchParams }: { searchParams: Promise
           {asked && (
             <div id="result" role="status" className="mt-6">
               {cert && !cert.revoked ? (
-                <div className="rounded-2xl border border-[#9AD9B5] bg-leafmist p-6 text-navy">
+                <div className="rounded-2xl border border-[#A9CDB8] bg-leafmist p-6 text-navy">
                   <p className="text-lg font-bold">✓ Genuine Robokalam certificate</p>
                   <dl className="mt-3 grid gap-2 sm:grid-cols-2">
                     <div><dt className="text-sm">Issued to</dt><dd className="font-semibold">{cert.holder}</dd></div>

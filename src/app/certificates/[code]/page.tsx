@@ -28,14 +28,14 @@ export default async function CertificatePage({ params }: { params: Promise<{ co
             This certificate was revoked by Robokalam{c.revokeReason ? `: ${c.revokeReason}` : ""}. It is not valid.
           </p>
         )}
-        <article aria-label="Certificate" className={`relative overflow-hidden rounded-[1.75rem] border-[6px] border-double border-[#0098D6] bg-white p-8 text-center text-[#04202F] shadow-[var(--shadow-lift)] sm:p-14 print:shadow-none ${c.revoked ? "opacity-50" : ""}`}>
+        <article aria-label="Certificate" className={`relative overflow-hidden rounded-[1.75rem] border-[6px] border-double border-[#2F7F9E] bg-white p-8 text-center text-[#0C2733] shadow-[var(--shadow-lift)] sm:p-14 print:shadow-none ${c.revoked ? "opacity-50" : ""}`}>
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-2" style={{ background: "var(--kalam-gradient)" }} />
           <img src="/brand/robokalam-logo-400.png" alt="Robokalam, literature of technologies" width={200} height={56} className="mx-auto h-12 w-auto" />
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-[#00445F]">{c.kind === "kalamite" ? "Certificate of qualification" : "Certificate of completion"}</p>
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-[#123F52]">{c.kind === "kalamite" ? "Certificate of qualification" : "Certificate of completion"}</p>
           <p className="mt-6 text-lg text-[#3d5a6c]">This certifies that</p>
-          <p className="mt-2 font-[family-name:var(--font-brand)] text-4xl font-bold text-[#00445F] sm:text-5xl">{c.holder}</p>
+          <p className="mt-2 font-[family-name:var(--font-brand)] text-4xl font-bold text-[#123F52] sm:text-5xl">{c.holder}</p>
           <p className="mt-4 text-lg text-[#3d5a6c]">{c.kind === "kalamite" ? "has qualified as a" : "has successfully completed"}</p>
-          <h1 className="mt-2 text-2xl font-bold !text-[#04202F] sm:text-3xl">{c.title}</h1>
+          <h1 className="mt-2 text-2xl font-bold !text-[#0C2733] sm:text-3xl">{c.title}</h1>
           {c.detail && <p className="mx-auto mt-3 max-w-xl text-sm text-[#3d5a6c]">{c.detail}</p>}
           <dl className="mx-auto mt-10 grid max-w-2xl gap-4 text-sm sm:grid-cols-3">
             <div><dt className="font-mono text-xs uppercase tracking-wider text-[#3d5a6c]">Issued</dt><dd className="mt-1 font-semibold">{longDate(c.issuedAt)}</dd></div>

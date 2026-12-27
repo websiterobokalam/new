@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Literature of Technologies. Build real tech, from age 6.",
     start_url: "/app",
     display: "standalone",
-    background_color: "#F2F6FF",
-    theme_color: "#00445F",
+    background_color: "#F7F7F4",
+    theme_color: "#123F52",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

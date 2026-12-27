@@ -39,7 +39,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <JsonLd data={blogPostingLd(p)} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }])} />
       <header className="relative overflow-hidden pb-8 pt-10 sm:pt-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(0,152,214,.16), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(47,127,158,.16), transparent 70%)" }} />
         <div className="wrap relative max-w-3xl">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <ol className="flex flex-wrap gap-1.5">
@@ -68,7 +68,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 {s.bullets && <ul className="grid gap-2 pl-5 [list-style:disc] marker:text-[var(--color-brand)]">{s.bullets.map((t) => <li key={t}>{t}</li>)}</ul>}
                 {s.steps && <ol className="grid gap-2 pl-5 [list-style:decimal] marker:font-semibold marker:text-[var(--color-brand)]">{s.steps.map((t) => <li key={t}>{t}</li>)}</ol>}
                 {s.code && (
-                  <pre className="overflow-x-auto rounded-xl bg-night p-4 text-sm leading-relaxed text-[#e6f4fb]" tabIndex={0} aria-label={`${s.code.lang} code`}><code>{s.code.text}</code></pre>
+                  <pre className="overflow-x-auto rounded-xl bg-night p-4 text-sm leading-relaxed text-[#EBF1EF]" tabIndex={0} aria-label={`${s.code.lang} code`}><code>{s.code.text}</code></pre>
                 )}
                 {s.after?.map((t) => <p key={t}>{t}</p>)}
               </div>
@@ -76,7 +76,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           ))}
         </div>
 
-        <aside className="consult-card mt-12 flex flex-col gap-4 p-8 text-[#c9dbe5] sm:flex-row sm:items-center sm:justify-between">
+        <aside className="consult-card mt-12 flex flex-col gap-4 p-8 text-[#C5D6D3] sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xl font-bold !text-white">Ready to build?</p>
           <Link href={p.cta.href} className="btn btn-primary">{p.cta.label}</Link>
         </aside>

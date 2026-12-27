@@ -9,7 +9,7 @@ export function EventCard({ e }: { e: PublicEvent }) {
   const left = seatsLeft(e);
   return (
     <Link href={`/events/${e.slug}`} className="solution-card flex w-full gap-5 p-5">
-      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-center leading-tight text-[var(--color-ink)]" style={{ background: "var(--kalam-gradient)" }} aria-hidden>
+      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-center leading-tight text-[var(--color-ink)]" style={{ background: "var(--mist-gradient)" }} aria-hidden>
         <span><span className="block text-2xl font-bold">{day(e.starts_at)}</span><span className="block text-xs font-semibold uppercase">{mon(e.starts_at)}</span></span>
       </span>
       <span className="grid gap-1">

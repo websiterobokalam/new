@@ -28,7 +28,7 @@ const cols = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-night text-[#c9dbe5]" data-noprint>
+    <footer className="relative overflow-hidden bg-night text-[#C5D6D3]" data-noprint>
       <div className="wrap pb-12 pt-16">
         {/* The Kalam Line ends with the name: bold letters that spring in, a rolling colour wave, and a spark. */}
         <div data-power>
@@ -47,7 +47,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
           <div className="col-span-2 flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-white/15 pb-8 sm:col-span-3 lg:col-span-6">
             <span className="rounded-xl bg-white px-3 py-2"><Wordmark /></span>
-            <p className="max-w-md text-sm leading-relaxed text-[#E3F4F8]">{SITE.positioning}</p>
+            <p className="max-w-md text-sm leading-relaxed text-[#E6EEEC]">{SITE.positioning}</p>
           </div>
           {cols.map((c) => (
             <nav key={c.title} aria-label={c.title}>
@@ -74,7 +74,7 @@ export function Footer() {
                       {"main" in o && o.main ? <span className="footer-badge">Head office</span> : null}
                       {o.city === "Essen" ? <span className="footer-badge">International</span> : null}
                     </p>
-                    <address className="mt-1 text-sm not-italic leading-relaxed text-[#C9E3EC]">{o.line}</address>
+                    <address className="mt-1 text-sm not-italic leading-relaxed text-[#C5D6D3]">{o.line}</address>
                     <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.line)}`} target="_blank" rel="noopener noreferrer" className="footer-maplink">
                       Open in Maps <IconArrow className="h-3.5 w-3.5" /><span className="sr-only"> (opens in a new tab)</span>
                     </a>
@@ -87,11 +87,11 @@ export function Footer() {
             <span className="font-semibold text-white">Franchises</span>
             {FRANCHISES.map((f) => (
               <span key={f.name} className="footer-franchise">
-                <IconPin className="h-4 w-4 text-[#FFD31D]" />
+                <IconPin className="h-4 w-4 text-[#E4BE63]" />
                 {f.href ? <Link href={f.href}>{f.name}</Link> : f.name}
               </span>
             ))}
-            <Link href="/locations" className="ml-auto text-[#FFE58A]">All locations</Link>
+            <Link href="/locations" className="ml-auto text-[#EDD9A3]">All locations</Link>
           </div>
         </section>
         <div className="mt-10 grid gap-8 border-t border-white/15 pt-8 md:grid-cols-2">
@@ -102,7 +102,7 @@ export function Footer() {
                 <li key={p.tel}><a href={`tel:${p.tel}`} className="footer-contact"><span className="footer-contact-icon"><IconPhone className="h-4 w-4" /></span>{p.label}</a></li>
               ))}
               <li><a href={`mailto:${CONTACT.email}`} className="footer-contact"><span className="footer-contact-icon"><IconMail className="h-4 w-4" /></span>{CONTACT.email}</a></li>
-              <li className="footer-contact text-[#C9E3EC]"><span className="footer-contact-icon"><IconClock className="h-4 w-4" /></span>{CONTACT.hours}</li>
+              <li className="footer-contact text-[#C5D6D3]"><span className="footer-contact-icon"><IconClock className="h-4 w-4" /></span>{CONTACT.hours}</li>
             </ul>
           </div>
           <nav aria-label="Follow Robokalam">
@@ -119,7 +119,7 @@ export function Footer() {
                 );
               })}
             </ul>
-            <p className="mt-4 text-sm text-[#C9E3EC]">Stories from our labs, classes and events.</p>
+            <p className="mt-4 text-sm text-[#C5D6D3]">Stories from our labs, classes and events.</p>
           </nav>
         </div>
         </div>
