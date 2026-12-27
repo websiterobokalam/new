@@ -1,17 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Kiko } from "./art/Kiko";
-import { Mascot } from "./art/Mascot";
+import { Mascot, MascotPose } from "./art/Mascot";
 
-type Who = "kiko" | "mascot";
+type Who = "wave" | "mascot";
 const LINES: Record<Who, string[]> = {
-  kiko: ["Hi, I'm Kiko!", "Let's build a robot!", "Beep boop! 👋", "See you in class!"],
-  mascot: ["Keep building!", "You've got this! 👍", "Hello, Kiko!", "Come learn with us!"],
+  wave: ["Hi there! 👋", "Let's build a robot!", "Beep boop!", "See you in class!"],
+  mascot: ["Keep building!", "You've got this! 👍", "Hello, friend!", "Come learn with us!"],
 };
 
 /**
- * Kiko (left) and the Robokalam mascot (right) at the foot of every page.
- * Kiko's eyes follow the pointer left and right across the footer; tapping
+ * Two official Robokalam mascots at the foot of every page: waving (left) and
+ * thumbs up (right). The waving one leans toward the pointer across the footer; tapping
  * either friend makes them hop and say something. Both are real buttons.
  *
  * The images are rendered once and never re-created: the hop is a one-off
@@ -19,7 +18,7 @@ const LINES: Record<Who, string[]> = {
  */
 export function FooterFriends() {
   const root = useRef<HTMLDivElement>(null);
-  const bodies = useRef<Record<Who, HTMLSpanElement | null>>({ kiko: null, mascot: null });
+  const bodies = useRef<Record<Who, HTMLSpanElement | null>>({ wave: null, mascot: null });
   const [say, setSay] = useState<{ who: Who; text: string; n: number } | null>(null);
   const count = useRef(0);
 
@@ -28,7 +27,7 @@ export function FooterFriends() {
     const footer = el?.closest("footer");
     if (!el || !footer || !window.matchMedia("(hover: hover)").matches) return;
     const move = (e: PointerEvent) => {
-      const k = el.querySelector(".footer-kiko")?.getBoundingClientRect();
+      const k = el.querySelector(".footer-wave")?.getBoundingClientRect();
       if (!k) return;
       const look = Math.max(-1, Math.min(1, (e.clientX - (k.left + k.width / 2)) / (window.innerWidth / 3)));
       el.style.setProperty("--look", look.toFixed(3));
@@ -67,15 +66,15 @@ export function FooterFriends() {
   const friend = (who: Who, label: string, art: React.ReactNode) => (
     <button type="button" className="footer-friend" aria-label={label} onClick={() => poke(who)}>
       <span ref={(el) => { bodies.current[who] = el; }} className="footer-friend-body">{art}</span>
-      {say?.who === who && <span key={`say-${say.n}`} className={`friend-say friend-say-${who === "kiko" ? "left" : "right"}`}>{say.text}</span>}
+      {say?.who === who && <span key={`say-${say.n}`} className={`friend-say friend-say-${who === "wave" ? "left" : "right"}`}>{say.text}</span>}
     </button>
   );
 
   return (
     <div ref={root} className="footer-bots">
       <div className="footer-pair">
-        {friend("kiko", "Say hi to Kiko", <Kiko className="footer-kiko" />)}
-        {friend("mascot", "Say hi to the Robokalam mascot", <Mascot className="footer-mascot" sizes="(min-width: 768px) 180px, 110px" float={false} />)}
+        {friend("wave", "Say hi to the Robokalam mascot, waving", <MascotPose pose="wave" className="footer-wave" sizes="(min-width: 768px) 130px, 80px" />)}
+        {friend("mascot", "Say hi to the Robokalam mascot, thumbs up", <Mascot className="footer-mascot" sizes="(min-width: 768px) 180px, 110px" float={false} />)}
       </div>
       <div aria-hidden className="footer-ground-line" />
       <p className="sr-only" aria-live="polite">{say?.text ?? ""}</p>

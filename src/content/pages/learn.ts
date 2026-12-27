@@ -5,6 +5,7 @@ import { programmes } from "../site";
 /** Learning pages, from old.robokalam.com (learn, electro, codo, advance, summercamp, AIMLbootcamp, ashaerlabs). */
 
 export const programsIndex: ContentPage = {
+  mascot: "reading",
   eyebrow: "Ashaer tracks",
   title: "From first circuit to first robot to first AI.",
   lede: "Four Ashaer tracks take learners from age 6 through electronics, robotics, code and advanced engineering, with camps and bootcamps in between. Every class ends with something that works.",
@@ -20,6 +21,7 @@ export const programsIndex: ContentPage = {
 };
 
 export const bootcamps: ContentPage = {
+  mascot: "laptop",
   eyebrow: "Bootcamps and camps",
   title: "Learn today, lead tomorrow.",
   lede: "Short, intense programmes with a clear finish line: the AIML Bootcamp for older students and college learners, and the Robotics Summer Camp for the holidays.",
@@ -43,6 +45,7 @@ export const bootcamps: ContentPage = {
 };
 
 export const internships: ContentPage = {
+  mascot: "laptop",
   eyebrow: "Internships",
   title: "Build for real clients, with Robokalam.",
   lede: "For college students in engineering, degree and master's programmes. Work on live products, curriculum and hardware, alongside our team, from anywhere.",
@@ -61,6 +64,7 @@ export const internships: ContentPage = {
 };
 
 export const kits: ContentPage = {
+  mascot: "rover",
   eyebrow: "Kits",
   title: "The ASHAER Box. STEAM you can hold.",
   lede: "Our kits blend on-demand AI, IoT and coding classes with STEAM kits, because children learn best through play and remember it for longer. Each ASHAER pack is matched to an Ashaer level.",

@@ -28,7 +28,11 @@ export type Block =
   /** A short notice, e.g. "Draft pending legal review". */
   | { kind: "note"; text: string };
 
+import type { Pose } from "@/components/art/Mascot";
+
 export type ContentPage = {
+  /** Official mascot pose shown beside the page title. */
+  mascot?: Pose;
   eyebrow: string;
   title: string;
   lede: string;

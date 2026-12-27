@@ -1,5 +1,5 @@
 import { LogoMark } from "../Logo";
-import { Mascot, MascotHead } from "./Mascot";
+import { Mascot, MascotHead, MascotPose } from "./Mascot";
 
 /** Slowly rotating badge that sits beside the hero. */
 export function RotatingBadge({ className = "" }: { className?: string }) {
@@ -25,7 +25,9 @@ export function RotatingBadge({ className = "" }: { className?: string }) {
 export function KalamBot({ className = "", mood = "idle", full = false }: { className?: string; mood?: "idle" | "wave"; full?: boolean }) {
   return (
     <span className={`kalam-bot inline-block ${className}`} data-mood={mood} aria-hidden>
-      {full ? <Mascot float={false} className="h-full w-full object-contain" sizes="160px" /> : <MascotHead className="h-full w-full object-contain" />}
+      {full
+        ? (mood === "wave" ? <MascotPose pose="wave" className="h-full w-full object-contain" sizes="160px" /> : <Mascot float={false} className="h-full w-full object-contain" sizes="160px" />)
+        : (mood === "wave" ? <MascotPose pose="excited" className="h-full w-full object-contain" sizes="96px" /> : <MascotHead className="h-full w-full object-contain" />)}
     </span>
   );
 }

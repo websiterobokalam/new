@@ -38,13 +38,13 @@ test("real photos: galleries show lab and event photos, never children's photos 
   for (const id of ["robotics-zone", "space-zone", "coding-zone", "robot-demo-kids"]) expect(lab).toContain(`/images/real/${id}`);
 });
 
-test("footer friends: Kiko and the mascot say hi when tapped, without covering footer links", async ({ page }) => {
+test("footer friends: both official mascots say hi when tapped, without covering footer links", async ({ page }) => {
   await page.goto("/about");
-  const kiko = page.getByRole("button", { name: "Say hi to Kiko" });
-  await kiko.scrollIntoViewIfNeeded();
-  await kiko.click();
+  const wave = page.getByRole("button", { name: "Say hi to the Robokalam mascot, waving" });
+  await wave.scrollIntoViewIfNeeded();
+  await wave.click();
   const bubble = page.locator(".friend-say");
-  await expect(bubble).toHaveText(/Kiko/);
+  await expect(bubble).toHaveText(/Hi there/);
   const b = (await bubble.boundingBox())!;
   for (const link of await page.locator("footer .footer-ground a").all()) {
     const l = await link.boundingBox();
@@ -52,8 +52,11 @@ test("footer friends: Kiko and the mascot say hi when tapped, without covering f
     const overlaps = b.x < l.x + l.width && b.x + b.width > l.x && b.y < l.y + l.height && b.y + b.height > l.y;
     expect(overlaps, (await link.textContent()) ?? "").toBe(false);
   }
-  await page.getByRole("button", { name: "Say hi to the Robokalam mascot" }).click();
+  await page.getByRole("button", { name: "Say hi to the Robokalam mascot, thumbs up" }).click();
   await expect(bubble).toHaveCount(1);
+  // No other robot character: both friends are the official mascot.
+  await expect(page.locator("footer .footer-friend img[data-pose='wave']")).toHaveCount(1);
+  await expect(page.locator("footer svg.kiko")).toHaveCount(0);
 });
 
 test("photo gallery: filters, full-screen viewer with next/previous, keyboard and Escape", async ({ page }) => {
@@ -86,11 +89,10 @@ test("photo gallery: filters, full-screen viewer with next/previous, keyboard an
 
 test("footer friends: rapid taps never duplicate the robots", async ({ page }) => {
   await page.goto("/about");
-  const mascot = page.getByRole("button", { name: "Say hi to the Robokalam mascot" });
+  const mascot = page.getByRole("button", { name: "Say hi to the Robokalam mascot, thumbs up" });
   await mascot.scrollIntoViewIfNeeded();
   for (let i = 0; i < 6; i++) await mascot.click({ delay: 10 });
-  await expect(page.locator(".footer-friend img")).toHaveCount(1);
-  await expect(page.locator(".footer-friend svg.kiko")).toHaveCount(1);
+  await expect(page.locator(".footer-friend img")).toHaveCount(2);
   await expect(page.locator(".friend-say")).toHaveCount(1);
 });
 
