@@ -124,6 +124,42 @@ export const photos: Photo[] = [
     alt: "A Robokalam speaker answers a standing student's question in an engineering classroom while classmates turn to listen.",
     caption: "Questions from the floor, answered one by one.", people: "adults", tags: ["colleges", "eee", "classes", "warangal"],
   }),
+  p("igniting-talk", 1600, 898, {
+    alt: "A Robokalam speaker in a white shirt points to a packed amphitheatre of college students at an Igniting Innovation session, with the event title on the screen.",
+    caption: "Igniting Innovation: a full house of college students in Hyderabad.", people: "adults", tags: ["events", "colleges", "community", "hyderabad"],
+  }),
+  p("igniting-launch", 1600, 1067, {
+    alt: "Three Robokalam team members on stage unveil an Igniting Innovation banner in front of a screen reading Workshops and Hackathons.",
+    caption: "Launching Igniting Innovation: workshops, hackathons, meetups and yatras.", people: "adults", tags: ["events", "community", "colleges"],
+  }),
+  p("igniting-group", 1600, 900, {
+    alt: "A large group of smiling college students and Robokalam mentors pose together on a stage after an Igniting Innovation session.",
+    caption: "Together after an Igniting Innovation session.", people: "adults", tags: ["events", "community", "colleges"],
+  }),
+  p("hackathon-hall", 1600, 981, {
+    alt: "An open-air college hall full of student teams working at tables with laptops during a hackathon, with the event title on a screen.",
+    caption: "Hackathon day: student teams building in an open college hall.", people: "adults", tags: ["events", "colleges", "cse", "hyderabad"],
+  }),
+  p("hackathon-panel", 1600, 747, {
+    alt: "A speaker with a microphone addresses students from the stage while a panel of guests listens at a college hackathon.",
+    caption: "The jury panel at a college hackathon.", people: "adults", tags: ["events", "colleges", "cse"],
+  }),
+  p("student-pitch", 1600, 1055, {
+    alt: "A college student in a black dress holds a microphone and her phone as she presents her idea on stage beside a podium.",
+    caption: "A student pitches her idea on stage.", people: "adults", tags: ["events", "colleges"],
+  }),
+  p("guest-felicitation", 1600, 708, {
+    alt: "A row of guests and Robokalam team members on a stage with a blue digital backdrop, as one guest is felicitated with a shawl and a bouquet.",
+    caption: "Felicitating a guest on stage at a tech community event.", people: "adults", tags: ["events", "community", "recognition"],
+  }),
+  p("kit-unboxed", 1600, 1147, {
+    alt: "A Robokalam robotics kit unpacked on a white desk: the kit box, an Arduino board, a breadboard, sensors and jumper wires, each in its own labelled pouch.",
+    caption: "Everything in the box: board, sensors and wires, ready to build.", people: "none", tags: ["robotics", "iot"],
+  }),
+  p("drone-propeller", 1600, 1067, {
+    alt: "Close-up of a drone arm with a red propeller and a white propeller guard, resting on a Robokalam kit card on a lab desk.",
+    caption: "Drone parts up close, from the Robokalam kit range.", people: "none", tags: ["robotics", "lab"],
+  }),
   p("eee-industrial-training", 1600, 1201, {
     alt: "Engineering students sit in a circle on the floor with a Robokalam trainer during EEE industrial training, with a soldering station, a laptop and wired sensor boards between them.",
     caption: "EEE industrial training: soldering and sensors, sitting on the lab floor.", people: "adults", tags: ["colleges", "eee", "iot", "classes", "warangal"],
