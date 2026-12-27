@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { photos, isPublishable } from "@/content/photos";
 
 test("hero: the old-site orbit with a robot at its centre, a typing headline and three pill buttons", async ({ page }) => {
   const errors: string[] = [];
@@ -31,10 +32,10 @@ test("real photos: galleries show lab and event photos, never children's photos 
   for (const path of ["/", "/21c-lab", "/events", "/about", "/kits", "/locations/warangal"]) {
     const html = await (await request.get(path)).text();
     expect(html, path).toContain("/images/real/");
-    for (const id of ["kids-building-1", "kids-building-2", "classroom-ldr", "robot-demo-kids", "kid-robodog", "assembly-talk"]) expect(html, `${path} ${id}`).not.toContain(`/images/real/${id}`);
+    for (const ph of photos.filter((p) => !isPublishable(p))) expect(html, `${path} ${ph.id}`).not.toContain(`${ph.src}.webp`);
   }
   const lab = await (await request.get("/21c-lab")).text();
-  for (const id of ["robotics-zone", "space-zone", "coding-zone"]) expect(lab).toContain(`/images/real/${id}`);
+  for (const id of ["robotics-zone", "space-zone", "coding-zone", "robot-demo-kids"]) expect(lab).toContain(`/images/real/${id}`);
 });
 
 test("footer friends: Kiko and the mascot say hi when tapped, without covering footer links", async ({ page }) => {
