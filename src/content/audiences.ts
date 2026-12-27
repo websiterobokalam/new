@@ -135,7 +135,7 @@ export const audiences: Audience[] = [
       { title: "Run and show", body: "Every class builds; parents see portfolios, certificates and showcases." },
     ],
     gets: ["A lab that is set up, staffed and maintained for you", "Curriculum for every class you choose", "Teacher training and lesson plans", "Progress reports and certificates on AADHYA", "Showcase events for parents"],
-    gallery: ["camp-lab-table", "conference-student-award", "robotics-zone", "camp-block-coding", "coding-zone", "iot-sensor-project"],
+    gallery: ["camp-lab-table", "school-led-circuit", "conference-student-award", "robotics-zone", "camp-block-coding", "camp-mentor-laptop", "workshop-certificates-2019", "school-assembly-session", "coding-zone", "iot-sensor-project"],
     faqs: [
       { q: "Which boards do you support?", a: "CBSE, ICSE, state boards and international curricula. The curriculum map follows your board's syllabus." },
       { q: "How much space do we need?", a: "A single classroom is enough for most schools. The Lab Planner suggests the zones for the room you have." },
