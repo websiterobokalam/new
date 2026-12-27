@@ -77,7 +77,7 @@ export default function WorkWithUs() {
         </div>
       </Section>
 
-      <PhotoGallery eyebrow="From the field" title="Labs, colleges and community." lede="Photos of children appear only with their parents' written consent." ids={["eee-industrial-training", "digital-skills-session-hanamkonda", "warangal-open-mic", "skillsbuild-signup-lab", "science-day-warangal", "tgic-innovation-panchayat", "robotics-zone", "space-zone", "coding-zone"]} />
+      <PhotoGallery eyebrow="From the field" title="Labs, colleges and community." lede="Photos of children appear only with their parents' written consent." ids={["ece-mou-signing", "cse-aiml-lab-mentoring", "digital-skills-session-hanamkonda", "warangal-open-mic", "ece-session-auditorium", "robotics-zone", "cse-aiml-session", "tgic-innovation-panchayat", "eee-industrial-training", "space-zone"]} />
 
       <section className="pb-20">
         <div className="wrap flex flex-wrap items-center gap-3">

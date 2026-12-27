@@ -1,14 +1,46 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 export type GalleryItem = { id: string; src: string; width: number; height: number; alt: string; caption: string; tags: string[]; label?: string };
 
-/** The first photo is featured across the top; the rest keep their real shape (very tall ones are trimmed a little). */
-const shape = (i: number) => (i === 0 ? "pg-feature" : "");
-const ratio = (it: GalleryItem) => `${it.width} / ${Math.min(it.height, Math.round(it.width * 1.3))}`;
+/**
+ * Bento tiles: the first photo is big (2x2); panoramas go wide, portraits go tall, and a steady rhythm
+ * of big and wide tiles keeps the grid lively. The grid packs densely, so there are no holes.
+ */
+const shape = (it: GalleryItem, i: number) => {
+  const r = it.width / it.height;
+  if (r < 0.9) return "pg-tall";
+  const beat = ["pg-xl", "", "", "pg-wide", "", r < 1.45 ? "pg-tall" : "", "", "pg-wide"][i % 8];
+  if (beat === "" && r >= 2.2) return "pg-wide";
+  return beat;
+};
 
-export function GalleryGrid({ items, filters, title }: { items: GalleryItem[]; filters: { id: string; label: string }[]; title: string }) {
-  const [filter, setFilter] = useState<string | null>(null);
+/** Smooth re-layout when the filter changes, where the browser supports view transitions. */
+const morph = (fn: () => void) => {
+  const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  if (!d.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return fn();
+  d.startViewTransition(() => flushSync(fn));
+};
+
+export function GalleryGrid({ items, filters, title, urlFilter = false }: { items: GalleryItem[]; filters: { id: string; label: string }[]; title: string; urlFilter?: boolean }) {
+  const [filter, setFilterState] = useState<string | null>(null);
+  const vt = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const setFilter = useCallback((f: string | null) => {
+    morph(() => setFilterState(f));
+    if (urlFilter) { const u = new URL(location.href); if (f) u.searchParams.set("f", f); else u.searchParams.delete("f"); history.replaceState(history.state, "", u); }
+  }, [urlFilter]);
+
+  // Start from ?f=ece, and let other parts of the page (the spotlight panels) pick a filter.
+  useEffect(() => {
+    if (!urlFilter) return;
+    const valid = (f: string | null) => (f && filters.some((x) => x.id === f) ? f : null);
+    const fromUrl = valid(new URLSearchParams(location.search).get("f"));
+    if (fromUrl) setFilterState(fromUrl);
+    const onPick = (e: Event) => setFilter(valid((e as CustomEvent<string | null>).detail));
+    window.addEventListener("pg:filter", onPick);
+    return () => window.removeEventListener("pg:filter", onPick);
+  }, [urlFilter, filters, setFilter]);
   const shown = filter ? items.filter((it) => it.tags.includes(filter)) : items;
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -61,16 +93,16 @@ export function GalleryGrid({ items, filters, title }: { items: GalleryItem[]; f
 
       <ul className="pg-grid" aria-label={`${title}: ${shown.length} photos`}>
         {shown.map((it, i) => (
-          <li key={it.id} className={`pg-tile ${shape(i)}`}>
-            <button type="button" className="pg-open" style={{ aspectRatio: ratio(it) }} aria-label={`${it.label ? `${it.label} ` : ""}${it.caption} (open full size)`} onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }}>
+          <li key={it.id} className={`pg-tile ${shape(it, i)}`} style={{ viewTransitionName: `pg-${vt}-${it.id}` }}>
+            <button type="button" className="pg-open" aria-label={`${it.label ? `${it.label} ` : ""}${it.caption} (open full size)`} onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }}>
               <img
                 src={`${it.src}-800.webp`}
                 srcSet={`${it.src}-800.webp 800w, ${it.src}.webp ${Math.min(1600, it.width)}w`}
-                sizes={i === 0 ? "(min-width: 1200px) 1200px, 100vw" : "(min-width: 768px) 400px, 50vw"}
+                sizes={shape(it, i) === "pg-xl" || shape(it, i) === "pg-wide" ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                 width={it.width}
                 height={it.height}
                 alt={it.alt}
-                loading={i < 2 ? "eager" : "lazy"}
+                loading={i < 3 ? "eager" : "lazy"}
                 fetchPriority={i === 0 ? "high" : undefined}
                 decoding="async"
                 className="pg-img"
