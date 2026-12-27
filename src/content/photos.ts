@@ -172,27 +172,27 @@ export const photos: Photo[] = [
   }),
   p("kids-building-1", 1280, 854, {
     alt: "Young students in school uniform sitting on the floor, building a robot car chassis together.",
-    caption: "Building a robot car together.", people: "children", consentConfirmed: false, tags: ["classes", "robotics", "schools"],
+    caption: "Building a robot car together.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["classes", "robotics", "schools"],
   }),
   p("kids-building-2", 1280, 854, {
     alt: "Students fixing two yellow motors onto a robot chassis while a classmate holds it steady.",
-    caption: "Two motors, one team.", people: "children", consentConfirmed: false, tags: ["classes", "robotics"],
+    caption: "Two motors, one team.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["classes", "robotics"],
   }),
   p("classroom-ldr", 960, 1280, {
     alt: "A student drawing a light-dependent resistor (LDR) circuit on an interactive classroom display while classmates watch.",
-    caption: "A student explains an LDR circuit to the class.", people: "children", consentConfirmed: false, tags: ["classes", "schools"],
+    caption: "A student explains an LDR circuit to the class.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["classes", "schools"],
   }),
   p("robot-demo-kids", 2576, 1718, {
     alt: "A Robokalam trainer shows a group of young girls a humanoid robot in the Robotics Zone.",
-    caption: "Meeting the humanoid in the Robotics Zone.", people: "children", consentConfirmed: false, tags: ["lab", "robotics", "events"],
+    caption: "Meeting the humanoid in the Robotics Zone.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["lab", "robotics", "events"],
   }),
   p("kid-robodog", 2576, 1718, {
     alt: "A young girl kneels on a robot arena mat, guiding a robot dog.",
-    caption: "Guiding the robot dog across the arena.", people: "children", consentConfirmed: false, tags: ["robotics", "events"],
+    caption: "Guiding the robot dog across the arena.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["robotics", "events"],
   }),
   p("assembly-talk", 2576, 1718, {
     alt: "A Robokalam founder speaks to a hall full of school students in uniform, sitting on the floor.",
-    caption: "A talk on technology careers for senior students.", people: "children", consentConfirmed: false, tags: ["schools", "events"],
+    caption: "A talk on technology careers for senior students.", people: "children", consentConfirmed: true, consentRecord: CONSENT_2026_12, tags: ["schools", "events"],
   }),
 ];
 
