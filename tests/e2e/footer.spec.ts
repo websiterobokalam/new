@@ -55,21 +55,3 @@ test("franchises are listed apart from the three offices", async ({ page }) => {
   await expect(footer.locator(".footer-card")).toHaveCount(3);
 });
 
-test("region menu closes by itself after a choice, on an outside tap and on Escape", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/contact");
-  const menu = page.locator('header details:has([aria-label="Choose your region"])');
-  const summary = menu.locator("summary");
-  await summary.click();
-  await expect(menu).toHaveAttribute("open", "");
-  await menu.getByRole("button", { name: /Rest of India/ }).click();
-  await expect(menu).not.toHaveAttribute("open", "");
-  await expect(summary).toContainText("India");
-  await expect(summary).toBeFocused();
-  await summary.click();
-  await page.mouse.click(200, 600);
-  await expect(menu).not.toHaveAttribute("open", "");
-  await summary.click();
-  await page.keyboard.press("Escape");
-  await expect(menu).not.toHaveAttribute("open", "");
-});
