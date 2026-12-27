@@ -205,7 +205,7 @@ export const audiences: Audience[] = [
       { title: "Keep going", body: "Next steps for everyone who wants more: courses, internships or teaching as a Kalamite." },
     ],
     gets: ["Kits and trainers for every session", "Sessions in Telugu or English", "Certificates for participants where a course is completed", "Safe sessions for children, with our child-safety rules", "A path to courses, internships and Kalamite roles"],
-    gallery: ["warangal-open-mic", "thub-visit-group", "digital-skills-session-hanamkonda", "science-day-warangal", "t-hub-event", "robot-soccer"],
+    gallery: ["igniting-group", "warangal-open-mic", "thub-visit-group", "digital-skills-session-hanamkonda", "science-day-warangal", "t-hub-event", "igniting-launch"],
     faqs: [
       { q: "Who can come to a meetup?", a: "Students, young professionals, founders and anyone curious about technology. Children's sessions are separate and follow our child-safety rules." },
       { q: "Can you run a session at our NGO?", a: "Yes. We design sessions with you for the children or young people you serve, and bring the kits." },
@@ -240,7 +240,7 @@ export const audiences: Audience[] = [
       { title: "Certify", body: "Certificates students can verify online, and a report for your NAAC and NBA files." },
     ],
     gets: ["Training timed to your academic calendar", "Certificates students can verify online", "Reports for your NAAC and NBA documentation", "Internship and teaching opportunities for your students", "Faculty workshops with lab exercises to keep"],
-    gallery: ["ece-mou-signing", "cse-aiml-lab-mentoring", "skills-orientation-auditorium", "intern-breadboard", "cse-aiml-session", "thub-visit-group", "ece-session-auditorium", "eee-seminar-hall"],
+    gallery: ["ece-mou-signing", "cse-aiml-lab-mentoring", "skills-orientation-auditorium", "intern-breadboard", "cse-aiml-session", "thub-visit-group", "ece-session-auditorium", "eee-seminar-hall", "igniting-talk", "hackathon-hall"],
     faqs: [
       { q: "Which branches is industrial training for?", a: "EEE, ECE, CSE, IT and mechanical students, with projects chosen for each branch." },
       { q: "Do students get certificates?", a: "Yes. Every certificate has a code that anyone can verify online." },
