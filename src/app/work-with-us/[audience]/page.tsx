@@ -51,7 +51,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
 
       {/* Hero: words left, a real photo right */}
       <section className="relative overflow-hidden pb-14 pt-12 sm:pb-20 sm:pt-16" style={{ viewTransitionName: "door-hero" }}>
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(0,203,214,.16), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(107,191,186,.16), transparent 70%)" }} />
         <div className="wrap relative grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <nav aria-label="Breadcrumb" className="text-sm text-muted">
@@ -67,7 +67,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
           </div>
           {hero && (
             <figure className="relative">
-              <div aria-hidden className="absolute -inset-3 -z-10 rotate-2 rounded-[2rem] bg-gradient-to-br from-[#0098D6]/25 to-[#00CBD6]/10" />
+              <div aria-hidden className="absolute -inset-3 -z-10 rotate-2 rounded-[2rem] bg-gradient-to-br from-[#2F7F9E]/25 to-[#6BBFBA]/10" />
               <RealPhoto ph={hero} priority sizes="(min-width: 1024px) 44vw, 92vw" className="aspect-[4/3] w-full rounded-[1.75rem] border border-line object-cover shadow-xl" />
               <figcaption className="mt-3 text-sm text-muted">{hero.caption}</figcaption>
             </figure>
@@ -82,7 +82,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
             {a.programmes.map((p, i) => (
               <li key={p.title} data-stagger className="flex">
                 <div className="card flex w-full flex-col p-6">
-                  <span aria-hidden className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#0098D6] to-[#00CBD6] text-sm font-bold text-white">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#2F7F9E] to-[#6BBFBA] text-sm font-bold text-white">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="mt-4 text-lg font-bold text-heading">{p.title}</h3>
                   <p className="mt-2 text-muted">{p.body}</p>
                   {p.href && <Link href={p.href} className="mt-auto pt-4 font-semibold text-link">Learn more →</Link>}
@@ -99,7 +99,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
             <SectionHead eyebrow="How it works" title="Four steps, one team." />
             <ol className="mt-10 grid gap-5 sm:grid-cols-2">
               {a.steps.map((s, i) => (
-                <li key={s.title} data-stagger className="relative rounded-2xl border border-line bg-white/70 p-6">
+                <li key={s.title} data-stagger className="relative rounded-2xl border border-line bg-surface/70 p-6">
                   <p className="text-sm font-bold uppercase tracking-wider text-link">Step {i + 1}</p>
                   <h3 className="mt-1 text-xl font-bold text-heading">{s.title}</h3>
                   <p className="mt-2 text-muted">{s.body}</p>
@@ -108,10 +108,10 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
             </ol>
           </div>
           <div className="self-start rounded-3xl bg-[#012f7b] p-8 text-white shadow-xl">
-            <p className="eyebrow !text-[#FFD31D]">What you get</p>
+            <p className="eyebrow !text-[#E4BE63]">What you get</p>
             <ul className="mt-5 grid gap-4">
               {a.gets.map((g) => (
-                <li key={g} className="flex gap-3"><span aria-hidden className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#FFD31D] text-xs font-bold text-[#012f7b]">✓</span><span>{g}</span></li>
+                <li key={g} className="flex gap-3"><span aria-hidden className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#E4BE63] text-xs font-bold text-[#012f7b]">✓</span><span>{g}</span></li>
               ))}
             </ul>
           </div>
@@ -136,11 +136,11 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
 
       <section className="pb-16 pt-4">
         <div className="wrap">
-          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#012f7b] via-[#0073b6] to-[#00CBD6] px-8 py-12 text-white sm:px-14">
+          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#012f7b] via-[#2B6A8A] to-[#6BBFBA] px-8 py-12 text-white sm:px-14">
             <h2 className="display-md max-w-2xl text-white">{a.cta.title}</h2>
             <p className="mt-3 max-w-2xl text-white/85">{a.cta.body}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href={a.cta.primary.href} className="btn bg-[#FFD31D] text-[#012f7b] hover:brightness-105">{a.cta.primary.label} <span aria-hidden>→</span></Link>
+              <Link href={a.cta.primary.href} className="btn bg-[#E4BE63] text-[#012f7b] hover:brightness-105">{a.cta.primary.label} <span aria-hidden>→</span></Link>
               {a.cta.secondary && <Link href={a.cta.secondary.href} className="btn border border-white/50 text-white hover:bg-white/10">{a.cta.secondary.label}</Link>}
             </div>
           </div>
@@ -151,7 +151,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
         <div className="wrap">
           <h2 id="others-h" className="text-xl font-bold text-heading">We also work with</h2>
           <ul className="mt-4 flex flex-wrap gap-3">
-            {others.map((o) => <li key={o.slug}><Link href={`/work-with-us/${o.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-semibold text-heading hover:border-[#0098D6]">{o.label}</Link></li>)}
+            {others.map((o) => <li key={o.slug}><Link href={`/work-with-us/${o.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-semibold text-heading hover:border-[#2F7F9E]">{o.label}</Link></li>)}
           </ul>
         </div>
       </section>

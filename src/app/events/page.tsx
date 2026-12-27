@@ -22,7 +22,7 @@ export default async function Events() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Events", path: "/events" }])} />
       <section className="relative overflow-hidden pb-10 pt-12 sm:pt-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(0,152,214,.16), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(47,127,158,.16), transparent 70%)" }} />
         <div className="wrap relative max-w-5xl">
           <p className="eyebrow">Events</p>
           <h1 className="display-xl mt-3 max-w-4xl">{formats.title}</h1>

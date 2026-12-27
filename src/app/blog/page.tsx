@@ -22,7 +22,7 @@ export default function BlogIndex() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Blog", name: "The Robokalam blog", url: `${SITE.url}/blog`, inLanguage: "en-IN", publisher: { "@type": "Organization", name: SITE.name } }} />
       <section className="relative overflow-hidden pb-10 pt-12 sm:pb-14 sm:pt-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(0,152,214,.16), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 85% 0%, rgba(47,127,158,.16), transparent 70%)" }} />
         <div className="wrap relative grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div>
           <p className="eyebrow">Blog</p>
@@ -38,9 +38,9 @@ export default function BlogIndex() {
       </section>
 
       <section className="wrap pb-12" aria-label="Featured post">
-        <Link href={`/blog/${featured.slug}`} className="consult-card grid gap-4 p-8 text-[#c9dbe5] sm:p-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <Link href={`/blog/${featured.slug}`} className="consult-card grid gap-4 p-8 text-[#C5D6D3] sm:p-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#7FD0F2]">Latest · {featured.tag}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#9CC9D8]">Latest · {featured.tag}</p>
             <h2 className="mt-3 text-3xl font-bold !text-white sm:text-4xl">{featured.title}</h2>
             <p className="mt-3 max-w-2xl">{featured.excerpt}</p>
           </div>

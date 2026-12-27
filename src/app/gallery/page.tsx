@@ -45,7 +45,7 @@ export default function GalleryPage() {
         }}
       />
       <section className="relative overflow-hidden pb-6 pt-12 sm:pt-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(45% 60% at 90% 0%, rgba(0,203,214,.16), transparent 70%), radial-gradient(35% 50% at 0% 30%, rgba(0,152,214,.10), transparent 70%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(45% 60% at 90% 0%, rgba(107,191,186,.16), transparent 70%), radial-gradient(35% 50% at 0% 30%, rgba(47,127,158,.10), transparent 70%)" }} />
         <div className="wrap relative">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl">
