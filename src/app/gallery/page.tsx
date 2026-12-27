@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 /** Lead with engineering colleges (ECE and CSE), then labs, community and recognition. */
-const LEAD = ["ece-mou-signing", "cse-aiml-lab-mentoring", "robotics-zone", "ece-session-auditorium", "cse-aiml-session", "warangal-open-mic", "tgic-innovation-panchayat", "digital-skills-session-hanamkonda", "ai-course-laptop", "space-zone", "eee-industrial-training"];
+const LEAD = ["ece-mou-signing", "cse-aiml-lab-mentoring", "robotics-zone", "ece-session-auditorium", "cse-aiml-session", "warangal-open-mic", "tgic-innovation-panchayat", "digital-skills-session-hanamkonda", "skills-orientation-auditorium", "ai-course-laptop", "intern-breadboard", "thub-visit-group", "space-zone", "skills-qr-signup", "eee-seminar-hall", "intern-mentoring", "eee-industrial-training"];
 const SPOTS: { tag: string; kicker: string; title: string; body: string; photo: string }[] = [
   { tag: "ece", kicker: "ECE", title: "Electronics & Communication", body: "An MoU with an ECE department, career talks, and training in electronics, IoT and embedded systems.", photo: "ece-session-auditorium" },
   { tag: "cse", kicker: "CSE · AI & ML", title: "Computer Science & AI", body: "Hands-on AI and digital-skills sessions, with mentors at the students' laptops in the lab.", photo: "cse-aiml-lab-mentoring" },
@@ -58,7 +58,7 @@ export default function GalleryPage() {
         </div>
       </section>
       <div className="[&_.photo-gallery]:pt-8">
-        <PhotoGallery id="photos" urlFilter pin={["ece", "cse", "colleges", "lab", "community", "events"]} ids={ids} eyebrow="All photos" title="Everything we can share." lede="Photos of children appear only with their parents' written consent." />
+        <PhotoGallery id="photos" urlFilter pin={["ece", "cse", "colleges", "internships", "lab", "community", "events"]} ids={ids} eyebrow="All photos" title="Everything we can share." lede="Photos of children appear only with their parents' written consent." />
       </div>
       <section className="pb-20">
         <div className="wrap flex flex-wrap gap-3">

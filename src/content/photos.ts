@@ -27,7 +27,7 @@ export type Photo = {
   people: "none" | "adults" | "children";
   consentConfirmed?: boolean;
   consentRecord?: string;
-  tags: ("lab" | "robotics" | "coding" | "space" | "iot" | "events" | "schools" | "warangal" | "hyderabad" | "recognition" | "classes" | "colleges" | "csr" | "community" | "ece" | "cse" | "eee")[];
+  tags: ("lab" | "robotics" | "coding" | "space" | "iot" | "events" | "schools" | "warangal" | "hyderabad" | "recognition" | "classes" | "colleges" | "csr" | "community" | "ece" | "cse" | "eee" | "internships")[];
 };
 
 const p = (id: string, w: number, h: number, rest: Omit<Photo, "id" | "src" | "width" | "height">): Photo => ({ id, src: `/images/real/${id}`, width: w, height: h, ...rest });
@@ -89,6 +89,38 @@ export const photos: Photo[] = [
   p("ai-course-laptop", 1600, 828, {
     alt: "A college student, seen from behind, works through an Introduction to Artificial Intelligence course on a laptop at a classroom desk.",
     caption: "Introduction to AI, one module at a time.", people: "none", tags: ["colleges", "cse", "coding"],
+  }),
+  p("skills-orientation-auditorium", 1280, 960, {
+    alt: "A Robokalam coordinator stands beside a digital-skills programme banner in front of a vast auditorium filled with engineering students at a women's engineering college in Hyderabad.",
+    caption: "A packed auditorium for a digital-skills orientation in Hyderabad.", people: "adults", tags: ["colleges", "csr", "events", "hyderabad"],
+  }),
+  p("skills-qr-signup", 1280, 960, {
+    alt: "Engineering students crowd around a Robokalam coordinator holding up a phone with a QR code, scanning it to sign up for a digital-skills course.",
+    caption: "Scan, sign up, start: students joining the programme on the spot.", people: "adults", tags: ["colleges", "csr", "cse", "hyderabad"],
+  }),
+  p("skills-orientation-entrance", 960, 1126, {
+    alt: "Faculty, a guest speaker and Robokalam's team stand at a college entrance beside a welcome board and a banner for a digital-skills orientation programme.",
+    caption: "Orientation day at a women's engineering college.", people: "adults", tags: ["colleges", "csr", "recognition", "hyderabad"],
+  }),
+  p("thub-visit-group", 1600, 529, {
+    alt: "A group of engineering students with their faculty give a thumbs-up inside T-Hub in Hyderabad during an industry visit.",
+    caption: "Engineering students on an industry visit to T-Hub, Hyderabad.", people: "adults", tags: ["colleges", "events", "community", "hyderabad"],
+  }),
+  p("intern-breadboard", 1600, 2133, {
+    alt: "A Robokalam summer intern concentrates on wiring an LED circuit on a breadboard, with handwritten electronics notes underneath.",
+    caption: "Summer internship: first circuits on a breadboard.", people: "adults", tags: ["internships", "iot", "colleges", "warangal"],
+  }),
+  p("intern-mentoring", 1600, 1707, {
+    alt: "A Robokalam engineer sketches a circuit for two interns at a desk next to a trainer kit in the Robokalam office.",
+    caption: "Interns and an engineer working through a circuit at the trainer kit.", people: "adults", tags: ["internships", "colleges", "classes", "warangal"],
+  }),
+  p("eee-seminar-hall", 1600, 1056, {
+    alt: "A Robokalam speaker addresses a full hall of EEE engineering students sitting at long wooden desks.",
+    caption: "A full hall of EEE students for an expert talk on AI and energy.", people: "adults", tags: ["colleges", "eee", "events", "warangal"],
+  }),
+  p("eee-classroom-qa", 1600, 1664, {
+    alt: "A Robokalam speaker answers a standing student's question in an engineering classroom while classmates turn to listen.",
+    caption: "Questions from the floor, answered one by one.", people: "adults", tags: ["colleges", "eee", "classes", "warangal"],
   }),
   p("eee-industrial-training", 1600, 1201, {
     alt: "Engineering students sit in a circle on the floor with a Robokalam trainer during EEE industrial training, with a soldering station, a laptop and wired sensor boards between them.",
