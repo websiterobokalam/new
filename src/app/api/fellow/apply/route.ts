@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { body, handler, ok, requireAccount, limit } from "@/lib/api";
 import { apply } from "@/lib/fellows/core";
+import { osEnabled, osHasKey, osWebsiteEnquiry } from "@/lib/os";
 
 const W = z.enum(["robotics", "iot", "ai", "finlit", "space", "coding"]);
 export const POST = handler(async (req) => {
@@ -14,5 +15,11 @@ export const POST = handler(async (req) => {
     ageConfirmed: z.literal(true, { message: "Kalamites must be 18 or older" }),
     ref: z.string().trim().regex(/^[A-Za-z0-9]{4,12}$/).optional().or(z.literal("").transform(() => undefined)),
   }));
-  return ok(await apply(a, b));
+  const r = await apply(a, b);
+  // Keep the OS CRM in the loop (the Kalamite team's workflows start there). Best effort: the application is already saved.
+  if (osEnabled() && osHasKey()) {
+    await osWebsiteEnquiry({ kind: "kalamite", name: b.fullName, phone: a.phone, email: b.collegeEmail || null, city: b.city,
+      data: { college: b.college, course: b.course, year: b.year, worlds: b.worlds.join(", "), hours_per_week: b.hoursPerWeek, via: "website portal" } }).catch(() => undefined);
+  }
+  return ok(r);
 });

@@ -8,6 +8,7 @@ Settings to paste: **`hostinger.env.example`** in this repository.
 
 1. hPanel → **Websites → robokalam.com → Databases → MySQL Databases**.
 2. Create a database (for example `robokalam`) and a user (for example `rkuser`) with a long password.
+   - This is the website's **own** database, for the school and Kalamite portals. If Robokalam OS runs on the same Hostinger account, create a new database next to it: **never reuse the OS database** (the site refuses to start its tables there). See `docs/ROBOKALAM-OS.md`.
    - Hostinger adds a prefix, so you'll get names like `u123456789_robokalam` and `u123456789_rkuser`. Write them down.
    - Avoid `@ : / # ? %` in the password, or URL-encode them.
 3. Your `DATABASE_URL` is:
@@ -56,7 +57,7 @@ Sign-in codes, booking confirmations and receipts are all sent by email, so this
 
 ## 4. Your first ops login (2 minutes)
 
-1. Open `/login/learner` and sign in with your own email (you get a code).
+1. Open `/login/educator` (the Kalamites door) and sign in with your own email (you get a code). With OS mode on, the Parents & Learners door hands off to Robokalam OS, so staff sign in here.
 2. hPanel → **Databases → phpMyAdmin**, open the database, and run:
 
    ```sql

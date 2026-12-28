@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { osEnabled, osLinks, osSourceFrom, osParentEnquiry, osWebsiteEnquiry, osDemoSlots, OsUnavailable } from "@/lib/os";
+import { osEnabled, osLinks, osSourceFrom, osParentEnquiry, osWebsiteEnquiry, osDemoSlots, OsUnavailable, sitePortals } from "@/lib/os";
 
 type Call = { url: string; init: RequestInit };
 function fakeFetch(reply: (url: string) => { status: number; body: unknown }) {
@@ -92,4 +92,17 @@ test("workshop listings come from the OS and hide full sessions", async () => {
     expect(d?.slots.map((s) => s.id)).toEqual(["a"]);
     expect(d?.whatsapp).toBe("+91 94915 84580");
   } finally { f.restore(); undo(); }
+});
+
+test("website portals: always with OS mode off; in OS mode only with the website's own database", () => {
+  let undo = env({ OS_URL: "off", DATABASE_URL: undefined });
+  expect(sitePortals()).toBe(true);
+  undo();
+  undo = env({ OS_URL: undefined, DATABASE_URL: undefined });
+  expect(sitePortals()).toBe(false);
+  undo();
+  undo = env({ OS_URL: undefined, DATABASE_URL: "mysql://u:p@localhost:3306/robokalam_web" });
+  expect(sitePortals()).toBe(true);
+  expect(osLinks.login("login-door")).toBe("https://os.robokalam.in/login?utm_source=website&utm_medium=login-door");
+  undo();
 });

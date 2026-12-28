@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { osEnabled, osLinks } from "@/lib/os";
+import { notFound } from "next/navigation";
+import { osEnabled, osLinks, sitePortals } from "@/lib/os";
+import { FamilyDoor, PortalComingSoon } from "@/components/login/FamilyDoor";
 import { doors, type DoorId } from "@/content/site";
 import { Suspense } from "react";
 import { LearnerLogin } from "@/components/app/LearnerLogin";
@@ -28,9 +29,12 @@ const copy: Record<DoorId, { title: string; who: string; notes: string[] }> = {
 
 export default async function DoorLogin({ params }: { params: Promise<{ door: string }> }) {
   const { door } = await params;
-  if (osEnabled()) redirect(osLinks.login());
   const d = doors.find((x) => x.id === door);
   if (!d) notFound();
+  // Families live on Robokalam OS. Schools and Kalamites use the website's own portals,
+  // which in OS mode run only once the website has its own database.
+  if (osEnabled() && d.id === "learner") return <FamilyDoor osLogin={osLinks.login("login-door")} bookDemo="/learn/build-session" />;
+  if (!sitePortals()) return <PortalComingSoon door={d.id === "school" ? "school" : "educator"} />;
   const c = copy[d.id];
   const sms = smsLoginAvailable();
   return (

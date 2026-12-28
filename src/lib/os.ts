@@ -18,6 +18,17 @@ export const osEnabled = () => !["off", "false", "0", ""].includes((process.env.
 export const osOrg = () => (process.env.OS_ORG ?? "rk").trim() || "rk";
 export const osHasKey = () => /^rkos_\w+/.test(process.env.OS_API_KEY ?? "");
 
+/**
+ * The website's own portals for schools (admins, trainers), Kalamites and Robokalam staff.
+ * Families always use the OS. In OS mode the portals run only when the website has its own
+ * database (DATABASE_URL: a separate database on the same MySQL server as the OS, never the
+ * OS's own database, whose table names clash). With OS mode off, everything is on the website.
+ */
+export const sitePortals = () => !osEnabled() || !!process.env.DATABASE_URL?.trim();
+
+/** Roles that use the website's portals; every other account is a family account, which lives on the OS. */
+export const PORTAL_ROLES = ["school_admin", "trainer", "fellow", "ops", "safeguarding"] as const;
+
 /** Tags the OS uses for attribution (it keeps utm_* on the booking link). */
 function withUtm(url: string, medium: string, campaign?: string) {
   const u = new URL(url);
@@ -28,7 +39,7 @@ function withUtm(url: string, medium: string, campaign?: string) {
 }
 
 export const osLinks = {
-  login: () => `${osUrl()}/login`,
+  login: (medium?: string) => (medium ? withUtm(`${osUrl()}/login`, medium) : `${osUrl()}/login`),
   bookDemo: (medium = "website", campaign?: string) => withUtm(`${osUrl()}/book-demo/${encodeURIComponent(osOrg())}`, medium, campaign),
   verify: (code?: string) => `${osUrl()}/verify${code ? `/${encodeURIComponent(code)}` : ""}`,
   events: () => `${osUrl()}/events/${encodeURIComponent(osOrg())}`,
