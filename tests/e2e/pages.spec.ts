@@ -111,6 +111,26 @@ test("light theme by default, even when the device prefers dark; dark is opt-in 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
+test("blog: local posts have a credited cover photo, a summary and their sources", async ({ page }) => {
+  await page.goto("/blog/ramappa-floating-bricks-engineering-for-kids");
+  await expect(page.getByRole("heading", { level: 1, name: /Ramappa's floating bricks/ })).toBeVisible();
+  await expect(page.locator("header figure img")).toHaveAttribute("src", /\/images\/real\/science-day-warangal/);
+  await expect(page.locator("header figcaption")).toContainText("Photo: Robokalam");
+  await expect(page.getByRole("complementary", { name: "In short" })).toContainText("UNESCO");
+  const sources = page.getByRole("region", { name: "Sources" });
+  await expect(sources.getByRole("link", { name: /UNESCO World Heritage List/ })).toHaveAttribute("href", "https://whc.unesco.org/en/list/1570");
+  await page.goto("/blog");
+  await expect(page.getByRole("link", { name: /How does a Hyderabad Metro train know when to stop/ }).locator("img")).toBeVisible();
+});
+
+test("blog: photos by others show their author, licence and source", async ({ page }) => {
+  await page.goto("/blog/golconda-clap-science-of-sound-arduino");
+  const fig = page.locator("figure", { has: page.locator('img[src^="/images/media/golconda-arcade"]') });
+  await expect(fig.getByRole("link", { name: "Rajeshodayanchal" })).toHaveAttribute("href", "https://commons.wikimedia.org/wiki/File:00-Golconda-Fort-Hyderabad_04.jpg");
+  await expect(fig.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+  await expect(fig.locator("figcaption")).toContainText("via Wikimedia Commons");
+});
+
 test("21C Lab: the curriculum ladder shows every step with its new worlds", async ({ page }) => {
   await page.goto("/21c-lab");
   const ladder = page.getByRole("list", { name: "Curriculum ladder, Class 1 to Class 12" });

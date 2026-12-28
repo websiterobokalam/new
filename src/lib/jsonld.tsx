@@ -1,3 +1,4 @@
+import { photo } from "@/content/photos";
 import { SITE } from "./site";
 import { CONTACT, SOCIAL } from "@/content/company";
 
@@ -85,7 +86,8 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function blogPostingLd(p: { slug: string; title: string; description: string; published: string; updated?: string; author: string; keywords: string[]; tag: string }) {
+export function blogPostingLd(p: { slug: string; title: string; description: string; published: string; updated?: string; author: string; keywords: string[]; tag: string; cover?: { photo: string } }) {
+  const cover = p.cover ? photo(p.cover.photo) : null;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -96,7 +98,7 @@ export function blogPostingLd(p: { slug: string; title: string; description: str
     author: { "@type": "Organization", name: p.author, url: SITE.url },
     publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/brand/robokalam-logo.png` } },
     mainEntityOfPage: `${SITE.url}/blog/${p.slug}`,
-    image: `${SITE.url}/og.png`,
+    image: cover ? `${SITE.url}${cover.src}.webp` : `${SITE.url}/og.png`,
     articleSection: p.tag,
     keywords: p.keywords.join(", "),
     inLanguage: "en-IN",
