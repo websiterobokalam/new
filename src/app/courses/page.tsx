@@ -13,6 +13,13 @@ export const metadata: Metadata = { title: "Courses", description: "Find a Robok
 
 const LANG: Record<string, string> = { en: "English", te: "Telugu", hi: "Hindi" };
 const WORLD_KEYS: Record<string, string> = { "financial-literacy": "finlit" };
+/** Everything else we offer beyond the tracks, each with its own page. */
+const MORE: [string, string, string, string, string][] = [
+  ["/one-to-one", "Online", "One-to-one classes", "A Kalamite teaches your child alone, with you supervising.", "How it works"],
+  ["/kits", "At home", "ASHAER Box", "A STEAM kit with activity cards and projects to build at home.", "See the box"],
+  ["/internships", "College", "Internships", "Build software, hardware and lessons for real projects.", "See internships"],
+  ["/kalamites", "College", "Become a Kalamite", "Get vetted, then teach children and get paid.", "About Kalamites"],
+];
 
 export default async function CoursesPage({ searchParams }: { searchParams: Promise<Filters> }) {
   const sp = await searchParams;
@@ -25,6 +32,8 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             <h1 className="display-lg mt-3">Find the right track.</h1>
             <p className="lede mt-3">Every track starts with one workshop. Book a seat, see your child build, and our counsellor suggests the next step and batch.</p>
           </div>
+          <section aria-labelledby="tracks-h" className="grid gap-5">
+          <div><h2 id="tracks-h" className="text-2xl font-bold text-heading">Ashaer tracks and camps</h2><p className="mt-1 text-muted">Step-by-step tracks by age, plus holiday camps and bootcamps.</p></div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Tracks">
             {programmes.map((p) => (
               <li key={p.slug} className="flex"><Link href={`/programs/${p.slug}`} className="solution-card flex w-full flex-col p-6">
@@ -35,6 +44,36 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
               </Link></li>
             ))}
           </ul>
+          </section>
+
+          <section aria-labelledby="subjects-h" className="grid gap-5">
+            <div><h2 id="subjects-h" className="text-2xl font-bold text-heading">Explore by subject</h2><p className="mt-1 text-muted">Six subjects run through every track. Pick one your child is curious about and start with a free build session.</p></div>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Subjects">
+              {worlds.map((w) => (
+                <li key={w.id} className="flex"><Link href={`/learn/build-session?interest=${w.id}`} className="solution-card flex w-full flex-col p-6">
+                  <span aria-hidden className="h-1.5 w-10 rounded-full" style={{ background: w.accent }} />
+                  <h3 className="mt-3 text-lg font-semibold text-heading">{w.name}</h3>
+                  <p className="mt-2 text-muted">{w.line}</p>
+                  {w.note && <p className="mt-2 text-sm text-muted">{w.note}</p>}
+                  <span className="mt-auto pt-4 font-semibold text-link">Try a free build session →</span>
+                </Link></li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="more-h" className="grid gap-5">
+            <div><h2 id="more-h" className="text-2xl font-bold text-heading">More ways to learn</h2><p className="mt-1 text-muted">For learners who want to go further, learn at home, or learn by teaching.</p></div>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="More ways to learn">
+              {MORE.map(([href, tag, name, line, cta]) => (
+                <li key={href} className="flex"><Link href={href} className="solution-card flex w-full flex-col p-6">
+                  <p className="eyebrow !text-xs">{tag}</p>
+                  <h3 className="mt-2 text-lg font-semibold text-heading">{name}</h3>
+                  <p className="mt-2 text-muted">{line}</p>
+                  <span className="mt-auto pt-4 font-semibold text-link">{cta} →</span>
+                </Link></li>
+              ))}
+            </ul>
+          </section>
           <OsWorkshops medium="courses" />
         </div>
       </section>
