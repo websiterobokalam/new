@@ -5,6 +5,8 @@ import { trainerSession, istDate } from "@/lib/schools/core";
 import { aadhya, erp, tryIntegration } from "@/lib/integrations";
 import { Attendance } from "@/components/school/Attendance";
 import { JsonForm } from "@/components/app/JsonForm";
+import { Icon } from "@/components/app/Icon";
+import { PageHead, SectionHead } from "@/components/app/PageParts";
 
 export const metadata = { title: "Class" };
 
@@ -21,17 +23,16 @@ export default async function TrainerSession({ params }: { params: Promise<{ id:
   const started = new Date(s.starts_at).getTime() <= Date.now() + 15 * 60_000;
 
   return (
-    <section className="py-10">
+    <section className="py-6 sm:py-10">
       <div className="wrap grid gap-8 [&>*]:min-w-0">
-        <header>
-          <p className="text-sm"><Link className="font-semibold text-link underline" href="/app/trainer">Back to your week</Link></p>
-          <h1 className="display-lg mt-2">{s.label} · {WORLD_LABEL[s.world]}</h1>
-          <p className="mt-2 text-muted">{ist(s.starts_at)} · {s.duration_min} min · {s.lab} · Grade {s.grade}</p>
-        </header>
+        <p className="-mb-4 text-sm"><Link className="inline-flex items-center gap-1 font-semibold text-link underline" href="/app/trainer"><Icon name="arrow" className="h-4 w-4 rotate-180" />Back to your week</Link></p>
+        <PageHead icon="school" eyebrow="Class" title={<>{s.label} · {WORLD_LABEL[s.world]}</>}>
+          <p>{ist(s.starts_at)} · {s.duration_min} min · {s.lab} · Grade {s.grade}</p>
+        </PageHead>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <section className="card p-6" aria-labelledby="plan-h">
-            <h2 id="plan-h" className="text-xl font-bold">Lesson plan</h2>
+            <SectionHead id="plan-h" icon="book" accent="k-blue" title="Lesson plan" hint="What to teach in this class and the kit you need." />
             {plan?.ok && plan.data ? (
               <>
                 <p className="mt-2 font-semibold text-heading">{plan.data.title}</p>
@@ -46,7 +47,7 @@ export default async function TrainerSession({ params }: { params: Promise<{ id:
           </section>
 
           <section className="card p-6" aria-labelledby="att-h">
-            <h2 id="att-h" className="mb-3 text-xl font-bold">Attendance</h2>
+            <SectionHead id="att-h" className="mb-4" icon="users" accent="k-green" title="Attendance" hint="Mark who is here once the class starts. It counts toward your school's class coverage." />
             {s.status !== "planned" ? (
               <p>{s.status === "held" ? `Recorded: ${s.present} of ${s.total} present.` : "Marked as not held."}{s.lesson_title ? ` Taught: ${s.lesson_title}.` : ""}{s.erp_receipt ? ` 21cschool receipt ${s.erp_receipt}.` : ""}</p>
             ) : !started ? (
@@ -62,7 +63,7 @@ export default async function TrainerSession({ params }: { params: Promise<{ id:
         </div>
 
         <section className="card p-6" aria-labelledby="rev-h">
-          <h2 id="rev-h" className="text-xl font-bold">Project review</h2>
+          <SectionHead id="rev-h" icon="checkCircle" accent="k-purple" title="Project review" hint="Approve students' projects, or ask for another try with a short note." />
           {!subs ? <p className="mt-2 text-muted">Student projects are reviewed in AADHYA. They show here once the class is linked.</p>
             : !subs.ok ? <p className="mt-2 text-muted">{subs.reason}.</p>
             : subs.data.length === 0 ? <p className="mt-2 text-muted">Nothing waiting.</p>

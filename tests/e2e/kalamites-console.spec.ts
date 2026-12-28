@@ -39,6 +39,8 @@ test("first-visit tour: explains each part, can go back, can be skipped, reopens
   await page.getByRole("button", { name: "Take the tour" }).locator("visible=true").first().click();
   const tour = page.getByRole("dialog", { name: "Welcome to Kalamites" });
   await expect(tour).toContainText("Step 1 of 6");
+  // Let the pop-in animation finish so the contrast check sees the final colours.
+  await page.waitForFunction(() => (document.querySelector("[data-tour]")?.getAnimations({ subtree: true }) ?? []).every((x) => x.playState !== "running"));
   const axe = await new AxeBuilder({ page }).include("[data-tour]").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(axe.violations.map((v) => v.id)).toEqual([]);
   await tour.getByRole("button", { name: "Next" }).click();

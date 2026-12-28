@@ -19,7 +19,9 @@ test("admin: lab health, coverage and contract window on the school home", async
   await expect(page.getByRole("heading", { level: 1, name: "Your labs this month" })).toBeVisible();
   await expect(page.getByText("1 of 1 working")).toBeVisible();
   await expect(page.getByText("Your contract: replacement within 48 hours of a ticket.")).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "School portal" }).getByRole("link", { name: "Timetable" })).toBeVisible();
+  // On phones the School portal menu sits behind the "Menu" button.
+  if (await page.locator("[data-console-mobile] summary").isVisible()) await page.locator("[data-console-mobile] summary").click();
+  await expect(page.getByRole("navigation", { name: "School portal" }).locator("visible=true").getByRole("link", { name: "Timetable" })).toBeVisible();
 });
 
 test("admin adds a trainer and a class; the trainer signs in and sees their week", async ({ page, browser }) => {

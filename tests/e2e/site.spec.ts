@@ -82,7 +82,7 @@ test("fellow application: sign in first (email, or mobile), then profile with an
 
 test("login: the school door explains that staff are added by their school", async ({ page }) => {
   await page.goto("/login/school");
-  await expect(page.getByText(/Your school admin \(or Robokalam\) adds you first/)).toBeVisible();
+  await expect(page.getByText(/Your school admin adds your work email in Staff. For a new school, Robokalam adds the first admin./)).toBeVisible();
   await expect(page.getByLabel("Staff email")).toBeVisible();
 });
 

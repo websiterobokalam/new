@@ -3,6 +3,7 @@ import { schoolContext, ist, WORLD_LABEL, WORLD_OPTIONS } from "@/lib/schools/co
 import { schoolFellowSessions, REQUEST_LEAD_HOURS } from "@/lib/schools/core";
 import { system } from "@/lib/db";
 import { JsonForm } from "@/components/app/JsonForm";
+import { Empty, PageHead, SectionHead } from "@/components/app/PageParts";
 
 export const metadata = { title: "Kalamites" };
 
@@ -22,19 +23,17 @@ export default async function SchoolFellows() {
   ]);
 
   return (
-    <section className="py-10">
+    <section className="py-6 sm:py-10">
       <div className="wrap grid gap-8 [&>*]:min-w-0">
-        <header>
-          <h1 className="display-lg">Kalamites at your school</h1>
-          <p className="mt-2 max-w-2xl text-muted">Book a vetted college student to run a Campus Session in your lab. A member of your staff stays in the room for the whole session. Kalamites never get students&apos; names or contact details, and all contact goes through Robokalam.</p>
-        </header>
+        <PageHead icon="sparkles" accent="k-blue" eyebrow={admin ? "Classes" : "Mentoring"} title="Kalamites at your school">
+          <p>Book a vetted college student to run a Campus Session in your lab. A member of your staff stays in the room for the whole session. Kalamites never get students&apos; names or contact details, and all contact goes through Robokalam.</p>
+        </PageHead>
 
         <div className={`grid gap-6 ${admin ? "lg:grid-cols-[1fr_1.3fr]" : ""}`}>
           {admin && (
             <section className="card p-6" aria-labelledby="book-h">
-              <h2 id="book-h" className="mb-1 text-xl font-bold">Book a Kalamite</h2>
-              <p className="mb-4 text-sm text-muted">At least {REQUEST_LEAD_HOURS} hours ahead. Robokalam confirms and finds a Kalamite.</p>
-              {d.labs.length === 0 ? <p className="text-muted">No lab installed yet.</p> : (
+              <SectionHead id="book-h" className="mb-4" icon="calendar" accent="k-orange" title="Book a Kalamite" hint={`At least ${REQUEST_LEAD_HOURS} hours ahead. Robokalam confirms and finds a Kalamite.`} />
+              {d.labs.length === 0 ? <Empty icon="school">No lab installed yet.</Empty> : (
                 <JsonForm url="/api/school/fellow-requests" submit="Send request" done="Request sent" fields={[
                   { name: "startsAt", label: "Date and time", type: "datetime" },
                   { name: "durationMin", label: "Minutes", type: "number", defaultValue: 60 },
@@ -51,9 +50,9 @@ export default async function SchoolFellows() {
           )}
 
           <section aria-labelledby="list-h">
-            <h2 id="list-h" className="text-xl font-bold">Sessions</h2>
-            {list.length === 0 && <p className="mt-2 text-muted">None yet.</p>}
-            <ul className="mt-3 grid gap-3">
+            <SectionHead id="list-h" icon="users" accent="k-purple" title="Sessions" hint={admin ? "Every Kalamite session booked for your school, and who is teaching it." : "Kalamite sessions at your school. Once one is delivered, you can score it."} />
+            {list.length === 0 && <div className="mt-4"><Empty icon="calendar">None yet.</Empty></div>}
+            <ul className="mt-4 grid gap-3">
               {list.map((f) => {
                 const delivered = f.assignment_status === "delivered";
                 return (
