@@ -23,7 +23,7 @@ const small = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 glass" data-noprint>
+    <header className="rk-stripe sticky top-0 z-50 border-b border-line/70 glass" data-noprint>
       <div className="wrap flex h-16 items-center justify-between gap-3">
         <Link href="/" aria-label="Robokalam home" className="shrink-0 rounded-lg">
           <Wordmark />

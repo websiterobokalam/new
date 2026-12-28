@@ -60,12 +60,12 @@ export const worlds: {
   href: string;
   note?: string;
 }[] = [
-  { id: "robotics", name: "Robotics", line: "Wire it, code it, watch it move.", shape: "circuit", accent: "#2F7F9E", ink: "#245F78", href: "/courses?world=robotics" },
-  { id: "iot", name: "IoT", line: "Make everyday things sense and talk.", shape: "pulse", accent: "#6BBFBA", ink: "#1D566C", href: "/courses?world=iot" },
-  { id: "ai", name: "AI", line: "Train a model. Then question it.", shape: "neural", accent: "#E4BE63", ink: "#8A4B00", href: "/courses?world=ai" },
-  { id: "finlit", name: "Financial Literacy", line: "Money basics: earn, save, plan, start up.", shape: "growth", accent: "#4C9A7A", ink: "#4d6418", href: "/courses?world=financial-literacy", note: "Money basics only. No stock tips, trading or crypto." },
-  { id: "space", name: "Space Education", line: "Orbits, satellites and safe model rockets.", shape: "orbit", accent: "#8FA9C6", ink: "#123F52", href: "/courses?world=space", note: "Safe models only." },
-  { id: "coding", name: "Coding", line: "The shared skill under every world: blocks to Python.", shape: "code", accent: "#2F7F9E", ink: "#123F52", href: "/courses?world=coding" },
+  { id: "robotics", name: "Robotics", line: "Wire it, code it, watch it move.", shape: "circuit", accent: "#0B6FD6", ink: "#0A58B0", href: "/courses?world=robotics" },
+  { id: "iot", name: "IoT", line: "Make everyday things sense and talk.", shape: "pulse", accent: "#14B8A6", ink: "#0B4FA3", href: "/courses?world=iot" },
+  { id: "ai", name: "AI", line: "Train a model. Then question it.", shape: "neural", accent: "#FFC21A", ink: "#8A4B00", href: "/courses?world=ai" },
+  { id: "finlit", name: "Financial Literacy", line: "Money basics: earn, save, plan, start up.", shape: "growth", accent: "#16A34A", ink: "#4d6418", href: "/courses?world=financial-literacy", note: "Money basics only. No stock tips, trading or crypto." },
+  { id: "space", name: "Space Education", line: "Orbits, satellites and safe model rockets.", shape: "orbit", accent: "#6366F1", ink: "#0A2E5C", href: "/courses?world=space", note: "Safe models only." },
+  { id: "coding", name: "Coding", line: "The shared skill under every world: blocks to Python.", shape: "code", accent: "#0B6FD6", ink: "#0A2E5C", href: "/courses?world=coding" },
 ];
 
 /** Names and ages reused exactly from the brief. Outcome lines are draft. */
