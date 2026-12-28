@@ -26,6 +26,7 @@ export function organizationLd() {
     url: SITE.url,
     logo: `${SITE.url}/brand/robokalam-logo.png`,
     email: CONTACT.email,
+    telephone: CONTACT.phones[0].tel,
     sameAs: SOCIAL.map((s) => s.href),
     address: { "@type": "PostalAddress", streetAddress: "T-Hub Phase 2, Hitec City", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
     areaServed: [{ "@type": "City", name: "Hyderabad" }, { "@type": "City", name: "Warangal" }, { "@type": "State", name: "Telangana" }, { "@type": "Country", name: "India" }],

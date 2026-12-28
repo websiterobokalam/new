@@ -7,8 +7,10 @@ import { MotionRuntime } from "@/components/motion/MotionRuntime";
 import { CursorGlobe } from "@/components/motion/CursorGlobe";
 import { TiltRuntime } from "@/components/motion/TiltRuntime";
 import { Analytics } from "@/components/Analytics";
+import { WebMcp } from "@/components/WebMcp";
 import { DoorTransitionProvider } from "@/components/motion/DoorTransition";
 import { SITE } from "@/lib/site";
+import { toolList } from "@/lib/agent/tools";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -67,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CursorGlobe />
         <TiltRuntime />
         <Analytics />
+        <WebMcp tools={toolList} />
       </body>
     </html>
   );

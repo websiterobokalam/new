@@ -11,6 +11,12 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
 ];
 
+// Points AI agents from the home page to its Markdown version and the site summary.
+const agentLinks = [
+  '</index.md>; rel="alternate"; type="text/markdown"',
+  '</llms.txt>; rel="describedby"; type="text/plain"',
+].join(", ");
+
 /** @type {import("next").NextConfig} */
 const config = {
   poweredByHeader: false,
@@ -30,7 +36,16 @@ const config = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/", headers: [{ key: "Link", value: agentLinks }] },
+    ];
+  },
+  async rewrites() {
+    return {
+      // The home page as Markdown, for requests that ask for it.
+      beforeFiles: [{ source: "/", has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }], destination: "/index.md" }],
+    };
   },
 };
 
