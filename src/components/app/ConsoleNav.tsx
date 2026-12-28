@@ -73,7 +73,7 @@ export function ConsoleSidebar({ kind, counts = {}, footer, who }: { kind: Conso
     <aside className="hidden lg:block" data-console-sidebar={kind} data-ops-sidebar={kind === "ops" || undefined}>
       <nav aria-label={c.navLabel} className="k-sidebar sticky top-24 grid max-h-[calc(100vh-7rem)] grid-cols-[minmax(0,1fr)] gap-3 overflow-y-auto overscroll-contain p-3">
         <div className="flex items-center gap-3 px-2 pt-1">
-          <span className="k-logo" aria-hidden><Icon name={kind === "ops" ? "gauge" : "sparkles"} className="h-5 w-5" /></span>
+          <span className="k-logo" aria-hidden><Icon name={c.logo} className="h-5 w-5" /></span>
           <div className="min-w-0">
             <p className="font-bold text-heading">{c.title}</p>
             <p className="truncate text-xs text-muted">{who ? who.detail : total ? `${total} item${total === 1 ? "" : "s"} waiting` : "Nothing waiting"}</p>

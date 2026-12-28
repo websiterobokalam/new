@@ -2,6 +2,7 @@ import { schoolContext, ist, CATEGORY_LABEL, STATUS_LABEL } from "@/lib/schools/
 import { tickets } from "@/lib/schools/core";
 import { system } from "@/lib/db";
 import { JsonForm } from "@/components/app/JsonForm";
+import { Empty, PageHead, SectionHead } from "@/components/app/PageParts";
 import { TicketClock } from "@/components/school/TicketClock";
 
 export const metadata = { title: "Hardware tickets" };
@@ -17,17 +18,16 @@ export default async function SchoolTickets() {
   ]);
 
   return (
-    <section className="py-10">
+    <section className="py-6 sm:py-10">
       <div className="wrap grid gap-8 [&>*]:min-w-0">
-        <header>
-          <h1 className="display-lg">Hardware tickets</h1>
-          <p className="mt-2 max-w-2xl text-muted">Something broken or missing in the lab? Raise a ticket. The clock starts when you raise it: your contract says {staff.slaHours} hours to replace or fix. It never resets, even if a fix doesn&apos;t hold.</p>
-        </header>
+        <PageHead icon="wrench" accent="k-purple" eyebrow="Labs" title="Hardware tickets">
+          <p>Something broken or missing in the lab? Raise a ticket. The clock starts when you raise it: your contract says {staff.slaHours} hours to replace or fix. It never resets, even if a fix doesn&apos;t hold.</p>
+        </PageHead>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
           <section className="card p-6" aria-labelledby="raise-h">
-            <h2 id="raise-h" className="mb-4 text-xl font-bold">Raise a ticket</h2>
-            {d.labs.length === 0 ? <p className="text-muted">No lab installed yet.</p> : (
+            <SectionHead id="raise-h" className="mb-4" icon="alert" accent="k-orange" title="Raise a ticket" hint="Tell us what broke or is missing. The fix clock starts as soon as you send it." />
+            {d.labs.length === 0 ? <Empty icon="school">No lab installed yet.</Empty> : (
               <JsonForm url="/api/school/tickets" submit="Raise ticket" done="Ticket raised. The clock has started." fields={[
                 { name: "labId", label: "Lab", type: "select", options: d.labs.map((l): [string, string] => [l.id, l.name]) },
                 { name: "category", label: "What kind of problem", type: "select", options: Object.entries(CATEGORY_LABEL) },
@@ -39,9 +39,9 @@ export default async function SchoolTickets() {
           </section>
 
           <section aria-labelledby="list-h">
-            <h2 id="list-h" className="text-xl font-bold">All tickets</h2>
-            {list.length === 0 && <p className="mt-2 text-muted">No tickets yet.</p>}
-            <ul className="mt-3 grid gap-3">
+            <SectionHead id="list-h" icon="inbox" accent="k-blue" title="All tickets" hint="Newest problems first, with time left to fix. Confirm a fix once the kit works." />
+            {list.length === 0 && <div className="mt-4"><Empty icon="checkCircle">No tickets yet.</Empty></div>}
+            <ul className="mt-4 grid gap-3">
               {list.map((t) => (
                 <li key={t.id} className="card grid gap-2 p-5" data-ticket={t.ref}>
                   <div className="flex flex-wrap items-center justify-between gap-3">
