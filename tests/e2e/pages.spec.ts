@@ -110,3 +110,11 @@ test("light theme by default, even when the device prefers dark; dark is opt-in 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
+
+test("21C Lab: the curriculum ladder shows every step with its new worlds", async ({ page }) => {
+  await page.goto("/21c-lab");
+  const ladder = page.getByRole("list", { name: "Curriculum ladder, Class 1 to Class 12" });
+  await expect(ladder.locator(":scope > li")).toHaveCount(5);
+  await expect(ladder.getByRole("link", { name: "Electro Ashaers" })).toHaveAttribute("href", "/programs/electro-ashaers");
+  await expect(ladder.getByRole("list", { name: "Worlds at step 5" })).toContainText("AI· new");
+});
