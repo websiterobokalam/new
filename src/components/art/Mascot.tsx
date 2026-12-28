@@ -32,9 +32,9 @@ export function MascotHead({ className = "", big = false }: { className?: string
  * Files: /brand/poses/<pose>.webp and <pose>-sm.webp (half size).
  */
 export const POSES = {
-  wave: [366, 537], tablet: [319, 569], reading: [447, 530], idea: [467, 568], laptop: [544, 574],
-  rover: [460, 554], run: [400, 563], board: [645, 584],
-  happy: [426, 323], excited: [419, 324], thinking: [416, 340],
+  wave: [361, 534], tablet: [315, 566], reading: [430, 528], idea: [461, 566], laptop: [539, 573],
+  rover: [454, 554], run: [395, 559], board: [640, 584],
+  happy: [423, 320], excited: [414, 322], thinking: [410, 338],
   "icon-navy": [393, 393], "icon-green": [393, 393], "icon-orange": [393, 393],
 } as const;
 export type Pose = keyof typeof POSES;
