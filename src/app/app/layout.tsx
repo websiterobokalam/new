@@ -6,6 +6,7 @@ import { ReportButton } from "@/components/app/ReportButton";
 import { LangSwitch, LogoutButton } from "@/components/app/LangSwitch";
 import { FlashHost } from "@/components/app/Flash";
 import { ConsoleCrumb, ConsoleMobileBar, ConsoleSidebar } from "@/components/app/ConsoleNav";
+import { GuidedTour, TourButton } from "@/components/app/GuidedTour";
 import { opsCounts } from "@/lib/ops/nav";
 import { redirect } from "next/navigation";
 import { osEnabled, osLinks, sitePortals, PORTAL_ROLES } from "@/lib/os";
@@ -23,15 +24,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (osEnabled() && a && !(PORTAL_ROLES as readonly string[]).includes(a.role)) redirect(osLinks.login("app"));
   const locale = await getLocale(a?.language);
   const t = dict(locale);
-  // Behind the Kalamites door: Ops and Kalamites get a console in the Kalamites look (dark, colourful),
-  // with pages grouped by job. Same pages, same links; only the presentation differs.
+  // Behind the Kalamites door: Ops and Kalamites get a console with pages grouped by job, a one-line note
+  // on each, and a skippable first-visit tour. Same pages, same links; only the presentation differs.
   if (a?.role === "ops" || a?.role === "fellow") {
     const kind = a.role === "ops" ? "ops" : "kalamite";
     const counts = kind === "ops" ? await opsCounts() : {};
-    const footer = <div className="flex items-center justify-between gap-3"><LangSwitch current={locale} label={t.language} /><LogoutButton label={t.logout} /></div>;
+    const footer = <div className="grid gap-2"><div className="flex items-center justify-between gap-3"><LangSwitch current={locale} label={t.language} /><LogoutButton label={t.logout} /></div><TourButton /></div>;
     const who = kind === "kalamite" ? { name: a.displayName ?? "Kalamite", detail: a.displayName ? `Signed in as ${a.displayName}` : "Kalamite portal" } : undefined;
     return (
-      <div className="k-shell min-h-[70vh] pb-24" data-theme="dark" data-kalamites={kind} data-app-shell data-ops-console={kind === "ops" || undefined}>
+      <div className="k-shell min-h-[70vh] pb-24" data-kalamites={kind} data-app-shell data-ops-console={kind === "ops" || undefined}>
         <ConsoleMobileBar kind={kind} counts={counts} footer={footer} />
         <div className="wrap relative lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-8 lg:pt-6">
           <ConsoleSidebar kind={kind} counts={counts} footer={footer} who={who} />
@@ -42,6 +43,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
         <ReportButton t={t} />
         <FlashHost />
+        <GuidedTour kind={kind} auto={process.env.APP_TOUR_AUTO !== "off"} />
       </div>
     );
   }

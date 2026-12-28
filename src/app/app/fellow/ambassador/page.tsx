@@ -37,12 +37,12 @@ export default async function Ambassador() {
   return (
     <section className="py-8 lg:py-6">
       <div className="wrap grid gap-6 [&>*]:min-w-0">
-        <header className="k-hero k-rise grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
+        <header className="k-hero grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
           <div className="flex items-start gap-4">
             <span className="k-icon k-gold !h-14 !w-14"><Icon name="megaphone" className="h-7 w-7" /></span>
             <div>
               <p className="eyebrow">Campus Ambassadors</p>
-              <h1 className="display-lg mt-1">Bring classmates who&apos;d <span className="k-fire-text">teach well</span></h1>
+              <h1 className="display-lg mt-1">Bring classmates who&apos;d teach well</h1>
               <p className="mt-2 max-w-2xl text-muted">Ambassadors run short info sessions at their college and help classmates apply. You recruit Kalamites only, never families or children, and you never promise earnings.</p>
             </div>
           </div>
@@ -55,7 +55,7 @@ export default async function Ambassador() {
         </header>
 
         <section className="card p-6" aria-labelledby="rules-h">
-          <div className="flex items-center gap-3"><span className="k-icon k-orange"><Icon name="flag" /></span><h2 id="rules-h" className="text-xl font-bold">The rules</h2></div>
+          <div className="flex items-start gap-3"><span className="k-icon k-orange"><Icon name="flag" /></span><div className="min-w-0"><h2 id="rules-h" className="text-xl font-bold">The rules</h2><p className="k-hint">What ambassadors may and may not say. Please read these before you talk to classmates.</p></div></div>
           <ul className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {rules.map((r) => (
               <li key={r.icon} className={`${r.accent} flex items-start gap-3 rounded-2xl border border-line bg-panel/50 p-4`}>
@@ -70,6 +70,7 @@ export default async function Ambassador() {
           <section className="grid gap-4 lg:grid-cols-[1fr_1.2fr]" aria-labelledby="apply-h">
             <div className="card p-6">
               <h2 className="text-lg font-bold">Are you ready?</h2>
+            <p className="k-hint">What you need before you can apply. Each item turns to Yes once it's done.</p>
               <ul className="mt-3 grid gap-2 text-sm">
                 {v.checks.checks.map((k) => (
                   <li key={k.label} className={`${k.ok ? "k-green" : "k-gold"} flex items-start gap-3`}>
@@ -80,7 +81,7 @@ export default async function Ambassador() {
               </ul>
             </div>
             <div className="card k-orange p-6">
-              <div className="flex items-center gap-3"><span className="k-icon"><Icon name="rocket" /></span><h2 id="apply-h" className="text-xl font-bold">Apply</h2></div>
+              <div className="flex items-start gap-3"><span className="k-icon"><Icon name="rocket" /></span><div className="min-w-0"><h2 id="apply-h" className="text-xl font-bold">Apply</h2><p className="k-hint">Pick your college and tell us how you'd reach classmates. A person reviews every application.</p></div></div>
               {colleges.length === 0 ? <p className="mt-3 text-muted">Your college isn&apos;t on our list for {fellow.city} yet. Ask your point of contact to add it.</p> : (
                 <div className="mt-4"><JsonForm url="/api/fellow/ambassador" submit="Apply to be an ambassador" done="Applied. A person will reply." fields={[
                   { name: "collegeId", label: "Your college", type: "select", options: [["", "Choose"], ...colleges.map((c): [string, string] => [c.id, c.name])] },
@@ -95,17 +96,17 @@ export default async function Ambassador() {
           <>
             <section className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
               <div className={`card ${st.accent} p-6`} aria-labelledby="me-h">
-                <div className="flex items-center gap-3"><span className="k-icon"><Icon name="school" /></span><h2 id="me-h" className="text-xl font-bold">{v.amb.college}</h2></div>
+                <div className="flex items-start gap-3"><span className="k-icon"><Icon name="school" /></span><div className="min-w-0"><h2 id="me-h" className="text-xl font-bold">{v.amb.college}</h2><p className="k-hint">Your ambassador status, and the link to share with classmates.</p></div></div>
                 <p className="mt-3"><strong>Status:</strong> {st.text}{v.amb.decision_note ? ` · ${v.amb.decision_note}` : ""}</p>
                 {v.amb.status === "active" && link && (
                   <div className="mt-4 rounded-2xl border border-line bg-panel/60 p-4">
                     <p className="flex items-center gap-2 text-sm font-semibold text-heading"><Icon name="link" className="h-4 w-4" /> Your link</p>
-                    <p className="mt-1 break-all"><code className="rounded bg-[#0C1222] px-2 py-1">{link}</code></p>
+                    <p className="mt-1 break-all"><code className="rounded bg-panel px-2 py-1">{link}</code></p>
                   </div>
                 )}
               </div>
               <div className="card p-6" aria-labelledby="ref-h">
-                <div className="flex items-center gap-3"><span className="k-icon k-teal"><Icon name="trending" /></span><h2 id="ref-h" className="text-xl font-bold">Your referrals</h2></div>
+                <div className="flex items-start gap-3"><span className="k-icon k-teal"><Icon name="trending" /></span><div className="min-w-0"><h2 id="ref-h" className="text-xl font-bold">Your referrals</h2><p className="k-hint">How many classmates applied with your link, by stage. You see counts only, never names.</p></div></div>
                 {v.stages.length === 0 ? <div className="k-empty mt-4"><Icon name="users" className="h-6 w-6" /><p>No referrals yet.</p></div> : (
                   <dl className="k-funnel mt-4">
                     {v.stages.map((s) => (
@@ -122,7 +123,7 @@ export default async function Ambassador() {
             {v.amb.status === "active" && (
               <section className="grid gap-4 lg:grid-cols-[1.3fr_1fr]" aria-labelledby="ev-h">
                 <div className="card p-6">
-                  <div className="flex items-center gap-3"><span className="k-icon k-purple"><Icon name="calendar" /></span><h2 id="ev-h" className="text-xl font-bold">Info sessions</h2></div>
+                  <div className="flex items-start gap-3"><span className="k-icon k-purple"><Icon name="calendar" /></span><div className="min-w-0"><h2 id="ev-h" className="text-xl font-bold">Info sessions</h2><p className="k-hint">Short talks you run at your college. Each one needs our approval before it happens.</p></div></div>
                   {v.events.length === 0 ? <div className="k-empty mt-4"><Icon name="calendar" className="h-6 w-6" /><p>No info sessions yet. Propose your first one.</p></div> : (
                     <ul className="k-timeline mt-5">
                       {v.events.map((e) => (
@@ -136,7 +137,7 @@ export default async function Ambassador() {
                   )}
                 </div>
                 <div className="card k-orange p-6">
-                  <div className="flex items-center gap-3"><span className="k-icon"><Icon name="sparkles" /></span><h2 className="text-lg font-bold">Propose a session</h2></div>
+                  <div className="flex items-start gap-3"><span className="k-icon"><Icon name="sparkles" /></span><div className="min-w-0"><h2 className="text-lg font-bold">Propose a session</h2><p className="k-hint">Suggest a date and a place on campus. We'll approve it or reply with a note.</p></div></div>
                   <div className="mt-4"><JsonForm url="/api/fellow/ambassador/events" submit="Propose an info session" done="Sent for approval" fields={[
                     { name: "title", label: "Title", defaultValue: "Teach with Kalamites: info session" },
                     { name: "plannedAt", label: "When", type: "datetime" },

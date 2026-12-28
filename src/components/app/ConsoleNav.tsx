@@ -24,14 +24,14 @@ function Sections({ kind, counts, filter = "", dense = false }: { kind: ConsoleK
   const sections = CONSOLES[kind].sections;
   const match = (label: string, hint: string, title: string) => !f || `${label} ${hint} ${title}`.toLowerCase().includes(f);
   return (
-    <div className={`grid ${dense ? "gap-3" : "gap-4"}`}>
+    <div className={`grid min-w-0 grid-cols-[minmax(0,1fr)] ${dense ? "gap-3" : "gap-4"}`}>
       {sections.map((s, si) => {
         const items = s.items.filter((i) => match(i.label, i.hint, s.title));
         if (!items.length) return null;
         return (
-          <div key={s.id} className={ACCENTS[si % ACCENTS.length]}>
+          <div key={s.id} className={`min-w-0 ${ACCENTS[si % ACCENTS.length]}`}>
             <h2 className="k-nav-title px-3">{s.title}</h2>
-            <ul className="mt-1 grid gap-0.5">
+            <ul className="mt-1 grid grid-cols-[minmax(0,1fr)] gap-0.5">
               {items.map((i) => {
                 const on = i.href === active;
                 return (
@@ -39,7 +39,7 @@ function Sections({ kind, counts, filter = "", dense = false }: { kind: ConsoleK
                     <Link href={i.href} title={i.hint} aria-current={on ? "page" : undefined} data-on={on || undefined}
                       className={`k-nav-link ${dense ? "py-1.5" : "py-2"}`}>
                       <span className="k-nav-icon"><Icon name={i.icon} className="h-4 w-4" /></span>
-                      <span>{i.label}</span>
+                      <span className="min-w-0"><span className="block">{i.label}</span><span aria-hidden className="block truncate text-[11px] font-normal leading-4 text-muted">{i.hint}</span></span>
                       <Count n={counts[i.key]} />
                     </Link>
                   </li>
@@ -71,7 +71,7 @@ export function ConsoleSidebar({ kind, counts = {}, footer, who }: { kind: Conso
   const c = CONSOLES[kind];
   return (
     <aside className="hidden lg:block" data-console-sidebar={kind} data-ops-sidebar={kind === "ops" || undefined}>
-      <nav aria-label={c.navLabel} className="k-sidebar sticky top-24 grid max-h-[calc(100vh-7rem)] gap-3 overflow-y-auto overscroll-contain p-3">
+      <nav aria-label={c.navLabel} className="k-sidebar sticky top-24 grid max-h-[calc(100vh-7rem)] grid-cols-[minmax(0,1fr)] gap-3 overflow-y-auto overscroll-contain p-3">
         <div className="flex items-center gap-3 px-2 pt-1">
           <span className="k-logo" aria-hidden><Icon name={kind === "ops" ? "gauge" : "sparkles"} className="h-5 w-5" /></span>
           <div className="min-w-0">
@@ -98,7 +98,7 @@ export function ConsoleMobileBar({ kind, counts = {}, footer }: { kind: ConsoleK
       <div className="wrap flex items-center gap-3 py-2.5">
         <PopMenu className="relative" label={c.menuLabel} summaryClassName="k-menu-btn"
           summary={<><Icon name="menu" className="h-4 w-4" /> {c.menuLabel}{total ? <span className="k-count">{total}</span> : null}</>}>
-          <div className="k-sidebar absolute left-0 z-40 mt-2 grid max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] gap-3 overflow-y-auto p-3 shadow-2xl">
+          <div className="k-sidebar absolute left-0 z-40 mt-2 grid max-h-[70vh] grid-cols-[minmax(0,1fr)] w-[min(22rem,calc(100vw-2rem))] gap-3 overflow-y-auto p-3 shadow-2xl">
             <Filter kind={kind} id={`${kind}-find-m`} value={filter} onChange={setFilter} />
             <nav aria-label={c.navLabel}><Sections kind={kind} counts={counts} filter={filter} /></nav>
             <div className="grid gap-3 border-t border-line px-3 pt-3">{footer}</div>

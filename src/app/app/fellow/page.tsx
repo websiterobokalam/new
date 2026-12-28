@@ -8,6 +8,7 @@ import { inr } from "@/lib/money";
 import { JsonForm } from "@/components/app/JsonForm";
 import { tierLabel } from "@/lib/fellows/gigs";
 import { Icon } from "@/components/app/Icon";
+import { TourButton } from "@/components/app/GuidedTour";
 
 export const metadata = { title: "Kalamite home" };
 
@@ -43,12 +44,12 @@ export default async function FellowHome() {
     <section className="py-8 lg:py-6">
       <div className="wrap grid gap-6 [&>*]:min-w-0">
         {/* Welcome */}
-        <header className="k-hero k-rise grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+        <header className="k-hero grid gap-5 xl:grid-cols-[1fr_auto] xl:items-center">
           <div className="flex items-start gap-4">
             <span className="k-avatar h-14 w-14 text-lg" aria-hidden>{initials}</span>
             <div className="min-w-0">
               <p className="eyebrow">{tierLabel(fellow.tier)} · {fellow.status}</p>
-              <h1 className="display-lg mt-1">Hey <span className="k-fire-text">{first}</span>.</h1>
+              <h1 className="display-lg mt-1">Hey {first}.</h1>
               <div className="mt-3 flex flex-wrap gap-2">
                 <span className={`k-chip ${STATUS_ACCENT[fellow.status] ?? "k-blue"}`}><Icon name="dot" className="h-3 w-3" /> {fellow.status === "live" ? "Live and teaching" : fellow.status === "vetting" ? "In checks" : fellow.status}</span>
                 <span className="k-chip k-purple"><Icon name="star" className="h-3.5 w-3.5" /> {tierLabel(fellow.tier)}</span>
@@ -57,7 +58,8 @@ export default async function FellowHome() {
               </div>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3 md:justify-end">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 xl:flex-col xl:items-end">
+            <span className="flex items-center gap-1 text-sm text-muted">New here? <TourButton /></span>
             {fellow.status === "live" && <Link href="/app/fellow/gigs" className="btn btn-primary"><Icon name="briefcase" className="h-4 w-4" /> Open gig board</Link>}
             {fellow.status === "vetting" && next && STEP_HREF[next] && <Link href={STEP_HREF[next]!} className="btn btn-primary"><Icon name="arrow" className="h-4 w-4" /> Next: {STEP_LABEL[next]}</Link>}
           </div>
@@ -76,7 +78,7 @@ export default async function FellowHome() {
               ["Next payout", `${e.nextPayout.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })} · ${inr(e.unpaidNet)}`, "sparkles", "k-gold"],
               ["Weekly cap", `${fellow.weekly_cap_hours} hours`, "clock", "k-blue"],
             ].map(([k, v, icon, accent], i) => (
-              <div key={k} className={`card k-stat k-lift k-rise ${accent} flex items-start gap-4 p-5`} style={{ "--i": i } as React.CSSProperties}>
+              <div key={k} className={`card k-stat k-lift ${accent} flex items-start gap-4 p-5`}>
                 <span className="k-icon"><Icon name={icon} /></span>
                 <div className="min-w-0"><p className="text-sm text-muted">{k}</p><p className="mt-0.5 text-xl font-bold text-heading">{v}</p></div>
               </div>
@@ -86,7 +88,7 @@ export default async function FellowHome() {
 
         {today.length > 0 && (
           <section className="card k-orange p-6" aria-labelledby="sessions-h">
-            <div className="flex items-center gap-3"><span className="k-icon"><Icon name="calendar" /></span><h2 id="sessions-h" className="text-xl font-bold">Your sessions</h2></div>
+            <div className="flex items-start gap-3"><span className="k-icon"><Icon name="calendar" /></span><div className="min-w-0"><h2 id="sessions-h" className="text-xl font-bold">Your sessions</h2><p className="k-hint">Classes you've accepted that start soon. Open Teach mode when it's time.</p></div></div>
             <ul className="mt-4 grid gap-2">{today.map((g) => (
               <li key={g.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-panel/60 px-4 py-3">
                 <span className="min-w-0"><strong className="text-heading">{g.title}</strong> <span className="text-muted">· {new Date(g.starts_at).toLocaleString("en-IN", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })} · {g.mode === "online" ? "Online" : g.location}</span></span>
@@ -105,6 +107,7 @@ export default async function FellowHome() {
               </div>
               <div className="min-w-0 flex-1">
                 <h2 id="journey-h" className="display-md">Your path to teaching <span className="text-base font-normal text-muted">· {done} of {STEPS.length}</span></h2>
+                <p className="k-hint">Nine steps that keep children safe and show you can teach. Finish them to start getting paid work.</p>
                 <p className="mt-1 text-muted">{done === STEPS.length ? "Every step is done." : next ? <><strong className="text-heading">{`Next up: ${STEP_LABEL[next]}`}</strong>. Each step unlocks the one after it.</> : null}</p>
               </div>
             </div>
@@ -115,12 +118,10 @@ export default async function FellowHome() {
                   <li key={s} className={`k-lift ${st.accent} flex items-center justify-between gap-3 rounded-2xl border border-line bg-panel/50 p-4`}>
                     <span className="flex min-w-0 items-center gap-3">
                       <span className="k-icon !h-10 !w-10"><Icon name={steps[s].status === "passed" ? "check" : STEP_ICON[s]} className="h-4 w-4" /></span>
-                      <span className="min-w-0"><span className="block font-mono text-[11px] text-muted">STEP {String(i + 1).padStart(2, "0")}</span> <span className="font-semibold text-heading">{STEP_LABEL[s]}</span></span>
+                      <span className="min-w-0"><span className="block font-mono text-[11px] text-muted">STEP {String(i + 1).padStart(2, "0")}</span> <span className="font-semibold text-heading">{STEP_LABEL[s]}</span>
+                        <span className="mt-1 block"><span className={`k-chip ${st.accent}`}>{steps[s].status}</span></span></span>
                     </span>
-                    <span className="flex flex-none items-center gap-2">
-                      <span className={`k-chip ${st.accent}`}>{steps[s].status}</span>
-                      {steps[s].status !== "passed" && STEP_HREF[s] && <Link className="text-sm font-semibold text-link underline underline-offset-4" href={STEP_HREF[s]!}>Go</Link>}
-                    </span>
+                    {steps[s].status !== "passed" && STEP_HREF[s] && <Link className="flex-none text-sm font-semibold text-link underline underline-offset-4" href={STEP_HREF[s]!}>Go</Link>}
                   </li>
                 );
               })}
@@ -132,9 +133,10 @@ export default async function FellowHome() {
         {/* Quick actions */}
         <section aria-labelledby="quick-h">
           <h2 id="quick-h" className="text-lg font-bold">Quick actions</h2>
+            <p className="k-hint">Shortcuts to the pages you'll use most.</p>
           <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
             {QUICK.map((q, i) => (
-              <li key={q.href} className="k-rise" style={{ "--i": i } as React.CSSProperties}>
+              <li key={q.href}>
                 <Link href={q.href} className={`card k-lift ${q.accent} grid h-full gap-3 p-4`}>
                   <span className="k-icon"><Icon name={q.icon} /></span>
                   <span><span className="block font-semibold text-heading">{q.label}</span><span className="text-xs text-muted">{q.hint}</span></span>
@@ -146,7 +148,7 @@ export default async function FellowHome() {
 
         <section className="grid gap-4 md:grid-cols-2">
           <div className="card k-gold p-6">
-            <div className="flex items-center gap-3"><span className="k-icon"><Icon name="pause" /></span><h2 className="text-xl font-bold">Exam Mode</h2></div>
+            <div className="flex items-start gap-3"><span className="k-icon"><Icon name="pause" /></span><div className="min-w-0"><h2 className="text-xl font-bold">Exam Mode</h2></div></div>
             <p className="mt-2 text-muted">{exam ? `On until ${new Date(fellow.exam_mode_until!).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}. No new gigs, no effect on your tier.` : "Pause all gigs during exams. No effect on your tier."}</p>
             <div className="mt-4">
               {exam ? <JsonForm url="/api/fellow/exam-mode" fixed={{ until: null }} fields={[]} submit="Turn Exam Mode off" done="Exam Mode off" compact />
@@ -154,7 +156,7 @@ export default async function FellowHome() {
             </div>
           </div>
           <div className="card k-teal p-6">
-            <div className="flex items-center gap-3"><span className="k-icon"><Icon name="user" /></span><h2 className="text-xl font-bold">Your point of contact</h2></div>
+            <div className="flex items-start gap-3"><span className="k-icon"><Icon name="user" /></span><div className="min-w-0"><h2 className="text-xl font-bold">Your point of contact</h2></div></div>
             <p className="mt-2 text-muted">{fellow.point_of_contact ?? "Assigned when you go live. They speak English, Telugu or Hindi."}</p>
             <Link href="/app/fellow/support" className="mt-4 inline-flex items-center gap-2 font-semibold text-link underline underline-offset-4"><Icon name="lifebuoy" className="h-4 w-4" /> Help, disputes and your rights</Link>
           </div>

@@ -7,6 +7,7 @@ import { system } from "@/lib/db";
 import { inr } from "@/lib/money";
 import { StaffButton, SessionRecord } from "@/components/app/StaffActions";
 import { Icon } from "@/components/app/Icon";
+import { TourButton } from "@/components/app/GuidedTour";
 import { ACCENTS } from "@/components/app/ConsoleNav";
 
 export const metadata = { title: "Ops overview" };
@@ -26,15 +27,17 @@ export default async function Ops() {
   return (
     <section className="py-8 lg:py-6">
       <div className="wrap grid gap-8">
-        <header className="k-hero k-rise">
+        <header className="k-hero">
           <p className="eyebrow">Ops console</p>
           <h1 className="display-lg mt-1">{hour < 12 ? "Good morning." : hour < 17 ? "Good afternoon." : "Good evening."}</h1>
           <p className="lede mt-2">{waiting.length || d.refunds.length ? "Here's what's waiting for a person today." : "Nothing is waiting right now. Everything is up to date."}</p>
+          <p className="mt-3 flex items-center gap-1 text-sm text-muted">New to the console? <TourButton /></p>
         </header>
 
         {waiting.length > 0 && (
           <section aria-labelledby="ops-waiting">
             <h2 id="ops-waiting" className="text-xl font-bold">Needs your attention</h2>
+            <p className="k-hint">Queues where something is waiting for a person. Click one to open it.</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" data-ops-waiting>
               {waiting.map((i) => (
                 <li key={i.href}>
@@ -51,6 +54,7 @@ export default async function Ops() {
 
         <section aria-labelledby="ops-all">
           <h2 id="ops-all" className="text-xl font-bold">Everything in Ops</h2>
+            <p className="k-hint">Every Ops page, grouped by the job it's for.</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" data-ops-sections>
             {OPS_SECTIONS.map((s, si) => ({ s, accent: ACCENTS[si % ACCENTS.length] })).filter(({ s }) => s.id !== "today").map(({ s, accent }) => (
               <div key={s.id} className={`card k-stat ${accent} p-5`}>
@@ -73,6 +77,7 @@ export default async function Ops() {
 
         <section>
           <h2 className="display-md">Refund requests ({d.refunds.length})</h2>
+            <p className="k-hint">Parents asking for money back. The policy's suggestion is shown; a person decides.</p>
           {d.refunds.length === 0 && <div className="k-empty mt-4"><Icon name="checkCircle" className="h-6 w-6" /><p>No refund requests waiting.</p></div>}
           <ul className="mt-4 grid gap-3">
             {d.refunds.map((r) => (
@@ -87,6 +92,7 @@ export default async function Ops() {
         </section>
         <section>
           <h2 className="display-md">Sessions to record ({d.sessions.length})</h2>
+            <p className="k-hint">One-to-one classes in the next day. Record what happened once each one ends.</p>
           {d.sessions.length === 0 && <div className="k-empty mt-4"><Icon name="calendar" className="h-6 w-6" /><p>No sessions to record in the next day.</p></div>}
           <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {d.sessions.map((s) => (

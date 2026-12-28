@@ -15,7 +15,7 @@ const STATUS: Record<string, { label: string; accent: string; icon: string }> = 
   ended: { label: "Ended", accent: "k-red", icon: "x" },
 };
 const TABS: [string, string][] = [["", "All"], ["applied", "Waiting"], ["active", "Active"], ["paused", "Paused"], ["declined", "Declined"], ["ended", "Ended"]];
-const AVATAR = ["", "k-cool", "k-violet"];
+const AVATAR = ["k-blue", "k-purple", "k-teal"];
 
 export default async function OpsAmbassadors({ searchParams }: { searchParams: Promise<{ status?: string; q?: string }> }) {
   const { account } = await appContext("/app/ops/ambassadors");
@@ -46,7 +46,7 @@ export default async function OpsAmbassadors({ searchParams }: { searchParams: P
 
   return (
     <section className="py-8 lg:py-6"><div className="wrap grid gap-6 [&>*]:min-w-0">
-      <header className="k-hero k-rise flex flex-wrap items-start gap-4">
+      <header className="k-hero flex flex-wrap items-start gap-4">
         <span className="k-icon k-gold !h-14 !w-14"><Icon name="megaphone" className="h-7 w-7" /></span>
         <div className="min-w-0 flex-1">
           <p className="eyebrow">Kalamites · recruitment</p>
@@ -57,7 +57,7 @@ export default async function OpsAmbassadors({ searchParams }: { searchParams: P
 
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" aria-label="Recruitment at a glance">
         {stats.map(([k, v, icon, accent], i) => (
-          <li key={k} className={`card k-stat k-rise ${accent} flex items-center gap-3 p-4`} style={{ "--i": i } as React.CSSProperties}>
+          <li key={k} className={`card k-stat ${accent} flex items-center gap-3 p-4`}>
             <span className="k-icon"><Icon name={icon} /></span>
             <span><span className="block text-2xl font-extrabold text-heading">{v}</span><span className="text-xs text-muted">{k}</span></span>
           </li>
@@ -66,7 +66,7 @@ export default async function OpsAmbassadors({ searchParams }: { searchParams: P
 
       <section aria-labelledby="list-h" className="grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="list-h" className="text-xl font-bold">Ambassadors and applications</h2>
+          <div><h2 id="list-h" className="text-xl font-bold">Ambassadors and applications</h2><p className="k-hint">Approve new ambassadors, or pause and end active ones. Your note is shown to the Kalamite.</p></div>
           <form role="search" className="relative w-full sm:w-72" action="/app/ops/ambassadors">
             {status && <input type="hidden" name="status" value={status} />}
             <label htmlFor="amb-q" className="sr-only">Search ambassadors by name, college or code</label>
@@ -122,7 +122,7 @@ export default async function OpsAmbassadors({ searchParams }: { searchParams: P
       </section>
 
       <section aria-labelledby="ev-h" className="card k-orange p-6">
-        <div className="flex items-center gap-3"><span className="k-icon"><Icon name="calendar" /></span><h2 id="ev-h" className="text-xl font-bold">Info sessions to approve</h2></div>
+        <div className="flex items-start gap-3"><span className="k-icon"><Icon name="calendar" /></span><div className="min-w-0"><h2 id="ev-h" className="text-xl font-bold">Info sessions to approve</h2><p className="k-hint">Talks ambassadors want to run at their college. Approve or decline each one.</p></div></div>
         {d.events.length === 0 && <div className="k-empty mt-4"><Icon name="checkCircle" className="h-6 w-6" /><p>None.</p></div>}
         <ul className="mt-4 grid gap-3 lg:grid-cols-2">
           {d.events.map((e) => (
