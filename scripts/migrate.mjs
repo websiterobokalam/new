@@ -34,6 +34,18 @@ c = await mysql.createConnection({
   process.exit(onStart ? 0 : 1);
 }
 await c.query("SET time_zone = '+00:00'");
+// Never touch Robokalam OS's own database. The website's portals need their own database (it can sit on
+// the same MySQL server): several table names clash with the OS's (learners, courses, batches, ...).
+{
+  const [[os]] = await c.query(
+    `SELECT (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'schema_migrations' AND column_name = 'name')
+          + (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'organizations') AS n`);
+  if (os.n > 0) {
+    console.error("[migrate] REFUSED: DATABASE_URL points at the Robokalam OS database. Create a separate database for the website (same MySQL server is fine) and use that. Nothing was changed.");
+    await c.end();
+    process.exit(onStart ? 0 : 1);
+  }
+}
 try {
   if (reset) {
     const [tables] = await c.query("SELECT table_name AS t, table_type AS k FROM information_schema.tables WHERE table_schema = DATABASE()");

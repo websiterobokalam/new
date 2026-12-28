@@ -5,14 +5,15 @@ import { FellowApply } from "@/components/fellow/FellowApply";
 import { currentAccount } from "@/lib/auth/session";
 import { PILOT } from "@/lib/fellows/core";
 import { system } from "@/lib/db";
-import { osEnabled } from "@/lib/os";
+import { osEnabled, sitePortals } from "@/lib/os";
 import { FellowApplyForm } from "@/components/forms/LeadForms";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Apply to Kalamites", description: "Apply to teach robotics, coding, IoT and AI as a Kalamite: part-time, online or in person, for college students aged 18+ in Hyderabad, Warangal and India.", alternates: { canonical: "/kalamites/apply" } };
 
 export default async function ApplyPage({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
-  if (osEnabled()) {
+  // Without the website's portals, an application is an enquiry in the OS CRM; with them, the full Kalamite journey runs here.
+  if (osEnabled() && !sitePortals()) {
     return (
       <section className="py-12 sm:py-20" style={{ viewTransitionName: "door-hero" }}>
         <div className="wrap max-w-3xl">

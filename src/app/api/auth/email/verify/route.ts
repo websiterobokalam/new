@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { osEnabled, osLinks } from "@/lib/os";
 import { body, fail, handler, HttpError, limit, ok } from "@/lib/api";
 import { loginEmail, verifyEmailOtp } from "@/lib/auth/emailOtp";
 import { startEmailSession, setSessionCookie, LoginRefused } from "@/lib/auth/session";
@@ -21,6 +22,8 @@ export const POST = handler(async (req) => {
     email: loginEmail, code: z.string().regex(/^\d{6}$/, "Enter the 6-digit code"), adultDeclared: z.boolean().default(false),
     language: z.enum(["en", "te", "hi"]).optional(), region: z.enum(["ts-ap", "india", "intl"]).optional(), door: z.enum(["learner", "school", "educator"]).optional(),
   }));
+  // In OS mode, family accounts live on Robokalam OS: no family sign-in or sign-up on the website.
+  if (osEnabled() && (!b.door || b.door === "learner")) return fail(403, "Families sign in on Robokalam OS.", { os: osLinks.login("login-door") });
   const r = await verifyEmailOtp(b.email, b.code);
   if (!r.ok) return fail(401, msg[r.reason], { reason: r.reason });
   try {
