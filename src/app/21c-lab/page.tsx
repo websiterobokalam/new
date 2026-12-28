@@ -9,6 +9,7 @@ import { SchoolDemoForm } from "@/components/forms/LeadForms";
 import { LabAtNight } from "@/components/home/Sections";
 import { planLab } from "@/lib/planner";
 import { IsoLab } from "@/components/art/IsoLab";
+import { CurriculumLadder } from "@/components/schools/CurriculumLadder";
 
 export const metadata: Metadata = {
   title: "Turnkey 21C STEM & AI Lab for schools",
@@ -77,13 +78,9 @@ export default function LabPage() {
         <div className="wrap">
           <SectionHead eyebrow="Curriculum map" title="Class 1 to Class 12, one ladder."
             lede={<><Claim id="curriculum.nep-cbse" fallback="Curriculum mapping to NEP 2020 and CBSE is being verified." />{" "}<Claim id="curriculum.cbse-ct-ai" /></>} />
-          <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Curriculum map table">
-            <table className="w-full min-w-[560px] text-left">
-              <caption className="caption-bottom pt-3 text-left text-sm text-muted">Indicative: levels follow each programme's minimum age (Class n ≈ age n + 5). Final mapping is confirmed with your school.</caption>
-              <thead><tr className="border-b border-line text-sm text-muted"><th className="py-3 pr-4">Classes</th><th className="py-3 pr-4">Ashaer level</th><th className="py-3">Worlds</th></tr></thead>
-              <tbody>{map.map((b) => <tr key={b.classes} className="border-b border-line/60"><td className="py-3 pr-4 font-mono">{b.classes}</td><td className="py-3 pr-4 font-semibold text-heading">{b.programme}</td><td className="py-3 text-muted">{b.worlds.join(", ")}</td></tr>)}</tbody>
-            </table>
-          </div>
+          <p className="k-hint mt-4 max-w-3xl text-muted">Each step is a level your students climb. It keeps everything from the step before and adds new worlds, marked “new”.</p>
+          <CurriculumLadder bands={map} />
+          <p className="mt-5 text-sm text-muted">Indicative: levels follow each programme's minimum age (Class n ≈ age n + 5). Final mapping is confirmed with your school. <Link className="text-link underline" href="/21c-lab/planner">Plan it for your classes</Link>.</p>
         </div>
       </Section>
 

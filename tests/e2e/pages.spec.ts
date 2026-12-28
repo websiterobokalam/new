@@ -130,3 +130,11 @@ test("blog: photos by others show their author, licence and source", async ({ pa
   await expect(fig.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
   await expect(fig.locator("figcaption")).toContainText("via Wikimedia Commons");
 });
+
+test("21C Lab: the curriculum ladder shows every step with its new worlds", async ({ page }) => {
+  await page.goto("/21c-lab");
+  const ladder = page.getByRole("list", { name: "Curriculum ladder, Class 1 to Class 12" });
+  await expect(ladder.locator(":scope > li")).toHaveCount(5);
+  await expect(ladder.getByRole("link", { name: "Electro Ashaers" })).toHaveAttribute("href", "/programs/electro-ashaers");
+  await expect(ladder.getByRole("list", { name: "Worlds at step 5" })).toContainText("AI· new");
+});
