@@ -69,7 +69,7 @@ export const posts: Post[] = [
         "The Ramappa temple at Palampet, also called the Kakatiya Rudreshwara temple, was built in the 13th century under the Kakatiya kings who ruled from Warangal. In July 2021 UNESCO added it to the World Heritage List.",
         "Guides and newspapers often talk about one detail: the tower over the shrine is said to be made of bricks so light that they float on water. Researchers who promoted the temple's nomination reported a density of roughly 0.85 to 0.9 grams per cubic centimetre for these bricks. Water is 1. A modern clay brick is more than twice as dense as water.",
         "We can't test the temple's bricks ourselves, and figures vary between reports. But the idea behind them is solid science, and it is a wonderful way into one of the most useful ideas in engineering.",
-      ] },
+      ], figure: { photo: "ramappa-temple-tower" } },
       { h2: "Density, in one sentence", paras: [
         "Density is how heavy something is for its size. A cricket ball and an orange are about the same size, but the cricket ball is heavier, so it is denser. Anything less dense than water floats; anything denser sinks.",
         "That is why a huge steel ship floats and a small pebble sinks. The ship is mostly air inside, so on average it is lighter for its size than the water it pushes aside.",
@@ -123,7 +123,7 @@ export const posts: Post[] = [
       { h2: "Clap at the gate, heard at the top", paras: [
         "Golconda Fort in Hyderabad is famous for a trick every visitor tries. Stand under the dome near the main entrance and clap. Guides say the sound carries all the way to the Bala Hissar pavilion at the top of the hill, and it is often described as an old warning system.",
         "Accounts differ on the exact distance and on which arches do the work, so treat the details as a story worth checking. The science behind it is real, though, and easy to explore with a child.",
-      ] },
+      ], figure: { photo: "golconda-arcade" } },
       { h2: "What sound actually is", paras: [
         "A clap squeezes the air between your hands. That squeeze pushes on the air next to it, which pushes on the next bit, and a wave of pressure races outwards at about 340 metres every second.",
         "When the wave hits a hard, curved surface like a dome, it bounces. A curved surface can gather the bounces and send them in one direction, the way a torch's reflector gathers light. That is why some domes and arches make sounds carry surprisingly far.",
@@ -195,7 +195,7 @@ void loop() {
       { h2: "What CBTC does differently", paras: [
         "Hyderabad Metro uses communication-based train control, or CBTC. The operator, L&T Metro Rail, describes it as the first metro in India to use CBTC for full train control. The system was supplied by Thales.",
         "Each train keeps working out exactly where it is and how fast it's going, and sends that by radio to computers beside the track. Those computers tell every train how far it may safely go. The safe gap moves with the train instead of being fixed to the track, so trains can run closer together without being any less safe.",
-      ], callout: { kind: "note", title: "Sense, decide, act", body: "Strip CBTC down and it's the loop every robot uses: sense where you are, decide what's safe, act on it. Then do it again, many times a second." } },
+      ], callout: { kind: "note", title: "Sense, decide, act", body: "Strip CBTC down and it's the loop every robot uses: sense where you are, decide what's safe, act on it. Then do it again, many times a second." }, figure: { photo: "hyderabad-metro-secunderabad-west" } },
       { h2: "Build it: a robot car that stops by itself", paras: ["You need a two-motor robot car chassis, an Arduino Uno, an L298N motor driver, an HC-SR04 ultrasonic sensor, a battery pack for the motors and jumper wires. Leave the jumpers on the L298N's ENA and ENB pins so both motors run at full speed."],
         steps: [
           "Mount the ultrasonic sensor at the front of the car, facing forwards.",
@@ -266,7 +266,7 @@ void loop() {
       { h2: "Tanks that store the rain", paras: [
         "Across Telangana you'll find cheruvus: tanks and small lakes that catch rain in the monsoon and hold it for the dry months. Many trace their idea back to the Kakatiya kings of Warangal.",
         "Over the years many tanks silted up. In 2015 the Telangana government launched Mission Kakatiya to restore minor irrigation tanks across the state, removing silt and repairing bunds and channels so they could hold more water again.",
-      ] },
+      ], figure: { photo: "bhadrakali-lake-warangal" } },
       { h2: "Why measuring water matters", paras: [
         "To share water fairly between farms, towns and the next dry season, people need to know how much is stored. Engineers measure water levels in tanks, dams and overhead tanks on buildings, more and more often with sensors that send readings to a phone.",
         "Your child can build the core of that system on a table.",
@@ -350,7 +350,7 @@ void loop() {
         "Different machines solve different problems: a 3D printer for shapes, a laser cutter for flat parts, a PCB for neat circuits.",
         "Builders work in teams: designers, electronics people, coders and people who test.",
         "Hyderabad is a place where things get invented, not just used.",
-      ] },
+      ], figure: { photo: "t-hub-interior" } },
       { h2: "How to get ready", paras: [
         "Machines like these make the most sense to a child who has already built something with their own hands: a circuit that lights up, a robot that moves, a program that makes a decision. That's the first step, and it can happen at home or in a weekend class.",
         "Start small, finish things, and keep a notebook of what worked and what didn't. That's how every prototype at T-Works began too.",
@@ -547,7 +547,7 @@ void loop() {
     author: team,
     cover: { photo: "camp-lab-table" },
     sections: [
-      { h2: "How it works", paras: ["Two infrared sensors look down at the floor. A black line reflects less infrared light than the white floor around it. If the left sensor sees the line, the robot is drifting right, so it turns left. If the right sensor sees it, it turns right. If neither does, it drives straight."] },
+      { h2: "How it works", paras: ["Two infrared sensors look down at the floor. A black line reflects less infrared light than the white floor around it. If the left sensor sees the line, the robot is drifting right, so it turns left. If the right sensor sees it, it turns right. If neither does, it drives straight."], figure: { photo: "line-follower-robot" } },
       { h2: "Parts", bullets: ["An Arduino Uno or RK Brain board", "2 IR sensor modules", "L298N motor driver", "2 geared DC motors with wheels, plus a caster wheel", "A chassis, a battery pack (7.4V) and jumper wires", "Black electrical tape for the track"] },
       { h2: "Wiring", bullets: ["Left sensor OUT to pin 2, right sensor OUT to pin 3. Sensor VCC to 5V, GND to GND.", "Motor driver IN1 to IN4 to pins 5, 6, 9 and 10.", "Battery to the driver's 12V input; driver 5V out to the Arduino's 5V; join all grounds."], after: ["Always connect grounds together, and check the polarity before switching on."] },
       {

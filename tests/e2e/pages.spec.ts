@@ -122,3 +122,11 @@ test("blog: local posts have a credited cover photo, a summary and their sources
   await page.goto("/blog");
   await expect(page.getByRole("link", { name: /How does a Hyderabad Metro train know when to stop/ }).locator("img")).toBeVisible();
 });
+
+test("blog: photos by others show their author, licence and source", async ({ page }) => {
+  await page.goto("/blog/golconda-clap-science-of-sound-arduino");
+  const fig = page.locator("figure", { has: page.locator('img[src^="/images/media/golconda-arcade"]') });
+  await expect(fig.getByRole("link", { name: "Rajeshodayanchal" })).toHaveAttribute("href", "https://commons.wikimedia.org/wiki/File:00-Golconda-Fort-Hyderabad_04.jpg");
+  await expect(fig.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+  await expect(fig.locator("figcaption")).toContainText("via Wikimedia Commons");
+});
