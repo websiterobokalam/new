@@ -7,7 +7,7 @@ import { test, expect } from "@playwright/test";
  * Policy must also stop trackers that someone adds later (Hotjar, Meta pixel).
  */
 
-const PAGES = ["/", "/21c-lab", "/learn", "/kalamites", "/blog", "/one-to-one", "/events", "/gallery", "/work-with-us", "/locations/hyderabad"];
+const PAGES = ["/", "/21c-lab", "/ashaer-box", "/learn", "/kalamites", "/blog", "/one-to-one", "/events", "/gallery", "/work-with-us", "/locations/hyderabad"];
 const own = (u: string) => { const h = new URL(u).hostname; return h === "localhost" || h === "127.0.0.1"; };
 
 test.describe("privacy before consent", () => {

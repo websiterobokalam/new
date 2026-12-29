@@ -26,12 +26,12 @@ const T = {
   floor: { top: "#EDF2F0", left: "#D2E0DE", right: "#B6CFD0" },
   wall: { top: "#FFFFFF", left: "#F7F8F5", right: "#E9EFED" },
   bench: { top: "#FFFFFF", left: "#DEE7E5", right: "#CADBD9" },
-  navy: { top: "#2A6582", left: "#123F52", right: "#08324B" },
-  aqua: { top: "#AECFD4", left: "#6BBFBA", right: "#3A82A0" },
-  leaf: { top: "#C5DD8A", left: "#4C9A7A", right: "#7A9E2C" },
-  spark: { top: "#DDB673", left: "#E4BE63", right: "#D9870A" },
+  navy: { top: "#2A6582", left: "#0A2E5C", right: "#08324B" },
+  aqua: { top: "#AECFD4", left: "#14B8A6", right: "#3A82A0" },
+  leaf: { top: "#C5DD8A", left: "#16A34A", right: "#7A9E2C" },
+  spark: { top: "#DDB673", left: "#FFC21A", right: "#D9870A" },
   pcb: { top: "#3E7F62", left: "#24704A", right: "#1B5A3A" },
-  sky: { top: "#94C2CF", left: "#2F7F9E", right: "#3A82A0" },
+  sky: { top: "#94C2CF", left: "#0B6FD6", right: "#3A82A0" },
 };
 
 export function IsoLab({ className = "", idp = "iso" }: { className?: string; idp?: string }) {
@@ -41,10 +41,10 @@ export function IsoLab({ className = "", idp = "iso" }: { className?: string; id
     <svg viewBox="-440 -250 880 720" className={className} role="img" aria-label="Illustration of a Robokalam STEM and AI lab: benches, robots, a satellite model, circuit boards and kit shelves">
       <defs>
         <linearGradient id={`${idp}-k`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#2F7F9E" /><stop offset=".5" stopColor="#6BBFBA" /><stop offset="1" stopColor="#4C9A7A" />
+          <stop offset="0" stopColor="#0B6FD6" /><stop offset=".5" stopColor="#14B8A6" /><stop offset="1" stopColor="#16A34A" />
         </linearGradient>
         <radialGradient id={`${idp}-shadow`} cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#123F52" stopOpacity=".22" /><stop offset="1" stopColor="#123F52" stopOpacity="0" />
+          <stop offset="0" stopColor="#0A2E5C" stopOpacity=".22" /><stop offset="1" stopColor="#0A2E5C" stopOpacity="0" />
         </radialGradient>
       </defs>
       <ellipse cx="0" cy="470" rx="380" ry="40" fill={`url(#${idp}-shadow)`} />
@@ -56,12 +56,12 @@ export function IsoLab({ className = "", idp = "iso" }: { className?: string; id
       <polygon points={pts([[5, 1.04, 5], [20, 1.04, 5], [20, 1.04, 14], [5, 1.04, 14]])} fill="#FFFFFF" stroke="#D9E3E1" strokeWidth="1.2" />
       <polyline points={boardTrace} fill="none" stroke={`url(#${idp}-k)`} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       {[[7, 7], [18, 9], [14, 11]].map(([x, z], i) => (
-        <circle key={i} cx={iso([x, 1.05, z])[0]} cy={iso([x, 1.05, z])[1]} r="4.5" fill={i === 1 ? "#4C9A7A" : "#6BBFBA"} />
+        <circle key={i} cx={iso([x, 1.05, z])[0]} cy={iso([x, 1.05, z])[1]} r="4.5" fill={i === 1 ? "#16A34A" : "#14B8A6"} />
       ))}
       {/* orbit poster on side wall */}
-      <polygon points={pts([[1.04, 24, 6], [1.04, 34, 6], [1.04, 34, 14], [1.04, 24, 14]])} fill="#123F52" />
-      <ellipse cx={iso([1.04, 29, 10])[0]} cy={iso([1.04, 29, 10])[1]} rx="40" ry="14" fill="none" stroke="#6BBFBA" strokeWidth="1.6" transform={`rotate(-30 ${iso([1.04, 29, 10])[0]} ${iso([1.04, 29, 10])[1]})`} />
-      <circle cx={iso([1.04, 29, 10])[0]} cy={iso([1.04, 29, 10])[1]} r="7" fill="#E4BE63" />
+      <polygon points={pts([[1.04, 24, 6], [1.04, 34, 6], [1.04, 34, 14], [1.04, 24, 14]])} fill="#0A2E5C" />
+      <ellipse cx={iso([1.04, 29, 10])[0]} cy={iso([1.04, 29, 10])[1]} rx="40" ry="14" fill="none" stroke="#14B8A6" strokeWidth="1.6" transform={`rotate(-30 ${iso([1.04, 29, 10])[0]} ${iso([1.04, 29, 10])[1]})`} />
+      <circle cx={iso([1.04, 29, 10])[0]} cy={iso([1.04, 29, 10])[1]} r="7" fill="#FFC21A" />
       {/* kit shelves */}
       <Box x={1} y={10} z={0} w={3} d={10} h={9} tone={T.bench} />
       {[0, 1, 2].map((i) => (
@@ -72,10 +72,10 @@ export function IsoLab({ className = "", idp = "iso" }: { className?: string; id
       {/* bench 1: monitor + circuit board */}
       <Box x={9} y={8} z={0} w={15} d={6} h={6} tone={T.bench} />
       <Box x={11} y={8.6} z={6} w={5} d={0.6} h={4.4} tone={T.navy} />
-      <polygon points={pts([[11.3, 9.22, 6.4], [15.7, 9.22, 6.4], [15.7, 9.22, 10.1], [11.3, 9.22, 10.1]])} fill="#6BBFBA" opacity=".9" />
+      <polygon points={pts([[11.3, 9.22, 6.4], [15.7, 9.22, 6.4], [15.7, 9.22, 10.1], [11.3, 9.22, 10.1]])} fill="#14B8A6" opacity=".9" />
       <polyline points={pts([[11.8, 9.25, 7.4], [13, 9.25, 8.6], [14, 9.25, 7.6], [15.2, 9.25, 9.3]])} fill="none" stroke="#fff" strokeWidth="1.6" />
       <Box x={17.5} y={9.5} z={6} w={4.5} d={3.4} h={0.35} tone={T.pcb} />
-      <polyline points={pts([[18, 10, 6.4], [20, 10, 6.4], [20, 12, 6.4], [21.5, 12, 6.4]])} fill="none" stroke="#E4BE63" strokeWidth="1.2" />
+      <polyline points={pts([[18, 10, 6.4], [20, 10, 6.4], [20, 12, 6.4], [21.5, 12, 6.4]])} fill="none" stroke="#FFC21A" strokeWidth="1.2" />
       <Box x={19.6} y={10.6} z={6.35} w={1.2} d={1} h={0.5} tone={T.navy} />
       {/* bench 2: the mascot + satellite */}
       <Box x={9} y={21} z={0} w={15} d={6} h={6} tone={T.bench} />
@@ -99,7 +99,7 @@ export function IsoLab({ className = "", idp = "iso" }: { className?: string; id
       {/* nodes */}
       {[[4, 37], [7, 17], [24, 3]].map(([x, y], i) => {
         const [cx, cy] = iso([x, y, 0.06]);
-        return <ellipse key={i} cx={cx} cy={cy} rx="7" ry="4" fill={i === 2 ? "#4C9A7A" : "#6BBFBA"} />;
+        return <ellipse key={i} cx={cx} cy={cy} rx="7" ry="4" fill={i === 2 ? "#16A34A" : "#14B8A6"} />;
       })}
     </svg>
   );

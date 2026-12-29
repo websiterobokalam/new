@@ -10,6 +10,8 @@ import { LabAtNight } from "@/components/home/Sections";
 import { planLab } from "@/lib/planner";
 import { IsoLab } from "@/components/art/IsoLab";
 import { CurriculumLadder } from "@/components/schools/CurriculumLadder";
+import { Recognition } from "@/components/schools/Recognition";
+import { LabBenefits, LabModules, ClassroomWay, LabRoomAndTeam, LabPlans, AshaerTeaser } from "@/components/schools/LabDetails";
 
 export const metadata: Metadata = {
   title: "Turnkey 21C STEM & AI Lab for schools",
@@ -54,6 +56,8 @@ export default function LabPage() {
         </ul>
       </div>
 
+      <Recognition id="lab-recognition" />
+
       <Section label="Outcomes">
         <div className="wrap">
           <div>
@@ -65,6 +69,8 @@ export default function LabPage() {
         </div>
       </Section>
 
+      <LabBenefits />
+
       <Section label="Components" className="bg-panel/50">
         <div className="wrap">
           <SectionHead eyebrow="Inside the lab" title="One system, five parts." />
@@ -73,6 +79,8 @@ export default function LabPage() {
           </ul>
         </div>
       </Section>
+
+      <LabModules />
 
       <Section id="curriculum" label="Curriculum map" className="scroll-mt-20">
         <div className="wrap">
@@ -83,6 +91,11 @@ export default function LabPage() {
           <p className="mt-5 text-sm text-muted">Indicative: levels follow each programme's minimum age (Class n ≈ age n + 5). Final mapping is confirmed with your school. <Link className="text-link underline" href="/21c-lab/planner">Plan it for your classes</Link>.</p>
         </div>
       </Section>
+
+      <ClassroomWay />
+      <AshaerTeaser className="bg-panel/50" />
+      <LabRoomAndTeam />
+      <LabPlans />
 
       <LabAtNight />
 
