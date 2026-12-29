@@ -74,6 +74,7 @@ export const privacy: ContentPage = {
       after: [
         "Analytics never runs on signed-in pages, sign-in pages, children's booking and application pages or certificates, and the notice asks only adults to choose. We switch off Google signals, ad personalisation and advertising storage, so analytics data is not used for advertising.",
         "We do not use advertising, remarketing or cross-site tracking cookies, and we do not let third parties place them through our site. Our previous policy described Google advertising and remarketing cookies; this site does not use them.",
+        "We do not use session recording or heatmap tools (such as Hotjar) or social media pixels (such as the Meta pixel). Our site's security policy tells browsers to block them, so nothing about your visit is sent to them.",
       ],
     },
     {
@@ -97,7 +98,8 @@ export const privacy: ContentPage = {
       kind: "prose", id: "security", heading: "How we protect it",
       paras: [
         "We use reasonable physical, technical and managerial safeguards, in line with the Information Technology Act, 2000 and the rules under it, to protect data against loss, theft, misuse and unauthorised access or change. These include encrypted connections, access limited by role, audit logs of who saw or changed what, and automated checks for abusive content.",
-        "No system is perfectly secure. If a breach affects your personal data, we will tell you and the Data Protection Board of India as the DPDP Act requires.",
+        "No system is perfectly secure. If a breach affects your personal data, we will tell you without delay, with what happened, what it may mean for you and what you can do, and we will report it to the Data Protection Board of India within 72 hours, as the DPDP Rules require.",
+        "We keep security logs of access to personal data for at least one year, as the DPDP Rules require, so that misuse can be found and investigated. Found a security problem? Write to us privately; see robokalam.com/.well-known/security.txt.",
       ],
     },
     {
@@ -119,7 +121,7 @@ export const privacy: ContentPage = {
         "Have a grievance addressed by us, and if you are not satisfied, complain to the Data Protection Board of India.",
         "Stop marketing messages, and be removed from any marketing list.",
       ],
-      after: [`To use any right, use the controls in your account or write to ${CONTACT.email} with the subject \"Privacy\". We may need to confirm your identity first. We will reply within a reasonable time and tell you what we did.`],
+      after: [`To use any right, use the controls in your account or write to ${CONTACT.email} with the subject \"Privacy\". We may need to confirm your identity first. We will resolve your request within one month, and tell you what we did.`],
     },
     {
       kind: "prose", id: "links", heading: "Links to other websites",
