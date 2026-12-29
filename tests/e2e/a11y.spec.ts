@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { login, addLearner, applyAsFellow, passSteps, ALL_STEPS, staffPage, makeSchool, startedSession, loginSchool, ownerQuery, newId } from "../helpers";
 
 for (const theme of ["light", "dark"] as const) {
-  for (const path of ["/", "/learn", "/21c-lab", "/21c-lab/planner", "/kalamites", "/kalamites/apply", "/login/learner", "/campus-ambassadors", "/one-to-one"]) {
+  for (const path of ["/", "/learn", "/21c-lab", "/21c-lab/planner", "/ashaer-box", "/kalamites", "/kalamites/apply", "/login/learner", "/campus-ambassadors", "/one-to-one"]) {
     test(`a11y ${theme} ${path}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
       if (theme === "dark") await page.addInitScript(() => { try { localStorage.setItem("rk-theme", "dark"); } catch {} });

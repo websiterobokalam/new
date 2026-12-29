@@ -751,3 +751,37 @@ main#main, footer { overflow-x: clip; }
 li:nth-child(4n+2) > .solution-card::before { background: #7CB518; }
 li:nth-child(4n+3) > .solution-card::before { background: #FFC21A; }
 li:nth-child(4n+4) > .solution-card::before { background: #F2542D; }
+
+/* ---- Recognition: awards, certifications and alumni logo walls ---- */
+.rec-band { background: var(--panel); border-block: 1px solid var(--line); }
+.rec-label { display: flex; align-items: center; gap: 1rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--heading); }
+.rec-label::before, .rec-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.rec-label span { flex: none; max-width: 80%; text-align: center; }
+.rec-group { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.rec-tile { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.75rem; height: 100%; padding: 1.25rem 1rem 1rem; border-radius: 1.25rem; background: #FFFFFF; border: 1px solid #E3E8F0; box-shadow: 0 1px 2px rgb(10 46 92 / 0.05), 0 12px 28px -18px rgb(10 46 92 / 0.35); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.rec-tile:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgb(10 46 92 / 0.05), 0 18px 36px -18px rgb(10 46 92 / 0.45); }
+.rec-logos { display: flex; align-items: center; justify-content: center; gap: 0.75rem; height: 4rem; width: 100%; }
+.rec-logos-big { height: 5rem; }
+.rec-logos img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+.rec-logos img + img { max-width: 55%; }
+.rec-caption { text-align: center; font-size: 0.8rem; line-height: 1.3; font-weight: 600; color: #0A2E5C; }
+@media (prefers-reduced-motion: reduce) { .rec-tile, .rec-tile:hover { transition: none; transform: none; } }
+
+/* ---- ASHAER Science Box: class tabs and experiment cards ---- */
+.ash-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ash-tab { min-height: 2.75rem; min-width: 3.5rem; padding: 0 1rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface, #fff); color: var(--heading); font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+.ash-tab:hover { border-color: var(--btn); }
+.ash-tab:focus-visible { outline: 3px solid var(--btn); outline-offset: 2px; }
+.ash-tab[aria-selected="true"] { background: var(--btn); border-color: var(--btn); color: var(--btn-fg); }
+.ash-card { display: flex; gap: 0.85rem; align-items: flex-start; padding: 1rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface, #fff); }
+.ash-num { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.65rem; background: #FFC21A; color: #0A2259; font-weight: 800; font-size: 0.85rem; }
+.ash-art { border-radius: 1.75rem; padding: 1.5rem; background: #0A2259; color: #fff; box-shadow: 0 30px 60px -30px rgb(10 34 89 / 0.6); }
+.ash-art-title { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
+.ash-art-grid { margin-top: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.ash-art-grid li { display: flex; flex-direction: column; align-items: center; padding: 0.6rem 0.25rem; border-radius: 0.9rem; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.12); }
+.ash-art-grid li:nth-child(3n+1) .ash-art-n { color: #FFC21A; }
+.ash-art-grid li:nth-child(3n+2) .ash-art-n { color: #8CD9FF; }
+.ash-art-grid li:nth-child(3n) .ash-art-n { color: #A3D94A; }
+.ash-art-n { font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.ash-art-g { margin-top: 0.25rem; font-size: 0.75rem; font-weight: 700; color: #D6E2F5; }
+.ash-art-foot { margin-top: 1rem; font-size: 0.85rem; color: #D6E2F5; }

@@ -19,7 +19,7 @@ const OFFICE_ICON: Record<string, (p: { className?: string }) => React.ReactElem
 
 const cols = [
   { title: "Learn", links: [["/learn", "Find a course"], ["/programs", "Ashaer tracks"], ["/bootcamps", "Bootcamps"], ["/internships", "Internships"], ["/kits", "ASHAER Box"], [EXTERNAL.learn.href, "Learning portal"], [EXTERNAL.shop.href, "Shop"]] },
-  { title: "Schools", links: [["/21c-lab", "21C STEM & AI Lab"], ["/21c-lab/planner", "Lab Planner"], ["/impact", "Impact"], ["/partners", "Partners"], [EXTERNAL.school.href, "School portal"]] },
+  { title: "Schools", links: [["/21c-lab", "21C STEM & AI Lab"], ["/ashaer-box", "ASHAER Science Box"], ["/21c-lab/planner", "Lab Planner"], ["/impact", "Impact"], ["/partners", "Partners"], [EXTERNAL.school.href, "School portal"]] },
   { title: "Who we work with", links: [["/work-with-us", "All partners"], ...audiences.map((a) => [`/work-with-us/${a.slug}`, a.label] as [string, string])] },
   { title: "Kalamites", links: [["/kalamites", "Kalamites"], ["/kalamites/apply", "Apply"], ["/kalamites/earnings", "How pay works"], ["/kalamites/safety", "Rules for teaching children"], ["/campus-ambassadors", "Campus Ambassadors"]] },
   { title: "Robokalam", links: [["/about", "About"], ["/blog", "Blog"], ["/newsletter", "Newsletter"], ["/events", "Events"], ["/gallery", "Gallery"], ["/careers", "We're hiring"], ["/studio", "Studio"], ["/validate", "Validate a certificate"], ["/contact", "Contact"], ["/faq", "FAQ"]] },

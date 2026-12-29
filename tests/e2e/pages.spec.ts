@@ -138,3 +138,43 @@ test("21C Lab: the curriculum ladder shows every step with its new worlds", asyn
   await expect(ladder.getByRole("link", { name: "Electro Ashaers" })).toHaveAttribute("href", "/programs/electro-ashaers");
   await expect(ladder.getByRole("list", { name: "Worlds at step 5" })).toContainText("AI· new");
 });
+
+test("schools: awards, certifications and alumni logos show with captions", async ({ page }) => {
+  for (const path of ["/", "/21c-lab"]) {
+    await page.goto(path);
+    const awards = page.getByRole("list", { name: "Awards and certifications" });
+    await expect(awards.getByRole("listitem")).toHaveCount(5);
+    await expect(awards.getByText("DPIIT-recognised startup")).toBeVisible();
+    await expect(awards.getByText("ISO 9001:2015 certified")).toBeVisible();
+    await expect(page.getByRole("list", { name: "Universities our team studied at" }).getByRole("img", { name: "University of Liverpool" })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Companies our team worked at" }).getByRole("listitem")).toHaveCount(2);
+  }
+});
+
+test("ASHAER Science Box: 12 experiments for every class, switchable by tab", async ({ page }) => {
+  await page.goto("/ashaer-box");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("science lab in a box");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(12);
+  await expect(page.getByRole("tabpanel")).toHaveCount(1);
+  await expect(page.getByRole("tabpanel")).toContainText("Invisible Ink");
+  await page.getByRole("tab", { name: "10th" }).click();
+  await expect(page.getByRole("tab", { name: "10th" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel")).toContainText("Defects of Vision");
+  await page.getByRole("tab", { name: "10th" }).press("ArrowLeft");
+  await expect(page.getByRole("tab", { name: "9th" })).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText("Archimedes");
+  // Every class's list is in the server HTML for search engines.
+  const html = await (await page.request.get("/ashaer-box")).text();
+  for (const x of ["Soap Making", "Kaleidoscope &amp; Helicopter", "Electroplating", "Microscope"]) expect(html).toContain(x);
+});
+
+test("21C Lab: modules, session plan, room checklist and plans from the school proposal", async ({ page }) => {
+  await page.goto("/21c-lab");
+  await expect(page.getByRole("heading", { name: "Four modules. 25 hours each." })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Session plan" }).getByRole("listitem")).toHaveCount(5);
+  await expect(page.getByRole("table")).toContainText("At least 30 Mbps");
+  for (const p of ["Explorer", "Innovator", "Visionary"]) await expect(page.locator("#plans").getByRole("heading", { name: p })).toBeVisible();
+  await expect(page.locator("#plans")).not.toContainText("₹");
+  await expect(page.getByRole("link", { name: "See every experiment" })).toHaveAttribute("href", "/ashaer-box");
+});

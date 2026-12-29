@@ -9,6 +9,8 @@ import { PhotoGallery } from "@/components/PhotoGallery";
 import { KalamLineScope, LineNode } from "@/components/motion/KalamLine";
 import { Section, SectionHead } from "@/components/Section";
 import { JsonLd, faqLd } from "@/lib/jsonld";
+import { Recognition } from "@/components/schools/Recognition";
+import { AshaerTeaser } from "@/components/schools/LabDetails";
 import { faqs } from "@/content/site";
 import type { Metadata } from "next";
 
@@ -24,6 +26,7 @@ export default function Home() {
     <>
       <JsonLd data={faqLd(faqs)} />
       <Hero />
+      <Recognition />
       <KalamLineScope>
         <LineNode />
         <Solutions />
@@ -32,6 +35,8 @@ export default function Home() {
         <PhotoGallery title="Robokalam in the real world." lede="Real 21C Labs, real student builds and real events, from Hyderabad to Warangal. Tap any photo to see it full size." />
         <LineNode />
         <WhySchools />
+        <LineNode />
+        <AshaerTeaser />
         <LineNode />
         <ImpactBand />
         <Consult />
