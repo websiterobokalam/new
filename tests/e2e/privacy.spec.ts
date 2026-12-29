@@ -59,3 +59,33 @@ test("trackers added later are blocked by the browser", async ({ page }) => {
   expect(blocked.some((u) => u.includes("connect.facebook.net"))).toBe(true);
   expect(blocked.some((u) => u.includes("facebook.com/tr"))).toBe(true);
 });
+
+test("security headers: HTTPS only, opener policy, no payment or camera access for others", async ({ request }) => {
+  const h = (await request.get("/")).headers();
+  expect(h["strict-transport-security"]).toMatch(/max-age=31536000/);
+  expect(h["cross-origin-opener-policy"]).toBe("same-origin-allow-popups");
+  expect(h["permissions-policy"]).toContain("camera=()");
+  expect(h["content-security-policy"]).toContain("form-action 'self'");
+  expect(h["x-powered-by"]).toBeUndefined();
+});
+
+test("other sites cannot submit forms to our API in a visitor's name", async ({ request }) => {
+  const data = { email: "csrf-check@example.com" };
+  const cases: Record<string, string>[] = [{ "sec-fetch-site": "cross-site" }, { "sec-fetch-site": "same-site" }, { origin: "https://evil.example" }, { origin: "https://shop.robokalam.com" }];
+  for (const headers of cases) {
+    const r = await request.post("/api/newsletter", { data, headers });
+    expect(r.status(), JSON.stringify(headers)).toBe(403);
+  }
+  // Our own pages, and server-to-server calls with no browser headers, still work.
+  const own = await request.post("/api/newsletter", { data, headers: { "sec-fetch-site": "same-origin" } });
+  expect(own.status()).not.toBe(403);
+});
+
+test("security.txt tells researchers how to report a problem", async ({ request }) => {
+  const r = await request.get("/.well-known/security.txt");
+  expect(r.status()).toBe(200);
+  const t = await r.text();
+  expect(t).toMatch(/^Contact: mailto:/m);
+  const exp = new Date(t.match(/^Expires: (.+)$/m)![1]);
+  expect(exp.getTime()).toBeGreaterThan(Date.now());
+});

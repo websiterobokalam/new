@@ -28,6 +28,7 @@ const csp = [
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'self'",
+  `form-action 'self' https://api.razorpay.com`,
 ].join("; ");
 
 const securityHeaders = [
@@ -35,7 +36,12 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=(), payment=(self \"https://checkout.razorpay.com\" \"https://api.razorpay.com\")" },
+  // HTTPS only for a year. Not includeSubDomains: some robokalam.com subdomains run elsewhere.
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  // Razorpay's payment window still talks back to the page.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+  { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
 ];
 
 /** @type {import("next").NextConfig} */

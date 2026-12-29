@@ -1,0 +1,6 @@
+# Found a security problem on robokalam.com? Please tell us privately first.
+Contact: mailto:info@robokalam.com
+Expires: 2027-12-28T00:00:00.000Z
+Preferred-Languages: en, hi, te
+Canonical: https://robokalam.com/.well-known/security.txt
+Policy: https://robokalam.com/privacy#security
