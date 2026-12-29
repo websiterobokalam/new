@@ -74,6 +74,7 @@ export const privacy: ContentPage = {
       after: [
         "Analytics never runs on signed-in pages, sign-in pages, children's booking and application pages or certificates, and the notice asks only adults to choose. We switch off Google signals, ad personalisation and advertising storage, so analytics data is not used for advertising.",
         "We do not use advertising, remarketing or cross-site tracking cookies, and we do not let third parties place them through our site. Our previous policy described Google advertising and remarketing cookies; this site does not use them.",
+        "We do not use session recording or heatmap tools (such as Hotjar) or social media pixels (such as the Meta pixel). Our site's security policy tells browsers to block them, so nothing about your visit is sent to them.",
       ],
     },
     {
