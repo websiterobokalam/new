@@ -19,6 +19,9 @@
   --color-night: #0A2259; /* deep royal navy for dark bands: rich, not black */
   --color-ink: #071E3D;
   --color-coral: #F2542D;
+  /* Robokalam logo green: the signature action colour (like one bold brand colour on every main button). */
+  --color-green: #7CB518;
+  --color-green-deep: #4F7A00; /* green text on milky white, 4.9:1 */
   /* Earlier token names, mapped to the same palette so every page follows. */
   --color-navy: #0A2E5C;
   --color-sky: #0B6FD6;
@@ -67,8 +70,8 @@
   --muted: #4B5563; /* 7.0:1 on bg */
   --line: #EEE6D6;
   --heading: #0A2E5C; /* 9.9:1 on white */
-  --btn: #0B6FD6;
-  --btn-fg: #ffffff;
+  --btn: #7CB518; /* logo green */
+  --btn-fg: #0A2259; /* navy on green, 6.1:1 */
   --link: #0A58B0; /* vivid blue, 6.6:1 on milky white */
   --kalam-gradient: linear-gradient(90deg, #0B6FD6, #14B8A6);
   --glass: rgb(255 255 255 / 0.7);
@@ -85,7 +88,7 @@
   --muted: #A9B6C6;
   --line: #22343C;
   --heading: #FFFFFF;
-  --btn: #14B8A6;
+  --btn: #A3D94A;
   --btn-fg: #071E3D;
   --link: #14B8A6;
   --glass: rgb(18 30 36 / 0.7);
@@ -123,7 +126,8 @@
   /* On phones the Kalam Line runs down the left edge: give content room. */
   @media (max-width: 767px) { .has-line .wrap { padding-left: 2.25rem; } }
 
-  .eyebrow { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--link); }
+  .eyebrow { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F7A00; }
+  :root[data-theme="dark"] .eyebrow { color: #A3D94A; }
   .display-xl { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.08; font-weight: 700; }
   .display-lg { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.15; font-weight: 700; }
   .display-md { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.2; font-weight: 600; }
@@ -137,8 +141,8 @@
     will-change: transform;
   }
   /* The original site's button: the signature gradient. Ink text keeps WCAG AA (5.4:1 at the darkest end). */
-  .btn-primary { background: #0B6FD6; color: #FFFFFF; font-weight: 700; box-shadow: 0 8px 20px -10px rgb(11 111 214 / 0.7); }
-  .btn-primary:hover { background: #0A58B0; box-shadow: var(--shadow-lift); }
+  .btn-primary { background: #7CB518; color: #0A2259; font-weight: 700; box-shadow: 0 8px 20px -10px rgb(92 140 10 / 0.8); }
+  .btn-primary:hover { background: #8CC63F; box-shadow: var(--shadow-lift); }
   .btn-deep { background: #0A2E5C; color: #fff; }
   .btn-deep:hover { background: #0A58B0; }
   .btn-ghost { border: 1.5px solid var(--line); color: var(--heading); background: var(--surface); }
@@ -161,8 +165,8 @@
     opacity: 0; transition: opacity 0.3s;
   }
   .grad-border:hover::before, .grad-border:focus-within::before, .grad-border[data-lit="true"]::before { opacity: 1; }
-  .grad-text { color: #0B6FD6; }
-  :root[data-theme="dark"] .grad-text { color: #5EB1FF; }
+  .grad-text { color: #4F7A00; }
+  :root[data-theme="dark"] .grad-text { color: #A3D94A; }
 
   .field { display: grid; gap: 0.4rem; }
   .field > span { font-weight: 600; font-size: 0.95rem; color: var(--heading); }
@@ -193,7 +197,7 @@
 
   /* ---- Company sections: solutions, why, consult, product previews ---- */
   .solution-card { border-radius: 1.25rem; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-soft); transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s, border-color 0.3s; }
-  .solution-card:hover, .solution-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: var(--color-brand); }
+  .solution-card:hover, .solution-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: #7CB518; }
   .solution-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.9rem; color: #071E3D; background: var(--kalam-gradient); box-shadow: 0 10px 20px -12px rgb(11 111 214 / 0.9); }
   .why-band { background: linear-gradient(180deg, transparent, var(--panel) 18%, var(--panel) 82%, transparent); }
   .consult-card { border-radius: 1.75rem; background: radial-gradient(60% 120% at 100% 0%, rgb(11 111 214 / 0.35), transparent 60%), #0A2259; box-shadow: var(--shadow-lift); }
@@ -335,7 +339,7 @@
 
 /* ---- Footer ground with the robot friends ---- */
 .footer-ground { position: relative; isolation: isolate; background: #0A2259; color: #F0E9DC; }
-.footer-ground::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #0B6FD6 0 25%, #14B8A6 25% 50%, #FFC21A 50% 75%, #F2542D 75% 100%); }
+.footer-ground::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #7CB518 0 40%, #0B6FD6 40% 70%, #FFC21A 70% 88%, #F2542D 88% 100%); }
 .footer-ground h2 { color: #FFFFFF !important; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .footer-ground h2::after { content: ""; display: block; width: 2.6rem; height: 3px; margin-top: 0.5rem; border-radius: 999px; background: #FFC21A; }
 .footer-ground a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
@@ -480,7 +484,7 @@
 main#main, footer { overflow-x: clip; }
 
 /* ---- Home hero: light sky, one sunny circle, the mascot, a speech bubble, hand-drawn doodles ---- */
- .hero-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C2410C; }
+ .hero-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #4F7A00; }
 :root[data-theme="dark"] .hero-kicker { color: #9CC9D8; }
 
 /* ---- The Robokalam mascot ---- */
@@ -626,15 +630,15 @@ main#main, footer { overflow-x: clip; }
 .hero-typed { display: inline-flex; align-items: baseline; white-space: nowrap; }
 /* Phones: the longest word may need two lines; keep room for them so the text below never jumps. */
 @media (max-width: 639px) { .hero-typed { display: flex; flex-wrap: wrap; white-space: normal; min-height: 1.25em; align-items: flex-start; } }
-.typewriter-text { color: #0B6FD6; }
-:root[data-theme="dark"] .typewriter-text { color: #5EB1FF; }
-.typewriter-caret { display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.08em; transform: translateY(0.08em); border-radius: 2px; background: #0B6FD6; animation: caret 1s steps(1) infinite; }
+.typewriter-text { color: #4F7A00; }
+:root[data-theme="dark"] .typewriter-text { color: #A3D94A; }
+.typewriter-caret { display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.08em; transform: translateY(0.08em); border-radius: 2px; background: #7CB518; animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .pill { display: inline-flex; min-height: 3rem; align-items: center; border-radius: 999px; padding: 0 1.25rem; font-size: 0.98rem; font-weight: 700; white-space: nowrap; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
 .pill:hover { transform: translateY(-2px); }
 .pill:focus-visible { outline: 3px solid #071E3D; outline-offset: 3px; }
-.pill-solid { background: #0B6FD6; color: #FFFFFF; box-shadow: 0 10px 22px -10px rgb(11 111 214 / 0.75); }
-.pill-solid:hover { background: #0A58B0; }
+.pill-solid { background: #7CB518; color: #0A2259; box-shadow: 0 10px 22px -10px rgb(92 140 10 / 0.85); }
+.pill-solid:hover { background: #8CC63F; }
 .pill-soft { background: rgb(11 111 214 / 0.1); color: #0A2E5C; box-shadow: inset 0 0 0 1.5px rgb(11 111 214 / 0.35); }
 .pill-soft:hover { background: rgb(11 111 214 / 0.16); }
 :root[data-theme="dark"] .pill-soft { color: #CFE2DF; }
@@ -739,11 +743,11 @@ main#main, footer { overflow-x: clip; }
 .blog-callout-note { border-left-color: #16A34A; }
 
 /* ---- Bright theme: a solid four-colour stripe on the header, and cards that light up in colour ---- */
-.rk-stripe::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #0B6FD6 0 25%, #14B8A6 25% 50%, #FFC21A 50% 75%, #F2542D 75% 100%); pointer-events: none; }
+.rk-stripe::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #7CB518 0 40%, #0B6FD6 40% 70%, #FFC21A 70% 88%, #F2542D 88% 100%); pointer-events: none; }
 .rk-stripe { padding-top: 4px; }
 .solution-card { position: relative; }
-.solution-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 1.25rem 1.25rem 0 0; background: #0B6FD6; opacity: 0; transition: opacity 0.25s; z-index: 1; }
+.solution-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 1.25rem 1.25rem 0 0; background: #7CB518; opacity: 0; transition: opacity 0.25s; z-index: 1; }
 .solution-card:hover::before, .solution-card:focus-visible::before { opacity: 1; }
-li:nth-child(4n+2) > .solution-card::before { background: #14B8A6; }
+li:nth-child(4n+2) > .solution-card::before { background: #0B6FD6; }
 li:nth-child(4n+3) > .solution-card::before { background: #FFC21A; }
 li:nth-child(4n+4) > .solution-card::before { background: #F2542D; }
