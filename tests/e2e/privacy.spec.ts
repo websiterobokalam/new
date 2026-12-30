@@ -89,3 +89,12 @@ test("security.txt tells researchers how to report a problem", async ({ request 
   const exp = new Date(t.match(/^Expires: (.+)$/m)![1]);
   expect(exp.getTime()).toBeGreaterThan(Date.now());
 });
+
+test("page scripts have plain paths: Hostinger cannot serve a script whose path has parentheses", async ({ request }) => {
+  for (const path of ["/about", "/contact", "/privacy", "/terms", "/", "/blog", "/21c-lab"]) {
+    const html = await (await request.get(path)).text();
+    const srcs = [...html.matchAll(/\/_next\/static\/[^"'\\ ]+\.js/g)].map((m) => m[0]);
+    expect(srcs.length, path).toBeGreaterThan(0);
+    expect(srcs.filter((s) => /[()]|%28|%29/.test(s)), path).toEqual([]);
+  }
+});
