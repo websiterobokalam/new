@@ -68,6 +68,9 @@ function clearCookies() {
   }
 }
 
+/** Hotjar's verification visit for this site's ID. */
+const verifying = () => { try { return !!HOTJAR_ID && new URLSearchParams(location.search).get("hjVerifyInstall") === HOTJAR_ID; } catch { return false; } };
+
 export function Analytics() {
   const path = usePathname() || "/";
   const [choice, setChoice] = useState<Choice>(null);
@@ -78,6 +81,10 @@ export function Analytics() {
     const c = read();
     setChoice(c);
     if (c === null && analyticsAllowedOn(location.pathname)) setOpen(true);
+    // Hotjar's "Verify installation" opens the site with ?hjVerifyInstall=<Site ID>.
+    // Hotjar still waits for consent: the banner opens (even if this browser said
+    // no before) so the person verifying can tap Allow, and then the check passes.
+    if (verifying() && c !== "granted" && analyticsAllowedOn(location.pathname)) setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener("rk-cookie-settings", reopen);
     return () => window.removeEventListener("rk-cookie-settings", reopen);
@@ -118,6 +125,7 @@ export function Analytics() {
   return (
     <div role="dialog" aria-modal="false" aria-labelledby="ck-h" className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-lift)] sm:bottom-5" data-noprint>
       <p id="ck-h" className="font-semibold text-heading">Help us improve robokalam.com?</p>
+      {verifying() && <p className="mt-1 text-sm font-semibold text-heading">Checking the Hotjar installation? Tap &quot;Allow analytics&quot;: Hotjar runs only after consent.</p>}
       <p className="mt-1 text-sm text-muted">
         With your OK we use {tools}. No advertising, no tracking across other sites, and never on your account or children&apos;s pages. For adults only. <Link className="underline" href="/privacy#cookies">Details</Link>
       </p>
