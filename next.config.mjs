@@ -1,12 +1,15 @@
 // Plain JavaScript on purpose: Next.js loads it directly, with no SWC compile
 // step and no temporary "<hash>.next.config.ts" file written beside it.
 import { readFileSync } from "node:fs";
-import { buildCsp, hotjarId } from "./csp.mjs";
+import { buildCsp, resolveHotjarId } from "./csp.mjs";
 
 const { redirects: legacyRedirects } = JSON.parse(readFileSync(new URL("./src/content/redirects.json", import.meta.url), "utf8"));
 
 const dev = process.env.NODE_ENV !== "production";
-const csp = buildCsp({ dev, hotjar: Boolean(hotjarId(process.env.NEXT_PUBLIC_HOTJAR_ID)) });
+// Hotjar's Site ID, resolved once and handed to the page code, so the banner, the
+// privacy notice and the security policy always agree on whether Hotjar is on.
+const HOTJAR_ID = resolveHotjarId(process.env.NEXT_PUBLIC_HOTJAR_ID) ?? "";
+const csp = buildCsp({ dev, hotjar: Boolean(HOTJAR_ID) });
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
@@ -23,6 +26,7 @@ const securityHeaders = [
 
 /** @type {import("next").NextConfig} */
 const config = {
+  env: { NEXT_PUBLIC_HOTJAR_ID: HOTJAR_ID },
   poweredByHeader: false,
   reactStrictMode: true,
   images: { formats: ["image/avif", "image/webp"] },

@@ -7,6 +7,9 @@
  * hosting or a plugin, is blocked by the browser. Without a Hotjar ID, Hotjar
  * is blocked too. Privacy promise: no tracking without consent (DPDP Act).
  */
+/** Robokalam's Hotjar Site ID (public: it is in every page's tracking code). NEXT_PUBLIC_HOTJAR_ID overrides it; "off" switches Hotjar off. */
+export const HOTJAR_SITE_ID = "1939643";
+export const resolveHotjarId = (v) => (v === undefined ? HOTJAR_SITE_ID : hotjarId(v));
 export const hotjarId = (v) => (/^\d{5,10}$/.test(String(v ?? "").trim()) ? String(v).trim() : undefined);
 
 export function buildCsp({ dev = false, hotjar = false } = {}) {

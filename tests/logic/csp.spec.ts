@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 // @ts-expect-error plain JavaScript module shared with next.config.mjs
-import { buildCsp, hotjarId } from "../../csp.mjs";
+import { buildCsp, hotjarId, resolveHotjarId } from "../../csp.mjs";
 
 const dir = (csp: string, name: string) => csp.split("; ").find((d) => d.startsWith(name + " ")) ?? "";
 
@@ -20,4 +20,10 @@ test("Hotjar Site ID must be digits only", () => {
   expect(hotjarId("1234567")).toBe("1234567");
   expect(hotjarId(" 1234567 ")).toBe("1234567");
   for (const bad of ["", "abc", "123", "12345678901", "1234567<script>", undefined]) expect(hotjarId(bad)).toBeUndefined();
+});
+
+test("Robokalam's Hotjar Site ID is the default; \"off\" switches it off", () => {
+  expect(resolveHotjarId(undefined)).toBe("1939643");
+  expect(resolveHotjarId("off")).toBeUndefined();
+  expect(resolveHotjarId("7654321")).toBe("7654321");
 });
