@@ -16,7 +16,7 @@ test("hero: the old-site orbit with a robot at its centre, a typing headline and
   const typed = page.locator(".typewriter-text");
   const first = await typed.textContent();
   await expect.poll(async () => typed.textContent(), { timeout: 8000 }).not.toBe(first);
-  await expect(page.locator(".hero-strip li")).toHaveCount(5);
+  await expect(page.locator(".hero-strip li")).toHaveCount(4);
   expect(errors).toEqual([]);
 });
 

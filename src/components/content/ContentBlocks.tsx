@@ -36,7 +36,7 @@ function BlockView({ b }: { b: Block }) {
       );
     case "cards":
       return (
-        <section>
+        <section id={b.id} className={b.id ? "scroll-mt-24" : undefined}>
           {b.heading && <h2 className="text-2xl font-bold text-heading">{b.heading}</h2>}
           {b.lede && <p className="mt-2 text-muted">{b.lede}</p>}
           <ul className={`mt-5 grid gap-4 ${colsClass[b.cols ?? 3]}`}>
