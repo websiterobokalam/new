@@ -63,7 +63,12 @@ const config = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // Private areas stay out of search results (see src/app/robots.ts).
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      ...["/api/:path*", "/app", "/app/:path*", "/login", "/login/:path*", "/internal/:path*"].map((source) => ({ source, headers: noindex })),
+    ];
   },
 };
 
