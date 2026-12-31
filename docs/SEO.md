@@ -13,6 +13,7 @@ links from schools and partners, and a steady stream of useful blog posts. This 
 | `robots.txt` that keeps `/api`, `/app`, `/login` and `/internal` out of search | `src/app/robots.ts` |
 | Structured data: Organization + EducationalOrganization, WebSite, FAQPage, BreadcrumbList, Course, BlogPosting, Event, and LocalBusiness for each city | `src/lib/jsonld.tsx` |
 | `/llms.txt`, a plain summary that AI assistants and answer engines can read | `src/app/llms.txt/route.ts` |
+| For AI agents: the home page as Markdown (`/index.md`, or `/` with `Accept: text/markdown`), a `Link` header, a `Content-Signal` line in `robots.txt`, and three read-only tools offered through `/mcp` and WebMCP | `src/lib/agent/tools.ts`, `src/app/mcp`, `src/app/index.md`, `src/components/WebMcp.tsx` |
 | Local pages for Hyderabad and Warangal, with areas served, FAQs and office details | `src/content/cities.ts` |
 | Fast pages: three.js and the 3D effects stay out of the first-load JavaScript, and images are WebP with `srcset` | performance budget in the tests |
 | Google Analytics 4, used only with consent | `src/components/Analytics.tsx` |

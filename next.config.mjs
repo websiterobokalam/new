@@ -24,6 +24,12 @@ const securityHeaders = [
   { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
 ];
 
+// Points AI agents from the home page to its Markdown version and the site summary.
+const agentLinks = [
+  '</index.md>; rel="alternate"; type="text/markdown"',
+  '</llms.txt>; rel="describedby"; type="text/plain"',
+].join(", ");
+
 /** @type {import("next").NextConfig} */
 const config = {
   env: { NEXT_PUBLIC_HOTJAR_ID: HOTJAR_ID },
@@ -48,8 +54,15 @@ const config = {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/", headers: [{ key: "Link", value: agentLinks }] },
       ...["/api/:path*", "/app", "/app/:path*", "/login", "/login/:path*", "/internal/:path*"].map((source) => ({ source, headers: noindex })),
     ];
+  },
+  async rewrites() {
+    return {
+      // The home page as Markdown, for requests that ask for it.
+      beforeFiles: [{ source: "/", has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }], destination: "/index.md" }],
+    };
   },
 };
 
