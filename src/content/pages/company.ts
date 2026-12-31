@@ -20,7 +20,7 @@ export const about: ContentPage = {
   index: true,
   blocks: [
     {
-      kind: "prose", heading: "Who we are",
+      kind: "prose", id: "who-we-are", heading: "Who we are",
       paras: [
         "Robokalam started with gamified, hands-on technical education: workshops, training, certifications and DIY kits for institutes, so students get real experience with the latest technologies instead of only reading about them.",
         "Today we are a technology company for schools. We build AADHYA, our AI learning platform, and 21cschool, our school ERP. We design and run 21C STEM & AI labs, write curriculum, train teachers, and build custom software for schools and EdTech companies.",
@@ -29,7 +29,7 @@ export const about: ContentPage = {
     },
     { kind: "claim", id: "company.alumni" },
     {
-      kind: "cards", cols: 2,
+      kind: "cards", id: "vision", cols: 2,
       items: [
         { tag: "Vision", title: "Empower young minds through high-quality, endless education.", body: "We stand between technology and students, adding what the syllabus leaves out: expert curriculum, the best training and emerging technologies, so learning shows up in their results." },
         { tag: "Mission", title: "Make experiential, gamified learning normal.", body: "Through workshops, training and innovation challenges at every level, we give students a platform to show their creativity and the feel of solving real problems, and how powerful and exciting that can be." },

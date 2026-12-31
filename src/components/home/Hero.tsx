@@ -5,7 +5,8 @@ import { Typewriter } from "./Typewriter";
 import { OrbitSystem } from "../art/OrbitSystem";
 
 const TYPED = ["AI.", "Robotics Labs.", "Smart Software.", "Young Innovators."];
-const STRIP = ["AI & Robotics Labs", "STEM Curriculum", "Teacher Training", "AADHYA AI Platform", "Hyderabad · Warangal"];
+/** What Robokalam brings. STEM is highlighted in logo green. */
+const STRIP: { t: string; highlight?: boolean }[] = [{ t: "AI & Robotics Labs" }, { t: "STEM Curriculum", highlight: true }, { t: "Teacher Training" }, { t: "AADHYA AI Platform" }];
 
 /**
  * Home hero, after the first section of old.robokalam.com (the one people
@@ -36,15 +37,15 @@ export function Hero() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#solutions" className="pill pill-solid">Explore Solutions</a>
-              <DoorLink href="/21c-lab" className="pill pill-soft">Innovation Ecosystem</DoorLink>
-              <Link href="/about" className="pill pill-soft">View Vision</Link>
+              <Link href="/about#who-we-are" className="pill pill-soft">Innovation Ecosystem</Link>
+              <Link href="/about#vision" className="pill pill-soft">View Vision</Link>
             </div>
           </div>
         </div>
       </section>
       <div className="hero-strip" aria-label="What Robokalam brings">
         <ul className="wrap">
-          {STRIP.map((t) => <li key={t}>{t}</li>)}
+          {STRIP.map(({ t, highlight }) => <li key={t} className={highlight ? "hero-strip-hi" : undefined}>{t}</li>)}
         </ul>
       </div>
     </>

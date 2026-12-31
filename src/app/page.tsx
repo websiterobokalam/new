@@ -26,7 +26,7 @@ export default function Home() {
     <>
       <JsonLd data={faqLd(faqs)} />
       <Hero />
-      <Recognition />
+      <Recognition part="awards" />
       <KalamLineScope>
         <LineNode />
         <Solutions />
@@ -39,6 +39,7 @@ export default function Home() {
         <AshaerTeaser />
         <LineNode />
         <ImpactBand />
+        <Recognition id="alumni" part="alumni" />
         <Consult />
         <LineNode />
         <Doors />

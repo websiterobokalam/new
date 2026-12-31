@@ -178,3 +178,25 @@ test("21C Lab: modules, session plan, room checklist and plans from the school p
   await expect(page.locator("#plans")).not.toContainText("₹");
   await expect(page.getByRole("link", { name: "See every experiment" })).toHaveAttribute("href", "/ashaer-box");
 });
+
+test("home: hero buttons open About; strip highlights STEM without cities; awards and alumni are separate sections", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Innovation Ecosystem", exact: true })).toHaveAttribute("href", "/about#who-we-are");
+  await expect(page.getByRole("link", { name: "View Vision", exact: true })).toHaveAttribute("href", "/about#vision");
+  const strip = page.getByLabel("What Robokalam brings");
+  await expect(strip).not.toContainText("Hyderabad");
+  await expect(strip.locator(".hero-strip-hi")).toHaveText("STEM Curriculum");
+  // First section: awards only. The alumni wall is its own section further down the page.
+  const awards = page.locator("#recognition");
+  await expect(awards.getByRole("heading", { level: 2 })).toHaveText("Recognised. Certified.");
+  await expect(awards.getByRole("list", { name: "Universities our team studied at" })).toHaveCount(0);
+  const alumni = page.locator("#alumni");
+  await expect(alumni.getByRole("heading", { level: 2 })).toHaveText("Built by global alumni.");
+  await expect(alumni.getByRole("list", { name: "Awards and certifications" })).toHaveCount(0);
+  const [a, b] = await Promise.all([awards.boundingBox(), alumni.boundingBox()]);
+  expect(b!.y - a!.y).toBeGreaterThan(2000);
+  // The buttons land on those parts of About.
+  await page.goto("/about#vision");
+  await expect(page.locator("#vision")).toContainText("Empower young minds");
+  await expect(page.locator("#who-we-are")).toContainText("AADHYA");
+});

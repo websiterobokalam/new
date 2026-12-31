@@ -646,7 +646,11 @@ main#main, footer { overflow-x: clip; }
 .hero-strip ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.1rem; list-style: none; }
 .hero-strip li { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #33506A; }
 :root[data-theme="dark"] .hero-strip li { color: #A9C3D3; }
-@media (max-width: 767px) { .hero-strip ul { justify-content: flex-start; gap: 0.5rem 1.25rem; } .hero-strip li { font-size: 0.7rem; } }
+@media (max-width: 767px) { .hero-strip ul { justify-content: flex-start; align-items: center; gap: 0.5rem 1.25rem; } .hero-strip li { font-size: 0.7rem; } }
+/* STEM, highlighted in logo green: a solid tinted pill, no glow. */
+.hero-strip ul { align-items: center; }
+.hero-strip li.hero-strip-hi { color: #3F6200; background: #EEF6DD; border: 1px solid #C9E39A; border-radius: 999px; padding: 0.35rem 0.9rem; }
+:root[data-theme="dark"] .hero-strip li.hero-strip-hi { color: #CBEB8F; background: #22320B; border-color: #4F7A00; }
 @media (prefers-reduced-motion: reduce) { .orbit *, .typewriter-caret { animation: none !important; } }
 
 /* ======================================================================

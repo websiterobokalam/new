@@ -18,17 +18,25 @@ function Tile({ m, big = false }: { m: Mark; big?: boolean }) {
   );
 }
 
-export function Recognition({ id = "recognition", className = "" }: { id?: string; className?: string }) {
-  const showAwards = !!approvedClaim("company.recognition");
-  const showAlumni = !!approvedClaim("company.alumni-global");
+/** Headings for each part: "all" (both walls together), or one wall on its own (the home page splits them). */
+const HEAD = {
+  all: { eyebrow: "Why schools trust Robokalam", title: "Recognised. Certified. Built by global alumni.", lede: "The awards we have earned, and the universities and companies our team comes from." },
+  awards: { eyebrow: "Why schools trust Robokalam", title: "Recognised. Certified.", lede: "The awards and certifications Robokalam has earned." },
+  alumni: { eyebrow: "The team behind Robokalam", title: "Built by global alumni.", lede: "The universities and companies our team comes from." },
+} as const;
+
+export function Recognition({ id = "recognition", className = "", part = "all" }: { id?: string; className?: string; part?: keyof typeof HEAD }) {
+  const showAwards = part !== "alumni" && !!approvedClaim("company.recognition");
+  const showAlumni = part !== "awards" && !!approvedClaim("company.alumni-global");
   if (!showAwards && !showAlumni) return null;
+  const head = HEAD[part];
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`rec-band relative py-16 sm:py-20 ${className}`}>
       <div className="wrap">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">Why schools trust Robokalam</p>
-          <h2 id={`${id}-title`} className="display-lg mt-3">Recognised. Certified. Built by global alumni.</h2>
-          <p className="k-hint mt-3 text-muted">The awards we have earned, and the universities and companies our team comes from.</p>
+          <p className="eyebrow">{head.eyebrow}</p>
+          <h2 id={`${id}-title`} className="display-lg mt-3">{head.title}</h2>
+          <p className="k-hint mt-3 text-muted">{head.lede}</p>
         </div>
 
         {showAwards && (
@@ -41,7 +49,7 @@ export function Recognition({ id = "recognition", className = "" }: { id?: strin
         )}
 
         {showAlumni && (
-          <div className="mt-12">
+          <div className={showAwards ? "mt-12" : "mt-10"}>
             <h3 className="rec-label"><span>Learn from alumni of global organisations</span></h3>
             <div className="mt-5 grid gap-4 lg:grid-cols-[3fr_2fr]">
               <div>
