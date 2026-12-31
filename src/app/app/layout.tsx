@@ -5,15 +5,16 @@ import { dict, getLocale } from "@/i18n";
 import { ReportButton } from "@/components/app/ReportButton";
 import { LangSwitch, LogoutButton } from "@/components/app/LangSwitch";
 import { FlashHost } from "@/components/app/Flash";
+import { ConsoleCrumb, ConsoleMobileBar, ConsoleSidebar } from "@/components/app/ConsoleNav";
+import { GuidedTour, TourButton } from "@/components/app/GuidedTour";
+import { opsCounts } from "@/lib/ops/nav";
+import { staffFor } from "@/lib/schools/core";
+import { schoolCounts } from "@/lib/schools/nav";
 import { redirect } from "next/navigation";
 import { osEnabled, osLinks, sitePortals, PORTAL_ROLES } from "@/lib/os";
 
 export const dynamic = "force-dynamic";
 
-const FELLOW_NAV = [["/app/fellow", "Home"], ["/app/fellow/gigs", "Gig board"], ["/app/fellow/earnings", "Earnings"], ["/app/fellow/growth", "Growth"], ["/app/fellow/courses", "My course"], ["/app/fellow/ambassador", "Ambassador"], ["/app/messages", "Messages"], ["/app/fellow/support", "Support"], ["/app/email", "Email"]];
-const OPS_NAV = [["/app/ops", "Refunds and sessions"], ["/app/ops/fellows", "Kalamites"], ["/app/ops/gigs", "Gigs"], ["/app/ops/schools", "Schools"], ["/app/ops/tickets", "Hardware tickets"], ["/app/ops/payouts", "Payouts"], ["/app/ops/cases", "Disputes and cases"], ["/app/ops/marketplace", "Marketplace"], ["/app/ops/courses", "Course reviews"], ["/app/ops/quality", "Quality flags"], ["/app/ops/ambassadors", "Ambassadors"], ["/app/ops/email", "Email"], ["/app/ops/accounts", "Accounts and logins"], ["/app/ops/certificates", "Certificates"], ["/app/ops/enquiries", "Enquiries and newsletter"], ["/app/ops/events", "Events"], ["/app/ops/launch", "Launch readiness"]];
-const SCHOOL_NAV = [["/app/school", "School home"], ["/app/school/timetable", "Timetable"], ["/app/school/tickets", "Hardware tickets"], ["/app/school/fellows", "Kalamites"], ["/app/school/staff", "Staff"], ["/app/email", "Email"]];
-const TRAINER_NAV = [["/app/trainer", "My week"], ["/app/school/tickets", "Kit issues"], ["/app/school/fellows", "Kalamite mentoring"], ["/app/email", "Email"]];
 export const metadata: Metadata = { title: { default: "Family home", template: "%s | Robokalam" }, robots: { index: false, follow: false } };
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -23,12 +24,37 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (osEnabled() && a && !(PORTAL_ROLES as readonly string[]).includes(a.role)) redirect(osLinks.login("app"));
   const locale = await getLocale(a?.language);
   const t = dict(locale);
+  // Ops, Kalamites and school staff get a console with pages grouped by job, a one-line note on each,
+  // and a skippable first-visit tour. Same pages, same links; only the presentation differs.
+  const staff = a && (a.role === "school_admin" || a.role === "trainer") ? await staffFor(a).catch(() => null) : null;
+  if (a && (a.role === "ops" || a.role === "fellow" || staff)) {
+    const kind = a.role === "ops" ? "ops" : a.role === "fellow" ? "kalamite" : staff!.role === "trainer" ? "trainer" : "school";
+    const counts = kind === "ops" ? await opsCounts() : staff ? await schoolCounts(staff) : {};
+    const footer = <div className="grid gap-2"><div className="flex items-center justify-between gap-3"><LangSwitch current={locale} label={t.language} /><LogoutButton label={t.logout} /></div><TourButton /></div>;
+    const who = kind === "kalamite" ? { name: a.displayName ?? "Kalamite", detail: a.displayName ? `Signed in as ${a.displayName}` : "Kalamite portal" }
+      : staff ? { name: staff.displayName, detail: `Signed in as ${staff.displayName}` } : undefined;
+    return (
+      <div className="k-shell min-h-[70vh] pb-24" data-kalamites={kind} data-app-shell data-ops-console={kind === "ops" || undefined}>
+        <ConsoleMobileBar kind={kind} counts={counts} footer={footer} />
+        <div className="wrap relative lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-8 lg:pt-6">
+          <ConsoleSidebar kind={kind} counts={counts} footer={footer} who={who} />
+          <div className="min-w-0 lg:[&_.wrap]:max-w-none lg:[&_.wrap]:px-0" lang={locale === "en" ? undefined : locale}>
+            <ConsoleCrumb kind={kind} />
+            {children}
+          </div>
+        </div>
+        <ReportButton t={t} />
+        <FlashHost />
+        <GuidedTour kind={kind} auto={process.env.APP_TOUR_AUTO !== "off"} />
+      </div>
+    );
+  }
   return (
     <div className="min-h-[70vh] bg-bg pb-24" data-app-shell>
       {a && (
         <nav aria-label={a.role === "school_admin" || a.role === "trainer" ? "School portal" : "Family app"} className="border-b border-line bg-surface">
           <div className="wrap flex flex-wrap items-center gap-x-5 gap-y-2 py-3 text-sm font-semibold">
-            {(a.role === "fellow" ? FELLOW_NAV : a.role === "ops" ? OPS_NAV : a.role === "school_admin" ? SCHOOL_NAV : a.role === "trainer" ? TRAINER_NAV : a.role === "safeguarding" ? [["/app/safeguarding", "Safeguarding queue"]] : [["/app", t.app_home], ["/app/consent", t.consent_centre], ["/app/orders", t.orders], ["/app/messages", "Messages"], ["/app/email", "Email"], ["/courses", t.browse_courses]]).map(([href, label]) => (
+            {(a.role === "safeguarding" ? [["/app/safeguarding", "Safeguarding queue"]] : [["/app", t.app_home], ["/app/consent", t.consent_centre], ["/app/orders", t.orders], ["/app/messages", "Messages"], ["/app/email", "Email"], ["/courses", t.browse_courses]]).map(([href, label]) => (
               <Link key={href} href={href} className="text-heading hover:underline">{label}</Link>
             ))}
             <span className="ml-auto flex items-center gap-4">

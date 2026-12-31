@@ -3,6 +3,7 @@ import { schoolContext, ist, WORLD_LABEL, WORLD_OPTIONS } from "@/lib/schools/co
 import { weekSessions } from "@/lib/schools/core";
 import { system } from "@/lib/db";
 import { JsonForm } from "@/components/app/JsonForm";
+import { Empty, PageHead, SectionHead } from "@/components/app/PageParts";
 
 export const metadata = { title: "Timetable" };
 const DAYS = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -22,14 +23,14 @@ export default async function Timetable() {
   const people: [string, string][] = d.people.map((p) => [p.account_id, `${p.display_name}${p.role === "school_admin" ? " (admin)" : ""}`]);
 
   return (
-    <section className="py-10">
+    <section className="py-6 sm:py-10">
       <div className="wrap grid gap-8 [&>*]:min-w-0">
-        <header><h1 className="display-lg">Timetable</h1><p className="mt-2 text-muted">Weekly lab classes and who teaches them. Times are India time.</p></header>
+        <PageHead icon="calendar" accent="k-blue" eyebrow="Classes" title="Timetable"><p>Weekly lab classes and who teaches them. Times are India time.</p></PageHead>
 
         <section className="card p-6" aria-labelledby="week-h">
-          <h2 id="week-h" className="text-xl font-bold">This week</h2>
-          {week.length === 0 ? <p className="mt-2 text-muted">No classes on the timetable yet.</p> : (
-            <ul className="mt-3 grid gap-2">
+          <SectionHead id="week-h" icon="clock" accent="k-orange" title="This week" hint="Every class this week and whether attendance was taken." />
+          {week.length === 0 ? <div className="mt-4"><Empty icon="calendar">No classes on the timetable yet.</Empty></div> : (
+            <ul className="mt-4 grid gap-2">
               {week.map((s) => (
                 <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-2">
                   <span>{ist(s.starts_at)} · {s.label} · {WORLD_LABEL[s.world]} · {s.lab} · {s.trainer ?? <strong className="text-[#8a1c13] dark:text-[#ff8a80]">No trainer</strong>}</span>
@@ -41,8 +42,9 @@ export default async function Timetable() {
         </section>
 
         <section aria-labelledby="classes-h">
-          <h2 id="classes-h" className="text-xl font-bold">Classes</h2>
-          <ul className="mt-3 grid gap-3 md:grid-cols-2">
+          <SectionHead id="classes-h" icon="users" accent="k-purple" title="Classes" hint="Your repeating weekly classes. Choose or change the trainer for each one." />
+          {d.classes.length === 0 && <div className="mt-4"><Empty icon="users">No classes yet. Add your first one below.</Empty></div>}
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {d.classes.map((k) => (
               <li key={k.id} className="card grid gap-3 p-5">
                 <p className="font-semibold text-heading">{k.label} · Grade {k.grade} · {WORLD_LABEL[k.world]}</p>
@@ -56,7 +58,7 @@ export default async function Timetable() {
         </section>
 
         <section className="card max-w-2xl p-6" aria-labelledby="add-h">
-          <h2 id="add-h" className="mb-4 text-xl font-bold">Add a class</h2>
+          <SectionHead id="add-h" className="mb-4" icon="calendar" accent="k-green" title="Add a class" hint="Set it up once; it repeats every week on the same day and time." />
           {d.labs.length === 0 ? <p className="text-muted">You need a lab first. Robokalam adds it when it is installed.</p> : (
             <JsonForm url="/api/school/classes" submit="Add class" done="Class added" fields={[
               { name: "label", label: "Class name", hint: "For example Grade 6 B" },

@@ -43,10 +43,20 @@ test("every sitemap page is indexable with sound titles, descriptions, canonical
   expect(problems, problems.join("\n")).toEqual([]);
 });
 
-test("robots.txt points at the sitemap and keeps private areas out", async ({ request }) => {
+test("robots.txt points at the sitemap and blocks nothing, so Google can read noindex", async ({ request }) => {
   const t = await (await request.get("/robots.txt")).text();
   expect(t).toMatch(/Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/);
-  for (const p of ["/api/", "/app", "/login"]) expect(t).toContain(`Disallow: ${p}`);
+  expect(t).not.toMatch(/Disallow:\s*\S/);
+});
+
+test("private areas tell Google not to index them", async ({ request }) => {
+  for (const p of ["/login", "/login/school", "/app", "/internal/claims", "/api/health"]) {
+    const r = await request.get(p, { maxRedirects: 0 });
+    expect(r.headers()["x-robots-tag"], p).toContain("noindex");
+  }
+  for (const p of ["/", "/21c-lab", "/about", "/blog"]) {
+    expect((await request.get(p)).headers()["x-robots-tag"], p).toBeUndefined();
+  }
 });
 
 test("llms.txt summarises the public site for answer engines", async ({ request }) => {

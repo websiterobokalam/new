@@ -18,16 +18,16 @@ export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE.u
 
 export function layout(o: { subject: string; preheader?: string; heading: string; blocks: Block[]; footer: string }): Rendered {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(o.subject)}</title></head>
-<body style="margin:0;background:#F9F9F6;font-family:Arial,Helvetica,sans-serif;color:#10303F">
+<body style="margin:0;background:#FFFCF6;font-family:Arial,Helvetica,sans-serif;color:#10303F">
 ${o.preheader ? `<div style="display:none;max-height:0;overflow:hidden">${esc(o.preheader)}</div>` : ""}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F9F9F6"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFCF6"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #D9E3E1;border-radius:12px">
-<tr><td style="padding:20px 28px;border-bottom:3px solid #4C9A7A"><span style="font-family:Georgia,serif;font-size:20px;font-weight:bold;letter-spacing:1px;color:#123F52">ROBOKALAM</span><br><span style="font-size:12px;color:#4a6a1a">literature of technologies</span></td></tr>
+<tr><td style="padding:20px 28px;border-bottom:3px solid #16A34A"><span style="font-family:Georgia,serif;font-size:20px;font-weight:bold;letter-spacing:1px;color:#0A2E5C">ROBOKALAM</span><br><span style="font-size:12px;color:#4a6a1a">literature of technologies</span></td></tr>
 <tr><td style="padding:24px 28px">
-<h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#123F52">${esc(o.heading)}</h1>
+<h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#0A2E5C">${esc(o.heading)}</h1>
 ${o.blocks.map(blockHtml).join("\n")}
 </td></tr>
-<tr><td style="padding:16px 28px 24px;border-top:1px solid #D9E3E1;font-size:12px;line-height:1.5;color:#3d5a6c">${esc(o.footer)}<br>${esc(SITE.legalName)} · <a href="${abs("/child-safety")}" style="color:#245F78">Child safety</a> · <a href="${abs("/privacy")}" style="color:#245F78">Privacy</a></td></tr>
+<tr><td style="padding:16px 28px 24px;border-top:1px solid #D9E3E1;font-size:12px;line-height:1.5;color:#3d5a6c">${esc(o.footer)}<br>${esc(SITE.legalName)} · <a href="${abs("/child-safety")}" style="color:#0A58B0">Child safety</a> · <a href="${abs("/privacy")}" style="color:#0A58B0">Privacy</a></td></tr>
 </table></td></tr></table></body></html>`;
   const text = [o.heading, "", ...o.blocks.map(blockText), "", "--", o.footer, SITE.legalName].join("\n");
   return { subject: o.subject, html, text };
@@ -38,7 +38,7 @@ function blockHtml(b: Block) {
   if ("note" in b) return `<p style="margin:0 0 14px;font-size:14px;line-height:1.5;color:#3d5a6c">${esc(b.note)}</p>`;
   if ("list" in b) return `<ul style="margin:0 0 14px;padding-left:20px;font-size:16px;line-height:1.55">${b.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
   if ("rows" in b) return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px;font-size:15px;line-height:1.5">${b.rows.map(([k, v]) => `<tr><td style="padding:2px 16px 2px 0;color:#3d5a6c;vertical-align:top">${esc(k)}</td><td style="padding:2px 0;font-weight:bold">${esc(v)}</td></tr>`).join("")}</table>`;
-  return `<p style="margin:8px 0 18px"><a href="${esc(abs(b.cta.href))}" style="display:inline-block;background:#123F52;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">${esc(b.cta.label)}</a></p>`;
+  return `<p style="margin:8px 0 18px"><a href="${esc(abs(b.cta.href))}" style="display:inline-block;background:#0A2E5C;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">${esc(b.cta.label)}</a></p>`;
 }
 
 function blockText(b: Block) {

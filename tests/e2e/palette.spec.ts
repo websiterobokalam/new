@@ -8,7 +8,7 @@ for (const theme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     if (theme === "dark") await page.addInitScript(() => { try { localStorage.setItem("rk-theme", "dark"); } catch {} });
     const issues: string[] = [];
-    for (const path of ["/", "/21c-lab", "/learn", "/kalamites", "/work-with-us", "/work-with-us/schools", "/events", "/gallery", "/one-to-one", "/bootcamps"]) {
+    for (const path of ["/", "/21c-lab", "/ashaer-box", "/learn", "/kalamites", "/work-with-us", "/work-with-us/schools", "/events", "/gallery", "/one-to-one", "/bootcamps"]) {
       await page.goto(path);
       const r = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
       for (const v of r.violations) issues.push(`${path}: ${v.nodes.slice(0, 4).map((n) => n.target.join(" ")).join(", ")}`);

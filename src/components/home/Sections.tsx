@@ -42,7 +42,7 @@ function WorldMotif({ shape, color }: { shape: string; color: string }) {
         </>
       )}
       {shape === "growth" && (<><path {...common} d="M4 82 C 60 80, 90 70, 120 50 S 170 12, 196 8" /><path d="M4 86 H196" stroke="var(--line)" strokeWidth="2" /></>)}
-      {shape === "orbit" && (<><ellipse cx="100" cy="45" rx="88" ry="28" {...common} transform="rotate(-12 100 45)" /><circle cx="100" cy="45" r="13" fill="#E4BE63" /><circle cx="176" cy="30" r="6" fill={color} /></>)}
+      {shape === "orbit" && (<><ellipse cx="100" cy="45" rx="88" ry="28" {...common} transform="rotate(-12 100 45)" /><circle cx="100" cy="45" r="13" fill="#FFC21A" /><circle cx="176" cy="30" r="6" fill={color} /></>)}
       {shape === "code" && (<><path {...common} d="M60 20 L30 45 L60 70 M140 20 L170 45 L140 70 M112 14 L88 76" /></>)}
     </svg>
   );
@@ -130,7 +130,7 @@ const rollout = [
 
 export function LabAtNight() {
   return (
-    <section id="lab-at-night" aria-label="Lab at Night" className="relative overflow-hidden bg-night py-24 text-[#E8EEEC] sm:py-32" data-anim-scope>
+    <section id="lab-at-night" aria-label="Lab at Night" className="relative overflow-hidden bg-night py-24 text-[#F0E9DC] sm:py-32" data-anim-scope>
       <div data-power className="wrap">
         <p className="eyebrow !text-[#9CC9D8]" data-stagger>Our flagship · the 21C STEM &amp; AI Lab</p>
         <h2 className="display-lg mt-3 max-w-3xl !text-white" data-stagger>
@@ -207,16 +207,16 @@ export function FellowsBand() {
 export function ImpactBand() {
   const stats = approvedClaims("impact.");
   return (
-    <section aria-label="Impact" className="impact-band relative py-20 text-[#0C2733]">
+    <section aria-label="Impact" className="impact-band relative py-20 text-[#071E3D]">
       <div data-power className="wrap">
-        <p className="kicker !text-[#0C2733]" data-stagger>Impact</p>
+        <p className="kicker !text-[#071E3D]" data-stagger>Impact</p>
         {stats.length > 0 ? (
           <div className="mt-6 grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((s) => <Stat key={s.id} id={s.id} />)}
           </div>
         ) : (
           <div className="mt-4 max-w-3xl" data-stagger>
-            <p className="font-[family-name:var(--font-display)] text-3xl font-bold leading-tight !text-[#0C2733] sm:text-5xl">Real numbers, with dates and evidence. Nothing less.</p>
+            <p className="font-[family-name:var(--font-display)] text-3xl font-bold leading-tight !text-[#071E3D] sm:text-5xl">Real numbers, with dates and evidence. Nothing less.</p>
             <p className="mt-4 text-lg">We publish a figure only once it has a definition, an as-of date and evidence behind it. Verified numbers will appear here.</p>
           </div>
         )}

@@ -10,7 +10,7 @@ export type Block =
   /** Headed text. Paragraphs, then optional bullets. Legal pages are built from these. */
   | { kind: "prose"; id?: string; heading?: string; paras?: string[]; bullets?: string[]; after?: string[] }
   /** A grid of cards. Cards with href link out (external links open in a new tab). */
-  | { kind: "cards"; heading?: string; lede?: string; cols?: 2 | 3 | 4; items: { title: string; body: string; tag?: string; href?: string; cta?: string; image?: string }[] }
+  | { kind: "cards"; id?: string; heading?: string; lede?: string; cols?: 2 | 3 | 4; items: { title: string; body: string; tag?: string; href?: string; cta?: string; image?: string }[] }
   /** Questions and answers. */
   | { kind: "faq"; heading?: string; items: { q: string; a: string }[] }
   /** People with a short bio. */

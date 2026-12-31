@@ -1,0 +1,61 @@
+/** The first-visit guided tour for each console: what each part is for, and why. Plain data. */
+import type { ConsoleKind } from "./nav";
+
+export type TourStep = { icon: string; accent: string; title: string; body: string; where?: string };
+
+export const TOURS: Record<ConsoleKind, TourStep[]> = {
+  kalamite: [
+    { icon: "sparkles", accent: "k-orange", title: "Welcome to Kalamites",
+      body: "This is your Kalamite portal. Here you get ready to teach, pick up teaching work and get paid. This short tour shows you around. It takes under a minute." },
+    { icon: "home", accent: "k-orange", title: "Home: your path to teaching", where: "Menu › Today › Home",
+      body: "Before you teach children, you finish nine steps: a subject test, a recorded demo, checks, Kalam Academy and a shadow class. They keep children safe and show you can teach. Home shows which steps are done and what to do next." },
+    { icon: "briefcase", accent: "k-blue", title: "Teach and earn", where: "Menu › Teach and earn",
+      body: "Once you're live, the Gig board lists teaching work that fits you, with the pay shown before you accept. Earnings shows every rupee, line by line, and when your weekly payout arrives." },
+    { icon: "trending", accent: "k-purple", title: "Grow", where: "Menu › Grow",
+      body: "Growth explains your tier and how ratings work. My course lets you design and run your own course. Ambassador lets you bring classmates who'd teach well." },
+    { icon: "lifebuoy", accent: "k-teal", title: "Inbox and help", where: "Menu › Inbox and help",
+      body: "Messages is where parents and our team reach you. Support has help, disputes and your rights. Email lets you choose what we send you." },
+    { icon: "checkCircle", accent: "k-green", title: "You're all set",
+      body: "Every page has a short line under each section saying what it's for. You can open this tour again any time with \"Take the tour\" in the menu." },
+  ],
+  ops: [
+    { icon: "gauge", accent: "k-orange", title: "Welcome to the Ops console",
+      body: "This is where the Robokalam team runs everything behind the website: schools, Kalamites, quality and safety, outreach and settings. Here's a quick tour." },
+    { icon: "inbox", accent: "k-orange", title: "Start on the Overview", where: "Menu › Today › Overview",
+      body: "The Overview lists what's waiting for a person today, such as tickets, applications and refunds, with a count for each. Start here every day." },
+    { icon: "users", accent: "k-blue", title: "Pages grouped by job", where: "The menu on the left",
+      body: "Pages are grouped by the job they're for. Each has a one-line note saying what it does. A number next to a page means something is waiting there." },
+    { icon: "search", accent: "k-purple", title: "Find any page fast", where: "\"Find a page\" at the top of the menu",
+      body: "Type a word like \"payout\" or \"ticket\" to filter the menu and jump straight there." },
+    { icon: "checkCircle", accent: "k-green", title: "You're all set",
+      body: "You can open this tour again any time with \"Take the tour\" in the menu." },
+  ],
+  school: [
+    { icon: "school", accent: "k-orange", title: "Welcome to your School portal",
+      body: "This is where your school runs its Robokalam labs: classes, lab kit, Kalamite sessions and staff. This short tour shows you around. It takes under a minute." },
+    { icon: "home", accent: "k-orange", title: "School home: how your labs are doing", where: "Menu › Today › School home",
+      body: "See each lab at a glance: how much kit is working, how many classes were held, how fast broken kit was fixed and what needs you. You can also download an audit report for your records." },
+    { icon: "calendar", accent: "k-blue", title: "Timetable", where: "Menu › Classes › Timetable",
+      body: "Set your weekly lab classes and choose who teaches each one. Your trainers then see their week and take attendance after each class." },
+    { icon: "sparkles", accent: "k-blue", title: "Kalamites", where: "Menu › Classes › Kalamites",
+      body: "Book a vetted college student to run a session in your lab. One of your staff stays in the room the whole time, and Robokalam confirms each booking." },
+    { icon: "wrench", accent: "k-purple", title: "Hardware tickets", where: "Menu › Labs › Hardware tickets",
+      body: "If anything in the lab breaks or goes missing, raise a ticket. The repair clock starts at once, so you always see how long is left under your contract." },
+    { icon: "users", accent: "k-teal", title: "Staff", where: "Menu › People › Staff",
+      body: "Only people on your staff list can sign in for your school. Add your trainers here, and remove anyone who leaves: they're signed out at once." },
+    { icon: "checkCircle", accent: "k-green", title: "You're all set",
+      body: "Every page has a short line under each section saying what it's for. You can open this tour again any time with \"Take the tour\" in the menu." },
+  ],
+  trainer: [
+    { icon: "school", accent: "k-orange", title: "Welcome to your School portal",
+      body: "This is where you run your Robokalam lab classes: your week, attendance, kit problems and Kalamite mentoring. Here's a quick tour." },
+    { icon: "calendar", accent: "k-orange", title: "My week", where: "Menu › This week › My week",
+      body: "Your classes for the week, with today's marked. Open a class to see the lesson plan, take attendance and review student projects." },
+    { icon: "wrench", accent: "k-blue", title: "Kit issues", where: "Menu › Labs › Kit issues",
+      body: "Something broken or missing in the lab? Raise a ticket here. Robokalam's repair clock starts the moment you raise it." },
+    { icon: "users", accent: "k-purple", title: "Kalamite mentoring", where: "Menu › Mentoring",
+      body: "When a Kalamite teaches at your school, you stay in the room. Afterwards you can score the session, which helps keep teaching quality high." },
+    { icon: "checkCircle", accent: "k-green", title: "You're all set",
+      body: "Every page has a short line under each section saying what it's for. You can open this tour again any time with \"Take the tour\" in the menu." },
+  ],
+};

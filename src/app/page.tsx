@@ -9,6 +9,8 @@ import { PhotoGallery } from "@/components/PhotoGallery";
 import { KalamLineScope, LineNode } from "@/components/motion/KalamLine";
 import { Section, SectionHead } from "@/components/Section";
 import { JsonLd, faqLd } from "@/lib/jsonld";
+import { Recognition } from "@/components/schools/Recognition";
+import { AshaerTeaser } from "@/components/schools/LabDetails";
 import { faqs } from "@/content/site";
 import type { Metadata } from "next";
 
@@ -24,6 +26,7 @@ export default function Home() {
     <>
       <JsonLd data={faqLd(faqs)} />
       <Hero />
+      <Recognition part="awards" />
       <KalamLineScope>
         <LineNode />
         <Solutions />
@@ -33,7 +36,10 @@ export default function Home() {
         <LineNode />
         <WhySchools />
         <LineNode />
+        <AshaerTeaser />
+        <LineNode />
         <ImpactBand />
+        <Recognition id="alumni" part="alumni" />
         <Consult />
         <LineNode />
         <Doors />

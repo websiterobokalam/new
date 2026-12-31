@@ -10,8 +10,11 @@ import { refundPolicy } from "@/lib/learn/refunds";
  * parent) it has been replaced, not copied. Counsel must review before launch.
  */
 
+/** Hotjar is on only when a Site ID is set; the notice says exactly what runs. */
+const HOTJAR = /^\d{5,10}$/.test((process.env.NEXT_PUBLIC_HOTJAR_ID ?? "").trim());
+
 const status = LEGAL_APPROVED ? "Approved by Robokalam Technologies Private Limited." : "Draft carried over from our previous policy and updated for India's DPDP Act. Pending legal review.";
-const UPDATED = "8 November 2026";
+const UPDATED = HOTJAR ? "31 December 2026" : "8 November 2026";
 
 export const privacy: ContentPage = {
   eyebrow: "Trust",
@@ -70,10 +73,14 @@ export const privacy: ContentPage = {
         "rk_lang remembers the language you picked.",
         "Your light or dark theme choice is kept in your browser's local storage and never sent to us.",
         "Optional, only if you tap \"Allow analytics\": Google Analytics sets _ga cookies to count visits and see which public pages help people. Your choice is kept in local storage (rk-analytics). Tap \"Cookie settings\" at the foot of any page to change it; saying no removes those cookies.",
+        ...(HOTJAR ? ["Optional, with the same \"Allow\": Hotjar sets _hj cookies and records how visitors click, tap, scroll and move around public pages, as heatmaps and session recordings, so we can find and fix confusing pages. Hotjar hides what you type into forms. It never runs where analytics is switched off (see below), and saying no stops it and removes its cookies."] : []),
       ],
       after: [
         "Analytics never runs on signed-in pages, sign-in pages, children's booking and application pages or certificates, and the notice asks only adults to choose. We switch off Google signals, ad personalisation and advertising storage, so analytics data is not used for advertising.",
         "We do not use advertising, remarketing or cross-site tracking cookies, and we do not let third parties place them through our site. Our previous policy described Google advertising and remarketing cookies; this site does not use them.",
+        HOTJAR
+          ? "We use Hotjar only for visitors who allow it, as described above. We do not use social media pixels (such as the Meta pixel). Our site's security policy tells browsers to block every other tracker, so nothing about your visit is sent to them."
+          : "We do not use session recording or heatmap tools (such as Hotjar) or social media pixels (such as the Meta pixel). Our site's security policy tells browsers to block them, so nothing about your visit is sent to them.",
       ],
     },
     {
@@ -82,6 +89,7 @@ export const privacy: ContentPage = {
       bullets: [
         "Service providers who work for us: hosting, email and SMS delivery, payments, background checks, video and recording, and support tools. They are bound by contract to keep data confidential and secure and to use it only for the work we give them.",
         "Google, as our analytics provider, only for visitors who allow analytics (see Cookies). Google receives page addresses, device and browser type and approximate location, not names, emails or phone numbers.",
+        ...(HOTJAR ? ["Hotjar Ltd, as our heatmap and session-recording provider, only for visitors who allow it (see Cookies). Hotjar receives page addresses, clicks, taps, scrolling and mouse movement, and device and browser type. It hides what you type and does not receive names, emails or phone numbers from us."] : []),
         "Your school, if you learn or teach through a school programme, limited to what that programme needs.",
         "Parents see their own child's classes, recordings, reports and educator profiles. Schools see their own lab programme.",
         "Other people you direct us to share with.",
@@ -97,7 +105,8 @@ export const privacy: ContentPage = {
       kind: "prose", id: "security", heading: "How we protect it",
       paras: [
         "We use reasonable physical, technical and managerial safeguards, in line with the Information Technology Act, 2000 and the rules under it, to protect data against loss, theft, misuse and unauthorised access or change. These include encrypted connections, access limited by role, audit logs of who saw or changed what, and automated checks for abusive content.",
-        "No system is perfectly secure. If a breach affects your personal data, we will tell you and the Data Protection Board of India as the DPDP Act requires.",
+        "No system is perfectly secure. If a breach affects your personal data, we will tell you without delay, with what happened, what it may mean for you and what you can do, and we will report it to the Data Protection Board of India within 72 hours, as the DPDP Rules require.",
+        "We keep security logs of access to personal data for at least one year, as the DPDP Rules require, so that misuse can be found and investigated. Found a security problem? Write to us privately; see robokalam.com/.well-known/security.txt.",
       ],
     },
     {
@@ -119,7 +128,7 @@ export const privacy: ContentPage = {
         "Have a grievance addressed by us, and if you are not satisfied, complain to the Data Protection Board of India.",
         "Stop marketing messages, and be removed from any marketing list.",
       ],
-      after: [`To use any right, use the controls in your account or write to ${CONTACT.email} with the subject \"Privacy\". We may need to confirm your identity first. We will reply within a reasonable time and tell you what we did.`],
+      after: [`To use any right, use the controls in your account or write to ${CONTACT.email} with the subject \"Privacy\". We may need to confirm your identity first. We will resolve your request within one month, and tell you what we did.`],
     },
     {
       kind: "prose", id: "links", heading: "Links to other websites",

@@ -5,7 +5,8 @@ import { Typewriter } from "./Typewriter";
 import { OrbitSystem } from "../art/OrbitSystem";
 
 const TYPED = ["AI.", "Robotics Labs.", "Smart Software.", "Young Innovators."];
-const STRIP = ["AI & Robotics Labs", "STEM Curriculum", "Teacher Training", "AADHYA AI Platform", "Hyderabad · Warangal"];
+/** What Robokalam brings. STEM is highlighted in logo green. */
+const STRIP: { t: string; highlight?: boolean }[] = [{ t: "AI & Robotics Labs" }, { t: "STEM Curriculum", highlight: true }, { t: "Teacher Training" }, { t: "AADHYA AI Platform" }];
 
 /**
  * Home hero, after the first section of old.robokalam.com (the one people
@@ -36,15 +37,15 @@ export function Hero() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#solutions" className="pill pill-solid">Explore Solutions</a>
-              <DoorLink href="/21c-lab" className="pill pill-soft">Innovation Ecosystem</DoorLink>
-              <Link href="/about" className="pill pill-soft">View Vision</Link>
+              <Link href="/about#who-we-are" className="pill pill-soft">Innovation Ecosystem</Link>
+              <Link href="/about#vision" className="pill pill-soft">View Vision</Link>
             </div>
           </div>
         </div>
       </section>
       <div className="hero-strip" aria-label="What Robokalam brings">
         <ul className="wrap">
-          {STRIP.map((t) => <li key={t}>{t}</li>)}
+          {STRIP.map(({ t, highlight }) => <li key={t} className={highlight ? "hero-strip-hi" : undefined}>{t}</li>)}
         </ul>
       </div>
     </>
@@ -65,12 +66,12 @@ export function Doors() {
           {doors.map((d) => (
             <li key={d.id} data-door={d.id} data-door-card className={`door-tile door-${d.id} group flex flex-col`}>
               <span aria-hidden className="door-icon">{d.id === "learner" ? "🧒" : d.id === "school" ? "🏫" : "🎓"}</span>
-              <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-[#123F52] dark:text-[#A9D6D2]">{d.who}</p>
-              <h3 className="mt-1 text-2xl font-bold !text-[#0C2733] dark:!text-white">{d.name}</h3>
+              <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-[#0A2E5C] dark:text-[#A9D6D2]">{d.who}</p>
+              <h3 className="mt-1 text-2xl font-bold !text-[#071E3D] dark:!text-white">{d.name}</h3>
               <p className="mt-2 text-lg text-[#222] dark:text-[#E6EDF5]">{d.line}.</p>
               <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
                 <DoorLink href={d.href} className="btn btn-primary">{d.cta}</DoorLink>
-                <Link href={d.login} className="text-sm font-semibold text-[#123F52] underline-offset-4 hover:underline dark:text-[#A9D6D2]">{d.name} login</Link>
+                <Link href={d.login} className="text-sm font-semibold text-[#0A2E5C] underline-offset-4 hover:underline dark:text-[#A9D6D2]">{d.name} login</Link>
               </div>
             </li>
           ))}

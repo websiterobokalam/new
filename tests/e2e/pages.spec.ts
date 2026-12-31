@@ -110,3 +110,93 @@ test("light theme by default, even when the device prefers dark; dark is opt-in 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
+
+test("blog: local posts have a credited cover photo, a summary and their sources", async ({ page }) => {
+  await page.goto("/blog/ramappa-floating-bricks-engineering-for-kids");
+  await expect(page.getByRole("heading", { level: 1, name: /Ramappa's floating bricks/ })).toBeVisible();
+  await expect(page.locator("header figure img")).toHaveAttribute("src", /\/images\/real\/science-day-warangal/);
+  await expect(page.locator("header figcaption")).toContainText("Photo: Robokalam");
+  await expect(page.getByRole("complementary", { name: "In short" })).toContainText("UNESCO");
+  const sources = page.getByRole("region", { name: "Sources" });
+  await expect(sources.getByRole("link", { name: /UNESCO World Heritage List/ })).toHaveAttribute("href", "https://whc.unesco.org/en/list/1570");
+  await page.goto("/blog");
+  await expect(page.getByRole("link", { name: /How does a Hyderabad Metro train know when to stop/ }).locator("img")).toBeVisible();
+});
+
+test("blog: photos by others show their author, licence and source", async ({ page }) => {
+  await page.goto("/blog/golconda-clap-science-of-sound-arduino");
+  const fig = page.locator("figure", { has: page.locator('img[src^="/images/media/golconda-arcade"]') });
+  await expect(fig.getByRole("link", { name: "Rajeshodayanchal" })).toHaveAttribute("href", "https://commons.wikimedia.org/wiki/File:00-Golconda-Fort-Hyderabad_04.jpg");
+  await expect(fig.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+  await expect(fig.locator("figcaption")).toContainText("via Wikimedia Commons");
+});
+
+test("21C Lab: the curriculum ladder shows every step with its new worlds", async ({ page }) => {
+  await page.goto("/21c-lab");
+  const ladder = page.getByRole("list", { name: "Curriculum ladder, Class 1 to Class 12" });
+  await expect(ladder.locator(":scope > li")).toHaveCount(5);
+  await expect(ladder.getByRole("link", { name: "Electro Ashaers" })).toHaveAttribute("href", "/programs/electro-ashaers");
+  await expect(ladder.getByRole("list", { name: "Worlds at step 5" })).toContainText("AI· new");
+});
+
+test("schools: awards, certifications and alumni logos show with captions", async ({ page }) => {
+  for (const path of ["/", "/21c-lab"]) {
+    await page.goto(path);
+    const awards = page.getByRole("list", { name: "Awards and certifications" });
+    await expect(awards.getByRole("listitem")).toHaveCount(5);
+    await expect(awards.getByText("DPIIT-recognised startup")).toBeVisible();
+    await expect(awards.getByText("ISO 9001:2015 certified")).toBeVisible();
+    await expect(page.getByRole("list", { name: "Universities our team studied at" }).getByRole("img", { name: "University of Liverpool" })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Companies our team worked at" }).getByRole("listitem")).toHaveCount(2);
+  }
+});
+
+test("ASHAER Science Box: 12 experiments for every class, switchable by tab", async ({ page }) => {
+  await page.goto("/ashaer-box");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("science lab in a box");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(12);
+  await expect(page.getByRole("tabpanel")).toHaveCount(1);
+  await expect(page.getByRole("tabpanel")).toContainText("Invisible Ink");
+  await page.getByRole("tab", { name: "10th" }).click();
+  await expect(page.getByRole("tab", { name: "10th" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel")).toContainText("Defects of Vision");
+  await page.getByRole("tab", { name: "10th" }).press("ArrowLeft");
+  await expect(page.getByRole("tab", { name: "9th" })).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText("Archimedes");
+  // Every class's list is in the server HTML for search engines.
+  const html = await (await page.request.get("/ashaer-box")).text();
+  for (const x of ["Soap Making", "Kaleidoscope &amp; Helicopter", "Electroplating", "Microscope"]) expect(html).toContain(x);
+});
+
+test("21C Lab: modules, session plan, room checklist and plans from the school proposal", async ({ page }) => {
+  await page.goto("/21c-lab");
+  await expect(page.getByRole("heading", { name: "Four modules. 25 hours each." })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Session plan" }).getByRole("listitem")).toHaveCount(5);
+  await expect(page.getByRole("table")).toContainText("At least 30 Mbps");
+  for (const p of ["Explorer", "Innovator", "Visionary"]) await expect(page.locator("#plans").getByRole("heading", { name: p })).toBeVisible();
+  await expect(page.locator("#plans")).not.toContainText("₹");
+  await expect(page.getByRole("link", { name: "See every experiment" })).toHaveAttribute("href", "/ashaer-box");
+});
+
+test("home: hero buttons open About; strip highlights STEM without cities; awards and alumni are separate sections", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Innovation Ecosystem", exact: true })).toHaveAttribute("href", "/about#who-we-are");
+  await expect(page.getByRole("link", { name: "View Vision", exact: true })).toHaveAttribute("href", "/about#vision");
+  const strip = page.getByLabel("What Robokalam brings");
+  await expect(strip).not.toContainText("Hyderabad");
+  await expect(strip.locator(".hero-strip-hi")).toHaveText("STEM Curriculum");
+  // First section: awards only. The alumni wall is its own section further down the page.
+  const awards = page.locator("#recognition");
+  await expect(awards.getByRole("heading", { level: 2 })).toHaveText("Recognised. Certified.");
+  await expect(awards.getByRole("list", { name: "Universities our team studied at" })).toHaveCount(0);
+  const alumni = page.locator("#alumni");
+  await expect(alumni.getByRole("heading", { level: 2 })).toHaveText("Built by global alumni.");
+  await expect(alumni.getByRole("list", { name: "Awards and certifications" })).toHaveCount(0);
+  const [a, b] = await Promise.all([awards.boundingBox(), alumni.boundingBox()]);
+  expect(b!.y - a!.y).toBeGreaterThan(2000);
+  // The buttons land on those parts of About.
+  await page.goto("/about#vision");
+  await expect(page.locator("#vision")).toContainText("Empower young minds");
+  await expect(page.locator("#who-we-are")).toContainText("AADHYA");
+});

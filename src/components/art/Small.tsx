@@ -57,11 +57,11 @@ export function RobotPreview() {
       {Array.from({ length: 6 }).map((_, i) => (
         <line key={i} x1={i * 32} y1="0" x2={i * 32} y2="80" stroke="var(--line)" />
       ))}
-      <path d="M8 64 H56 V24 H120" fill="none" stroke="#6BBFBA" strokeWidth="3" strokeDasharray="5 6" strokeLinecap="round" />
+      <path d="M8 64 H56 V24 H120" fill="none" stroke="#14B8A6" strokeWidth="3" strokeDasharray="5 6" strokeLinecap="round" />
       <g className="transition-transform duration-700 ease-out group-hover:translate-x-[64px] group-focus-within:translate-x-[64px]">
         <image href="/brand/mascot-head-96.webp" x="34" y="14" width="44" height="37" />
       </g>
-      <rect x="122" y="14" width="22" height="22" rx="5" fill="#4C9A7A" />
+      <rect x="122" y="14" width="22" height="22" rx="5" fill="#16A34A" />
     </svg>
   );
 }
@@ -73,9 +73,9 @@ export function LabPreview() {
       <rect x="4" y="60" width="152" height="6" rx="3" fill="var(--line)" />
       {[0, 1, 2, 3].map((i) => (
         <g key={i} transform={`translate(${10 + i * 37} 22)`}>
-          <rect width="28" height="20" rx="3" fill="#123F52" />
-          <rect x="3" y="3" width="22" height="14" rx="2" className="fill-[#1B3A4F] transition-colors duration-300 group-hover:fill-[#6BBFBA] group-focus-within:fill-[#6BBFBA]" style={{ transitionDelay: `${i * 120}ms` }} />
-          <rect x="11" y="20" width="6" height="18" fill="#123F52" />
+          <rect width="28" height="20" rx="3" fill="#0A2E5C" />
+          <rect x="3" y="3" width="22" height="14" rx="2" className="fill-[#1B3A4F] transition-colors duration-300 group-hover:fill-[#14B8A6] group-focus-within:fill-[#14B8A6]" style={{ transitionDelay: `${i * 120}ms` }} />
+          <rect x="11" y="20" width="6" height="18" fill="#0A2E5C" />
         </g>
       ))}
     </svg>
@@ -117,13 +117,13 @@ export function GigPhone() {
 export function LearnerArt() {
   return (
     <svg viewBox="0 0 360 300" className="h-auto w-full">
-      <defs><linearGradient id="la-g" x1="0" x2="1"><stop offset="0" stopColor="#2F7F9E" /><stop offset=".5" stopColor="#6BBFBA" /><stop offset="1" stopColor="#4C9A7A" /></linearGradient></defs>
+      <defs><linearGradient id="la-g" x1="0" x2="1"><stop offset="0" stopColor="#0B6FD6" /><stop offset=".5" stopColor="#14B8A6" /><stop offset="1" stopColor="#16A34A" /></linearGradient></defs>
       <rect x="20" y="40" width="320" height="230" rx="28" fill="var(--panel)" />
       {Array.from({ length: 7 }).map((_, i) => <line key={i} x1={20 + i * 53} y1="40" x2={20 + i * 53} y2="270" stroke="var(--line)" />)}
       {Array.from({ length: 5 }).map((_, i) => <line key={`h${i}`} x1="20" y1={40 + i * 57} x2="340" y2={40 + i * 57} stroke="var(--line)" />)}
       <path d="M60 240 H150 V130 H290 V70" fill="none" stroke="url(#la-g)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="290" cy="70" r="14" fill="#4C9A7A" />
-      <circle cx="60" cy="240" r="9" fill="#6BBFBA" />
+      <circle cx="290" cy="70" r="14" fill="#16A34A" />
+      <circle cx="60" cy="240" r="9" fill="#14B8A6" />
       <image href="/brand/mascot-300.webp" x="112" y="104" width="96" height="119" />
       <rect x="250" y="190" width="70" height="44" rx="10" fill="#10303F" />
       <text x="262" y="217" fontFamily="var(--font-mono)" fontSize="13" fill="#9CC9D8">.py</text>

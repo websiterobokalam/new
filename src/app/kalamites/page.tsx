@@ -60,7 +60,7 @@ export default function FellowsPage() {
           <ol className="grid gap-3" aria-label="Kalamite levels">
             {[["Junior Kalamite", "Students at any college or university: engineering, degree, MS and more. Start from wherever you are."], ["Kalamite", "Teaching your own batches, online or at partner schools."], ["Senior Kalamite", "Mentoring others, running workshops, reviewing projects."], ["Lead Kalamite", "Leading teams, shaping courses, opening new regions."]].map(([t, d], i) => (
               <li key={t} data-stagger className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold text-[#0C2733]" style={{ background: i === 3 ? "#E4BE63" : "linear-gradient(135deg,#2F7F9E,#6BBFBA)" }}>{i + 1}</span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold text-[#071E3D]" style={{ background: i === 3 ? "#FFC21A" : "linear-gradient(135deg,#0B6FD6,#14B8A6)" }}>{i + 1}</span>
                 <span><span className="block text-lg font-bold text-white">{t}</span><span className="text-[#C9D6E3]">{d}</span></span>
               </li>
             ))}
@@ -147,12 +147,12 @@ export default function FellowsPage() {
         </div>
       </Section>
 
-      <Section label="Safety rules" className="bg-night text-[#E8EEEC]">
+      <Section label="Safety rules" className="bg-night text-[#F0E9DC]">
         <div className="wrap">
           <p className="eyebrow !text-[#9CC9D8]">Safety rules · stated with pride</p>
           <h2 className="display-lg mt-3 max-w-3xl !text-white">The rules that make parents trust you.</h2>
           <ul className="mt-10 grid gap-3 md:grid-cols-2">
-            {fellowRules.map((r) => <li key={r} data-stagger className="rounded-2xl border border-white/10 bg-white/5 p-5 text-[#E8EEEC]">{r}</li>)}
+            {fellowRules.map((r) => <li key={r} data-stagger className="rounded-2xl border border-white/10 bg-white/5 p-5 text-[#F0E9DC]">{r}</li>)}
           </ul>
           <Link href="/kalamites/safety" className="btn mt-8 border border-white/25 text-white">Read all the rules</Link>
         </div>

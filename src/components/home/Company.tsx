@@ -100,7 +100,7 @@ export function Consult() {
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <DoorLink href="/21c-lab#demo" className="btn btn-primary">Book a consultation</DoorLink>
-            <Link href="/21c-lab/planner" className="btn border border-white/30 text-white hover:border-[#6BBFBA] hover:text-[#6BBFBA]">Try the Lab Planner</Link>
+            <Link href="/21c-lab/planner" className="btn border border-white/30 text-white hover:border-[#14B8A6] hover:text-[#14B8A6]">Try the Lab Planner</Link>
           </div>
         </div>
       </div>

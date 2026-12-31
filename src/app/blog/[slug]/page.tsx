@@ -6,6 +6,7 @@ import { posts, postBySlug, sortedPosts, readingMinutes, fmtDate } from "@/conte
 import { cities } from "@/content/cities";
 import { JsonLd, blogPostingLd, breadcrumbLd } from "@/lib/jsonld";
 import { NewsletterForm } from "@/components/forms/Engage";
+import { PostFigure, PostThumb } from "@/components/blog/PostFigure";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -52,9 +53,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <p className="lede mt-4">{p.excerpt}</p>
           <p className="mt-4 text-sm text-muted">By {p.author} · <time dateTime={p.published}>{fmtDate(p.published)}</time>{p.updated ? <> · updated <time dateTime={p.updated}>{fmtDate(p.updated)}</time></> : null} · {readingMinutes(p)} min read</p>
         </div>
+        {p.cover && <div className="wrap relative mt-8 max-w-5xl"><PostFigure img={p.cover} priority sizes="(min-width: 1100px) 1040px, 94vw" className="[&_img]:max-h-[34rem]" /></div>}
       </header>
 
       <div className="wrap max-w-3xl pb-12">
+        {p.takeaways && (
+          <aside aria-labelledby="takeaways-h" className="mb-6 rounded-2xl border border-line bg-surface p-5">
+            <h2 id="takeaways-h" className="font-mono text-xs uppercase tracking-[0.14em] text-muted">In short</h2>
+            <ul className="mt-2 grid gap-1.5 pl-5 text-heading [list-style:disc] marker:text-[var(--color-brand)]">{p.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
+          </aside>
+        )}
         <nav aria-label="In this post" className="rounded-xl border border-line p-4 text-sm">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">In this post</p>
           <ol className="mt-2 grid gap-1">{p.sections.map((s) => <li key={s.h2}><a className="text-link hover:underline" href={`#${anchor(s.h2)}`}>{s.h2}</a></li>)}</ol>
@@ -71,10 +79,25 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   <pre className="overflow-x-auto rounded-xl bg-night p-4 text-sm leading-relaxed text-[#EBF1EF]" tabIndex={0} aria-label={`${s.code.lang} code`}><code>{s.code.text}</code></pre>
                 )}
                 {s.after?.map((t) => <p key={t}>{t}</p>)}
+                {s.callout && (
+                  <aside className={`blog-callout blog-callout-${s.callout.kind}`} aria-label={s.callout.title}>
+                    <p className="font-bold text-heading">{s.callout.kind === "try" ? "Try it: " : s.callout.kind === "safety" ? "Safety: " : ""}{s.callout.title}</p>
+                    <p className="mt-1">{s.callout.body}</p>
+                  </aside>
+                )}
+                {s.figure && <PostFigure img={s.figure} className="mt-3" />}
               </div>
             </section>
           ))}
         </div>
+
+        {p.sources?.length ? (
+          <section aria-labelledby="sources-h" className="mt-12 border-t border-line pt-6 text-sm">
+            <h2 id="sources-h" className="font-bold text-heading">Sources</h2>
+            <p className="mt-1 text-muted">Facts about places and public projects come from these. Robokalam is not connected with them.</p>
+            <ol className="mt-2 grid gap-1 pl-5 [list-style:decimal]">{p.sources.map((x) => <li key={x.href}><a className="text-link underline" href={x.href} rel="noopener noreferrer" target="_blank">{x.label}</a></li>)}</ol>
+          </section>
+        ) : null}
 
         <aside className="consult-card mt-12 flex flex-col gap-4 p-8 text-[#C5D6D3] sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xl font-bold !text-white">Ready to build?</p>
@@ -96,10 +119,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <ul className="mt-5 grid gap-4 md:grid-cols-3">
             {related.map((r) => (
               <li key={r.slug} className="flex">
-                <Link href={`/blog/${r.slug}`} className="solution-card flex w-full flex-col p-6">
+                <Link href={`/blog/${r.slug}`} className="solution-card flex w-full flex-col overflow-hidden">
+                  <PostThumb img={r.cover} className="aspect-[16/9]" />
+                  <div className="flex flex-1 flex-col p-6">
                   <p className="eyebrow !text-xs">{r.tag}</p>
                   <h3 className="mt-2 text-lg font-semibold text-heading">{r.title}</h3>
                   <p className="mt-auto pt-3 text-sm text-muted">{readingMinutes(r)} min read</p>
+                  </div>
                 </Link>
               </li>
             ))}
